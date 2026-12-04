@@ -145,7 +145,7 @@ python scripts/compose_report.py \
   --pdf-output output/report.pdf
 ```
 
-同时产出四个文件：
+同时产出以下文件：
 
 | 文件 | 说明 |
 | --- | --- |
@@ -153,22 +153,12 @@ python scripts/compose_report.py \
 | `output/report.md` | Markdown 格式，适合放入 Wiki / 文档系统 |
 | `output/report.json` | 结构化原始数据，适合二次处理 |
 | `output/report.pdf` | 打印友好版，需安装 Playwright；含图表的生成另需 Node.js |
+| `output/门店扩张与分布台账_<主体>.xlsx` | 多工作表门店台账，汇总品牌与省市分布、线下门店明细及餐饮供应商线索 |
+| `output/门店全国布局地图与看板_<主体>.html` | 离线交互全国门店分布地图与看板，浏览器直接打开 |
+
+可选参数：附加 `--no-deliverables` 时仅生成基础报告；附加 `--basic-only` 时跳过餐饮供应商明细查询。
 
 HTML 打开时先显示生成期内嵌的静态 SVG 图表，无需 JavaScript；允许 JavaScript 时再以 ECharts 增强 tooltip、图例等交互，交互失败仍保留静态图表。静态优先渲染不保证会剥离 SVG / 图片或只展示 HTML 源码的平台能显示图表。
-
-<!-- DOMAIN_DELIVERABLES_README_DOC -->
-### 领域原生交付物（Multi-Format Deliverables）
-
-除标准 `report.html` / `report.md` / `report.json` 外，默认还在同一输出目录自动生成贴合本领域工作流的高价值交付件：
-
-| 文件 | 说明 |
-| --- | --- |
-| `门店扩张与分布台账_<主体>.xlsx` | 4-Sheet 门店台账（门店扩张总览 / 品牌与省市分布 / 线下门店明细 / 餐饮供应链线索） |
-| `门店全国布局地图与看板_<主体>.html` | 基于本地 `assets/china-geo.json` 离线绘制的中国省份热力地图 `<svg>` + 门店分布交互看板，零外部 CDN |
-
-- 依赖扩展：`openpyxl`；可在命令行附加 `--no-deliverables` 仅输出基础 HTML/MD/JSON。
-- 兼容性参数：附加 `--basic-only` 可跳过本 Skill 兼容新增的扩展 MCP 工具调用（`store_bigdata_catering_suppliers`），仅保留基础工具调用。
-- **核验与边界**：严格区分企业绑定门店画像与 `--store-name` 关键词检索模式；营业状态与在营门店数以官方最新门店名录复核为准。
 
 ### 重渲染已有 JSON
 
