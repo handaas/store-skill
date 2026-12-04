@@ -22,14 +22,19 @@ import argparse
 import datetime as dt
 import json
 import pathlib
+import re as _re
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
 from common import REPORT_BANNER, REPORT_TYPE, attach_pagination, call_tool_once, collect_detail_pages, json_dumps, load_json_file, paid_call_scope, print_json
 import mcp_client
+from store_conclusions import synthesize_store_conclusions
 from semantic_review import prepare_draft
 from render_report import render_html, render_markdown, html_to_pdf
 
 from store_content_review import apply_content_review
+from store_footprint_model import build_store_footprint_model
+from deliver_store_workbook import build_store_workbook
+from deliver_store_map import write_store_map_html
 
 SAMPLE_PATH = pathlib.Path(__file__).resolve().parent.parent / "assets" / "report.example.json"
 
@@ -38,6 +43,43 @@ T_FUZZY = "store_bigdata_fuzzy_search"
 T_BRANCHES = "store_bigdata_company_restaurant_branches"
 T_OFFLINE_SEARCH = "store_bigdata_offline_store_search"
 T_BRANCH_STATS = "store_bigdata_restaurant_branch_stats"
+T_CATERING_SUPPLIERS = "store_bigdata_catering_suppliers"
+
+
+def _available_tool_names() -> set[str]:
+    try:
+        if not mcp_client.get_connection_config():
+            return set()
+        return set(mcp_client.tool_names())
+    except Exception:
+        return set()
+
+
+def _safe_filename(name: str) -> str:
+    cleaned = _re.sub(r'[\\/:*?"<>|\s]+', "_", str(name or "").strip()).strip("_")
+    return (cleaned or "目标主体")[:40]
+
+
+def generate_deliverables(payload: Dict[str, Any], out_dir: pathlib.Path) -> List[Dict[str, str]]:
+    """Produce 4-Sheet Store Expansion Workbook (.xlsx) & Offline China Map HTML."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    subject = payload.get("subject") or {}
+    core = payload.setdefault("core_analysis", {})
+    if "store_footprint" not in core:
+        core["store_footprint"] = build_store_footprint_model(
+            payload, dry_run=bool((payload.get("data_source") or {}).get("dry_run"))
+        )
+    safe_name = _safe_filename(str(subject.get("enterprise") or subject.get("match_raw") or "目标主体"))
+    xlsx_path = out_dir / f"门店扩张与分布台账_{safe_name}.xlsx"
+    html_path = out_dir / f"门店全国布局地图与看板_{safe_name}.html"
+    build_store_workbook(payload, xlsx_path)
+    write_store_map_html(payload, html_path)
+    deliverables = [
+        {"kind": "xlsx", "title": "门店扩张与分布台账（4-Sheet Excel）", "path": str(xlsx_path)},
+        {"kind": "map_html", "title": "门店全国布局地图与看板（离线 China-Geo HTML）", "path": str(html_path)},
+    ]
+    payload["deliverables"] = deliverables
+    return deliverables
 
 
 # --------------------------------------------------------------------------- #
@@ -604,7 +646,18 @@ def build_abstract(subject: Mapping[str, Any], core: Mapping[str, Any], metrics:
 # Dry-run sample
 # --------------------------------------------------------------------------- #
 
-def build_dry_run_payload(mode: str, raw: str, keyword_type: str, filters: Mapping[str, Any]) -> Dict[str, Any]:
+def build_dry_run_payload(
+    mode: str,
+    raw: str,
+    keyword_type: str,
+    filters: Mapping[str, Any],
+    *,
+    include_extended: bool = True,
+    deep_probe: bool = True,
+) -> Dict[str, Any]:
+    from store_hygiene import clean_records_payload, summarize_hygiene
+    from store_forensics import build_store_forensics
+
     try:
         sample = load_json_file(SAMPLE_PATH)
     except Exception:
@@ -613,9 +666,29 @@ def build_dry_run_payload(mode: str, raw: str, keyword_type: str, filters: Mappi
     enterprise_resolved = {"enterprise": filters.get("enterprise") or raw, "resolved": True, "reason": "dry-run"}
     subject = sample.get("subject") or build_subject(mode, raw, enterprise_resolved, keyword_type, filters)
     subject = {**subject, "mode": mode, "match_raw": raw, "keywordType": keyword_type}
-    core = sample.get("core_analysis") or {}
+    core = dict(sample.get("core_analysis") or {})
+    if not include_extended:
+        core.pop("catering_suppliers_raw", None)
     metrics = sample.get("metrics") or []
-    return _assemble(subject, core, metrics, dry_run=True)
+    _, a1 = clean_records_payload(core.get("brand_records") or [], dataset="品牌门店明细(样例)", key_fields=("品牌名称", "brandName"))
+    _, a2 = clean_records_payload(core.get("branch_city_stats") or core.get("branch_stats") or [], dataset="城市分布(样例)", key_fields=("城市", "地区"))
+    _, a3 = clean_records_payload(core.get("offline_records") or [], dataset="线下门店(样例)", key_fields=("店铺名称", "实际地址"))
+    data_hygiene = summarize_hygiene([a1, a2, a3])
+    report = _assemble(subject, core, metrics, dry_run=True)
+    fp_model = build_store_footprint_model(report, dry_run=True)
+    report["core_analysis"]["store_footprint"] = fp_model
+    report["core_analysis"]["store_forensics"] = build_store_forensics(
+        fp_model,
+        extended_enabled=bool(include_extended),
+        deep_probe_enabled=bool(deep_probe),
+        dry_run=True,
+    )
+    report.setdefault("data_source", {})["data_hygiene"] = data_hygiene
+    report["data_source"]["enabled_modules"] = {
+        "deep_probe_enabled": bool(deep_probe),
+        "extended_enabled": bool(include_extended),
+    }
+    return synthesize_store_conclusions(report)
 
 
 # --------------------------------------------------------------------------- #
@@ -682,32 +755,97 @@ def _assemble(subject: Mapping[str, Any], core: Mapping[str, Any], metrics: Sequ
 
 
 @paid_call_scope
-def build_payload_enterprise(raw: str, keyword_type: str, page_size: int) -> Dict[str, Any]:
+def build_payload_enterprise(
+    raw: str,
+    keyword_type: str,
+    page_size: int,
+    *,
+    include_extended: bool = False,
+    deep_probe: bool = False,
+    probe_top: int = 10,
+) -> Dict[str, Any]:
+    from store_hygiene import clean_branches_payload, clean_records_payload, summarize_hygiene
+    from store_forensics import build_store_forensics
+
     resolved = resolve_enterprise_name(raw)
     if not resolved.get("resolved"):
         subject = build_subject("enterprise", raw, resolved, keyword_type, {})
         subject["blocked_reason"] = resolved.get("reason") or "企业主体未唯一解析"
         report = _assemble(subject, build_core_analysis({}, {}, {}, subject), [], dry_run=False)
         report["data_source"]["blocked_reason"] = subject["blocked_reason"]
+        report["data_source"]["data_hygiene"] = summarize_hygiene([])
+        report["data_source"]["enabled_modules"] = {"deep_probe_enabled": bool(deep_probe), "extended_enabled": bool(include_extended)}
         return report
     enterprise = resolved["enterprise"]
     mk_args: Dict[str, Any] = {"matchKeyword": enterprise, "keywordType": keyword_type}
-    branches = _safe_call(T_BRANCHES, mk_args)
+    raw_branches = _safe_call(T_BRANCHES, mk_args)
+
+    # First-step MCP data hygiene BEFORE aggregation/forensics/deliverables
+    branches, hy_audits = clean_branches_payload(raw_branches)
 
     # NOTE: branches 响应不带 brandId，且 branch_stats 接口按品牌 id 查询；因此
     # 企业模式的门店分布直接来自 branches 响应里的 brandStoreCityStats /
     # brandStoreProvinceStats（见 build_core_analysis），不再调用 branch_stats。
     branch_stats: Any = {}
 
+    suppliers_raw = None
+    if include_extended and T_CATERING_SUPPLIERS in _available_tool_names():
+        raw_sup = _safe_call(T_CATERING_SUPPLIERS, mk_args)
+        if isinstance(raw_sup, dict) and not _is_api_error(raw_sup):
+            suppliers_raw, sup_aud = clean_records_payload(
+                raw_sup, dataset="餐饮合作供应商明细", key_fields=("supplierName", "enterpriseName", "name"),
+            )
+            hy_audits.append(sup_aud)
+        else:
+            suppliers_raw = raw_sup
+
+    data_hygiene = summarize_hygiene(hy_audits)
+
     subject = build_subject("enterprise", raw, resolved, keyword_type, {})
     core = build_core_analysis(branches, branch_stats, {}, subject)
+    if isinstance(suppliers_raw, dict) and not _is_api_error(suppliers_raw):
+        core["catering_suppliers_raw"] = suppliers_raw
     metrics = build_metrics(branches, branch_stats, {})
     _derive_core_metrics(metrics, core if isinstance(core, dict) else {})
-    return _assemble(subject, core, metrics, dry_run=False, tool_errors=_failed_tools({"餐饮品牌门店": branches}))
+    report = _assemble(subject, core, metrics, dry_run=False, tool_errors=_failed_tools({"餐饮品牌门店": branches}))
+    if isinstance(suppliers_raw, dict) and not _is_api_error(suppliers_raw):
+        report.setdefault("data_source", {}).setdefault("products", []).append({"name": "餐饮合作供应商", "product_id": "66f3d8bf64bd2be52d68a11a"})
+
+    fp_model = build_store_footprint_model(report, dry_run=False)
+    report["core_analysis"]["store_footprint"] = fp_model
+
+    probe_result: Optional[Dict[str, Any]] = None
+    if deep_probe and probe_top > 0 and enterprise:
+        from store_cross_probe import probe_brand_parent_store
+        probe_result = probe_brand_parent_store(enterprise, max_entities=probe_top)
+    forensics = build_store_forensics(
+        fp_model,
+        probe_result=probe_result,
+        extended_enabled=bool(include_extended),
+        deep_probe_enabled=bool(deep_probe),
+        dry_run=False,
+    )
+    report["core_analysis"]["store_forensics"] = forensics
+    report.setdefault("data_source", {})["data_hygiene"] = data_hygiene
+    report["data_source"]["enabled_modules"] = {
+        "deep_probe_enabled": bool(deep_probe),
+        "extended_enabled": bool(include_extended),
+    }
+    return synthesize_store_conclusions(report)
 
 
 @paid_call_scope
-def build_payload_search(filters: Mapping[str, Any], page_size: int, max_pages: int = 1) -> Dict[str, Any]:
+def build_payload_search(
+    filters: Mapping[str, Any],
+    page_size: int,
+    max_pages: int = 1,
+    *,
+    deep_probe: bool = False,
+    probe_top: int = 10,
+) -> Dict[str, Any]:
+    from store_hygiene import clean_records_payload, summarize_hygiene
+    from store_forensics import build_store_forensics
+
     if isinstance(max_pages, bool) or not isinstance(max_pages, int) or max_pages < 1:
         raise ValueError("max_pages 必须为正整数")
     search_args: Dict[str, Any] = {"pageSize": page_size}
@@ -721,16 +859,39 @@ def build_payload_search(filters: Mapping[str, Any], page_size: int, max_pages: 
         search_args["address"] = filters["address"]
     if filters.get("address_value"):
         search_args["ooStoreAddressValue"] = filters["address_value"]
-    offline_search = collect_detail_pages(_safe_call, T_OFFLINE_SEARCH, search_args,
-                                          get_rows=_first_list, get_total=_safe_total, is_error=_is_api_error,
-                                          max_pages=max_pages)
+    raw_offline = collect_detail_pages(_safe_call, T_OFFLINE_SEARCH, search_args,
+                                       get_rows=_first_list, get_total=_safe_total, is_error=_is_api_error,
+                                       max_pages=max_pages)
+    offline_search, off_aud = clean_records_payload(
+        raw_offline,
+        dataset="线下门店检索明细",
+        key_fields=("ooStoreName", "storeName", "ooStoreAddress", "address"),
+    )
+    data_hygiene = summarize_hygiene([off_aud])
 
     raw = filters.get("store_name") or filters.get("brand") or filters.get("category") or ""
     subject = build_subject("search", raw, {}, "name", filters)
     core = build_core_analysis({}, {}, offline_search, subject)
     metrics = build_metrics({}, {}, offline_search)
-    return attach_pagination(_assemble(subject, core, metrics, dry_run=False, tool_errors=_failed_tools({"线下门店检索": offline_search})),
-                             {"线下门店检索": offline_search})
+    report = attach_pagination(
+        _assemble(subject, core, metrics, dry_run=False, tool_errors=_failed_tools({"线下门店检索": offline_search})),
+        {"线下门店检索": offline_search},
+    )
+    fp_model = build_store_footprint_model(report, dry_run=False)
+    report["core_analysis"]["store_footprint"] = fp_model
+    report["core_analysis"]["store_forensics"] = build_store_forensics(
+        fp_model,
+        probe_result=None,
+        extended_enabled=False,
+        deep_probe_enabled=False,
+        dry_run=False,
+    )
+    report.setdefault("data_source", {})["data_hygiene"] = data_hygiene
+    report["data_source"]["enabled_modules"] = {
+        "deep_probe_enabled": False,
+        "extended_enabled": False,
+    }
+    return synthesize_store_conclusions(report)
 
 
 # --------------------------------------------------------------------------- #
@@ -752,6 +913,10 @@ def main() -> None:
     parser.add_argument("--output", help="输出 JSON 路径；省略则打印到 stdout")
     parser.add_argument("--report-output", help="同时输出 HTML 报告（.html）与 Markdown 报告（.md）")
     parser.add_argument("--pdf-output", help="额外输出 PDF 报告（.pdf）；需要 Playwright + Chromium")
+    parser.add_argument("--basic-only", action="store_true", help="仅调用基础门店工具，不探测餐饮供应商扩展接口，交付物彻底隐藏供应链板块")
+    parser.add_argument("--probe-top", type=int, default=10, help="L4 跨工商/风险 MCP 穿透品牌母体及区域运营子公司上限（默认 10）")
+    parser.add_argument("--no-deep-probe", action="store_true", help="关闭 L4 跨 MCP 品牌母体分支结构与食安/涉诉风险穿透，交付物彻底隐藏 L4 板块")
+    parser.add_argument("--no-deliverables", action="store_true", help="跳过生成门店扩张 Excel 与离线地图 HTML")
     args = parser.parse_args()
 
     search_mode = any([args.store_name, args.brand, args.category, args.address, args.address_value])
@@ -776,20 +941,52 @@ def main() -> None:
         "enterprise": args.enterprise,
     }
 
+    ext_on = not args.basic_only
+    deep_on = not args.no_deep_probe
+
     if args.dry_run:
-        payload = build_dry_run_payload(mode, raw, args.keyword_type, filters)
+        payload = build_dry_run_payload(
+            mode,
+            raw,
+            args.keyword_type,
+            filters,
+            include_extended=ext_on,
+            deep_probe=deep_on,
+        )
     elif mode == "enterprise":
-        payload = build_payload_enterprise(args.enterprise, args.keyword_type, args.page_size)
+        payload = build_payload_enterprise(
+            args.enterprise,
+            args.keyword_type,
+            args.page_size,
+            include_extended=ext_on,
+            deep_probe=deep_on,
+            probe_top=max(0, int(args.probe_top)),
+        )
     else:
-        payload = build_payload_search(filters, args.page_size, args.max_pages)
+        payload = build_payload_search(
+            filters,
+            args.page_size,
+            args.max_pages,
+            deep_probe=deep_on,
+            probe_top=max(0, int(args.probe_top)),
+        )
 
     payload = prepare_draft(payload)
+
+    if not args.no_deliverables:
+        deliv_dir = None
+        if args.report_output:
+            deliv_dir = pathlib.Path(args.report_output).expanduser().parent
+        elif args.output:
+            deliv_dir = pathlib.Path(args.output).expanduser().parent
+        if deliv_dir is not None:
+            generate_deliverables(payload, deliv_dir)
 
     if args.output:
         out = pathlib.Path(args.output).expanduser()
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json_dumps(payload, pretty=True), encoding="utf-8")
-        print_json({"ok": True, "json": str(out), "dry_run": args.dry_run, "mode": mode})
+        print_json({"ok": True, "json": str(out), "dry_run": args.dry_run, "mode": mode, "deliverables": payload.get("deliverables", [])})
     else:
         print_json(payload)
 

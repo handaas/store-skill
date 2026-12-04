@@ -1,0 +1,384 @@
+#!/usr/bin/env python3
+"""Offline China Store Footprint Map & Supply Chain Explorer HTML generator for store-skill."""
+from __future__ import annotations
+
+import html
+import json
+import pathlib
+import re
+from typing import Any, Dict, List, Mapping, Tuple
+
+from store_footprint_model import _CITY_TO_PROVINCE, build_store_footprint_model
+from static_charts import embed_static_charts
+
+
+def _esc(val: Any) -> str:
+    return html.escape("" if val is None else str(val), quote=True)
+
+
+def _norm_prov(name: str) -> str:
+    return re.sub(r"(省|市|壮族自治区|回族自治区|维吾尔自治区|自治区|特别行政区)$", "", str(name or "").strip())
+
+
+def _project_lon_lat(lon: float, lat: float) -> Tuple[float, float]:
+    x = (lon - 73.0) / (136.0 - 73.0) * 620.0 + 20.0
+    y = 450.0 - (lat - 17.5) / (54.0 - 17.5) * 420.0
+    return round(x, 1), round(y, 1)
+
+
+def _render_china_map_svg(model: Mapping[str, Any], geo_path: pathlib.Path) -> str:
+    """Project bundled china-geo.json into an offline deterministic SVG map."""
+    if not geo_path.exists():
+        return '<div class="notice">未找到离线地图底图资产，请核对 assets/china-geo.json。</div>'
+    geo_data = json.loads(geo_path.read_text(encoding="utf-8"))
+    features = ((geo_data.get("china") or {}).get("features")) or []
+
+    prov_values: Dict[str, int] = {}
+    for row in model.get("province_stats") or []:
+        pk = _norm_prov(row.get("name", ""))
+        if pk:
+            prov_values[pk] = prov_values.get(pk, 0) + int(row.get("value") or 0)
+    city_notes: Dict[str, List[str]] = {}
+    for row in model.get("city_stats") or []:
+        cname = str(row.get("name") or "")
+        val = int(row.get("value") or 0)
+        matched = next((p for cp, p in _CITY_TO_PROVINCE.items() if cname.startswith(cp)), "")
+        if matched:
+            pk = _norm_prov(matched)
+            prov_values.setdefault(pk, val)
+            city_notes.setdefault(pk, []).append(f"{cname}({val})")
+
+    paths_svg: List[str] = []
+    markers_svg: List[str] = []
+    max_val = max(prov_values.values(), default=1) or 1
+
+    for feat in features:
+        props = feat.get("properties") or {}
+        pname = str(props.get("name") or "")
+        pk = _norm_prov(pname)
+        val = prov_values.get(pk, 0)
+        geom = feat.get("geometry") or {}
+        gtype = geom.get("type")
+        coords = geom.get("coordinates") or []
+        polys = [coords] if gtype == "Polygon" else (coords if gtype == "MultiPolygon" else [])
+        d_parts: List[str] = []
+        for poly in polys:
+            for ring in poly:
+                pts = []
+                for pt in ring:
+                    if isinstance(pt, (list, tuple)) and len(pt) >= 2:
+                        try:
+                            if float(pt[1]) < 16.5:
+                                continue
+                            px, py = _project_lon_lat(float(pt[0]), float(pt[1]))
+                            pts.append(f"{px},{py}")
+                        except (TypeError, ValueError):
+                            continue
+                if len(pts) >= 3:
+                    d_parts.append("M" + "L".join(pts) + "Z")
+        if not d_parts:
+            continue
+        fill = "rgba(14,165,233,0.48)" if val > 0 else "rgba(30,58,108,0.22)"
+        stroke = "#38bdf8" if val > 0 else "#475569"
+        paths_svg.append(
+            f'<path d="{"".join(d_parts)}" fill="{fill}" stroke="{stroke}" stroke-width="0.9">'
+            f'<title>{_esc(pname)}: {val} 家（已返回口径）</title></path>'
+        )
+        cp = props.get("cp")
+        if val > 0 and isinstance(cp, (list, tuple)) and len(cp) >= 2:
+            cx, cy = _project_lon_lat(float(cp[0]), float(cp[1]))
+            r = round(5.5 + (val / max_val) * 9.5, 1)
+            note = "、".join(city_notes.get(pk, [])) or f"{pname}({val})"
+            markers_svg.append(
+                f'<circle cx="{cx}" cy="{cy}" r="{r + 4}" fill="rgba(56,189,248,0.24)" />'
+                f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.4">'
+                f'<title>{_esc(note)}</title></circle>'
+                f'<text x="{cx}" y="{cy - r - 3}" text-anchor="middle" font-size="10" font-weight="600" fill="#e0f2fe" stroke="#0b172a" stroke-width="2" paint-order="stroke">{_esc(pk)} {val}</text>'
+            )
+
+    return (
+        '<svg viewBox="0 0 660 470" width="100%" height="360" xmlns="http://www.w3.org/2000/svg" '
+        'style="background:radial-gradient(circle at 50% 45%,#112647,#071122);border-radius:10px;border:1px solid #1e3a5f;">'
+        + "".join(paths_svg)
+        + "".join(markers_svg)
+        + '<text x="16" y="454" font-size="10" fill="#94a3b8">注：区域高亮基于本次已返回省份/城市分布绘制；城市与省份口径严格独立，未披露地区不补点</text>'
+        + "</svg>"
+    )
+
+
+def _chart_block(title: str, chart_type: str, spec: Dict[str, Any]) -> str:
+    spec_json = html.escape(json.dumps(spec, ensure_ascii=False), quote=True)
+    return (
+        '<div class="chart-card">'
+        f'<div class="panel-title">{_esc(title)}</div>'
+        f'<div class="chart-canvas" data-chart="{_esc(chart_type)}" data-spec="{spec_json}"></div>'
+        '</div>'
+    )
+
+
+def render_store_map_html(payload: Mapping[str, Any]) -> str:
+    """Render standalone offline Store Footprint Regional Map, L3 Penetration & Optional L4 Parent Probe HTML."""
+    core = payload.get("core_analysis") or {}
+    ds = payload.get("data_source") or {}
+    ds_enabled = ds.get("enabled_modules") or {}
+    forensics = core.get("store_forensics") if isinstance(core.get("store_forensics"), Mapping) else {}
+    hygiene = ds.get("data_hygiene") if isinstance(ds.get("data_hygiene"), Mapping) else {}
+
+    extended_enabled = bool(
+        forensics.get("extended_enabled")
+        if "extended_enabled" in forensics
+        else ds_enabled.get("extended_enabled", True)
+    )
+    deep_probe_enabled = bool(
+        forensics.get("deep_probe_enabled")
+        if "deep_probe_enabled" in forensics
+        else ds_enabled.get("deep_probe_enabled", bool(forensics.get("entity_probes")))
+    )
+
+    model = core.get("store_footprint") or build_store_footprint_model(
+        payload, dry_run=bool(ds.get("dry_run"))
+    )
+    fkpis = forensics.get("summary_kpis") if isinstance(forensics.get("summary_kpis"), Mapping) else {}
+    skill_root = pathlib.Path(__file__).resolve().parents[1]
+    vendor_path = skill_root / "assets" / "vendor" / "echarts.min.js"
+    geo_path = skill_root / "assets" / "china-geo.json"
+    vendor_js = vendor_path.read_text(encoding="utf-8") if vendor_path.exists() else ""
+
+    map_svg = _render_china_map_svg(model, geo_path)
+    charts: List[str] = []
+    if model.get("city_stats"):
+        top_c = model["city_stats"][:10][::-1]
+        charts.append(
+            _chart_block(
+                "城市门店独立统计 TOP10",
+                "bar",
+                {"type": "bar", "orient": "h", "names": [c["name"] for c in top_c], "values": [c["value"] for c in top_c]},
+            )
+        )
+    if model.get("province_stats"):
+        top_p = model["province_stats"][:10][::-1]
+        charts.append(
+            _chart_block(
+                "省份门店独立统计 TOP10",
+                "bar",
+                {"type": "bar", "orient": "h", "names": [p["name"] for p in top_p], "values": [p["value"] for p in top_p]},
+            )
+        )
+    charts_html = f'<div class="chart-grid">{"".join(charts)}</div>' if charts else ""
+
+    kpi_cards: List[str] = []
+    for k in model.get("kpis") or []:
+        lbl, val, hint = k["label"], k["value"], k["hint"]
+        if not extended_enabled and "供应链" in lbl:
+            lbl = "线下检索门店样本"
+            val = str(len(model.get("offline_records") or []))
+            hint = "本次分页返还门店明细"
+        kpi_cards.append(
+            f'<div class="kpi"><div class="kl">{_esc(lbl)}</div>'
+            f'<div class="kv">{_esc(val)}</div>'
+            f'<div class="kh">{_esc(hint)}</div></div>'
+        )
+    if deep_probe_enabled and forensics:
+        kpi_cards.append(
+            f'<div class="kpi"><div class="kl">L4 母体分支/合规穿透</div>'
+            f'<div class="kv">{_esc(fkpis.get("parent_branch_total", 0))} 分支 / {_esc(fkpis.get("probed_entities", 0))} 主体</div>'
+            f'<div class="kh">食安/涉诉提醒 {_esc(fkpis.get("compliance_alerts", 0))} 家</div></div>'
+        )
+    kpi_html = "".join(kpi_cards)
+
+    disc_html = (
+        '<div class="notice">'
+        + "".join(f'<div>• {_esc(d)}</div>' for d in model.get("disclosures") or [])
+        + "</div>"
+    )
+    hygiene_html = (
+        f'<div class="hygiene-bar"><strong>MCP 首步数据质检：</strong>{_esc(hygiene.get("summary_text"))}</div>'
+        if hygiene.get("summary_text") else ""
+    )
+
+    # L3 Forensics panels
+    l3_panels: List[str] = []
+    ct_rows = list(forensics.get("city_tier_penetration") or [])
+    if ct_rows:
+        tr = "".join(
+            f'<tr><td><strong>{_esc(x["tier"])}</strong></td><td>{_esc(x["city_count"])} 城</td>'
+            f'<td>{_esc(x["store_count"])} 店</td><td><span class="badge">{_esc(x["share_text"])}</span></td><td>{_esc(x["note"])}</td></tr>'
+            for x in ct_rows
+        )
+        l3_panels.append(
+            f'<div class="card"><div class="panel-title">L3 城市线级渗透结构（城市样本 CR3：{_esc(fkpis.get("city_cr3_text", "-"))}）</div>'
+            '<table><thead><tr><th>城市线级</th><th>城市数</th><th>样本门店数</th><th>占比推算</th><th>口径说明</th></tr></thead>'
+            f'<tbody>{tr}</tbody></table></div>'
+        )
+    ws_rows = list(forensics.get("whitespace_and_density") or [])
+    if ws_rows:
+        tr = "".join(
+            f'<tr><td><strong>{_esc(x["dimension"])}</strong></td><td>{_esc(x["detail"])}</td><td>{_esc(x["note"])}</td></tr>'
+            for x in ws_rows
+        )
+        l3_panels.append(
+            '<div class="card"><div class="panel-title">L3 同城密度与未入榜省份拓展空白提示</div>'
+            '<table><thead><tr><th>分析维度</th><th>观测事实</th><th>核验提示</th></tr></thead>'
+            f'<tbody>{tr}</tbody></table></div>'
+        )
+
+    # L4 Brand Parent Branch & Risk Penetration (STRICTLY hidden when deep_probe_enabled=False)
+    l4_panel = ""
+    if deep_probe_enabled and forensics:
+        ps = forensics.get("parent_summary") if isinstance(forensics.get("parent_summary"), Mapping) else {}
+        e_probes = list(forensics.get("entity_probes") or [])
+        if e_probes:
+            ep_tr = "".join(
+                f'<tr><td><strong>{_esc(x.get("name"))}</strong></td><td>{_esc(x.get("role"))} ({_esc(x.get("ratio"))})</td>'
+                f'<td>{_esc(x.get("risk_score"))} / {_esc(x.get("risk_level"))}</td>'
+                f'<td>{_esc(x.get("penalty_count", 0))}</td><td>{_esc(x.get("litigation_summary"))}</td>'
+                f'<td>{_esc(x.get("risk_flags"))}</td></tr>'
+                for x in e_probes
+            )
+            l4_panel = (
+                f'<div class="card"><div class="panel-title">L4 品牌母体分支结构与食安/涉诉风险穿透（登记分支 {ps.get("branch_total", 0)} 家 · 对外投资 {ps.get("invest_total", 0)} 家）</div>'
+                '<table><thead><tr><th>穿透主体</th><th>股权角色</th><th>风险评分/等级</th><th>行政处罚</th><th>诉讼画像</th><th>食安/合规提示</th></tr></thead>'
+                f'<tbody>{ep_tr}</tbody></table></div>'
+            )
+        else:
+            l4_panel = (
+                '<div class="card"><div class="panel-title">L4 品牌母体分支结构与食安/涉诉风险穿透</div>'
+                f'<p style="font-size:12.5px;color:var(--muted);margin:0;">已跨工商/风险 MCP 穿透 {_esc(fkpis.get("probed_entities", 0))} 家主体，暂未检出行政处罚或司法红线。</p></div>'
+            )
+
+    brand_rows_html = "".join(
+        f'<tr><td><strong>{_esc(b.get("品牌名称"))}</strong></td>'
+        f'<td>{_esc(b.get("一级类别"))} / {_esc(b.get("二级类别"))}</td>'
+        f'<td>{_esc(b.get("起源地"))}</td>'
+        f'<td>{_esc(b.get("门店数"))}</td>'
+        f'<td>{_esc(b.get("商场店数"))}</td></tr>'
+        for b in model.get("brands") or []
+    ) or '<tr><td colspan="5" style="color:#64748b;">当前未返回品牌矩阵记录。</td></tr>'
+
+    offline_rows_html = "".join(
+        f'<tr><td><strong>{_esc(o.get("店铺名称"))}</strong></td>'
+        f'<td><span class="badge">{_esc(o.get("实际品牌"))}</span></td>'
+        f'<td>{_esc(o.get("店铺状态"))}</td>'
+        f'<td>{_esc(o.get("实际地区"))}</td>'
+        f'<td>{_esc(o.get("实际地址"))}</td>'
+        f'<td>{_esc(o.get("人均价格"))}</td></tr>'
+        for o in model.get("offline_records") or []
+    ) or '<tr><td colspan="6" style="color:#64748b;">当前模式未检索线下单店明细。</td></tr>'
+
+    # Extended Catering Suppliers card STRICTLY hidden when extended_enabled=False (--basic-only)
+    sup_card_html = ""
+    if extended_enabled:
+        sup_rows_html = "".join(
+            f'<tr><td><strong>{_esc(s["supplier_name"])}</strong></td>'
+            f'<td>{_esc(s["category"])}</td><td>{_esc(s["brand"])}</td><td>{_esc(s["region"])}</td></tr>'
+            for s in model.get("catering_suppliers") or []
+        ) or '<tr><td colspan="4" style="color:#64748b;">当前查询暂未命中餐饮合作供应商线索。</td></tr>'
+        sup_card_html = (
+            '<div class="card">'
+            '<div class="panel-title">餐饮合作供应商扩展线索</div>'
+            '<table><thead><tr><th>供应商名称</th><th>供应品类 / 范围</th><th>服务品牌</th><th>地区</th></tr></thead>'
+            f'<tbody>{sup_rows_html}</tbody></table></div>'
+        )
+
+    html_doc = f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{_esc(model.get('subject_name'))} · 门店全国布局地图与扩张看板</title>
+<style>
+:root{{--bg:#f4f7fb;--card:#fff;--ink:#0f172a;--muted:#475569;--navy:#0b3768;--accent:#0284c7;--border:#dbe3ef;--amber-bg:#fef3c7;--amber-fg:#92400e;--badge:#e8f1fa;--badge-fg:#0b3768;}}
+body.theme-dark{{--bg:#0b1220;--card:#111a2e;--ink:#e2e8f0;--muted:#94a3b8;--navy:#1e3a5f;--accent:#38bdf8;--border:#24324d;--amber-bg:#3b2d12;--amber-fg:#fcd34d;--badge:#1b2c48;--badge-fg:#93c5fd;}}
+*{{box-sizing:border-box;}}body{{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.55;}}
+.topbar{{background:var(--navy);color:#fff;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}}
+.topbar h1{{margin:0;font-size:20px;}}.topbar .sub{{font-size:12px;opacity:.85;margin-top:4px;}}
+.actions{{display:flex;gap:8px;}}.btn{{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:12px;}}
+.wrap{{max-width:1280px;margin:0 auto;padding:20px;display:flex;flex-direction:column;gap:16px;}}
+.notice{{background:var(--amber-bg);color:var(--amber-fg);border-left:4px solid #d97706;padding:10px 14px;border-radius:8px;font-size:12.5px;}}
+.hygiene-bar{{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;font-size:12.5px;}}
+.kpi-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;}}
+.kpi{{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;}}
+.kl{{font-size:12px;color:var(--muted);}}.kv{{font-size:22px;font-weight:700;color:var(--navy);margin:4px 0;}}body.theme-dark .kv{{color:var(--accent);}}.kh{{font-size:11.5px;color:var(--muted);}}
+.chart-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px;}}
+.chart-card,.card{{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:15px;}}
+.panel-title{{font-weight:700;color:var(--navy);font-size:14px;margin-bottom:10px;border-bottom:2px solid var(--border);padding-bottom:6px;}}
+body.theme-dark .panel-title{{color:var(--accent);}}
+.chart-canvas{{width:100%;height:280px;}}
+.filter-bar{{display:flex;gap:10px;margin-bottom:10px;}}
+.filter-bar input{{padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--ink);font-size:13px;min-width:260px;}}
+table{{width:100%;border-collapse:collapse;font-size:13px;}}th{{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;}}td{{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top;}}
+.badge{{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--badge);color:var(--badge-fg);font-size:11.5px;}}
+@media print{{.actions,.filter-bar{{display:none !important;}}}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div>
+    <h1>{_esc(model.get('subject_name'))} · 门店全国布局地图与扩张看板</h1>
+    <div class="sub">查询模式：{_esc(model.get('mode'))} | 生成时间：{_esc(model.get('generated_at'))} | 离线自包含（china-geo.json 投影）</div>
+  </div>
+  <div class="actions">
+    <button class="btn" onclick="document.body.classList.toggle('theme-dark')">深浅切换</button>
+    <button class="btn" onclick="window.print()">打印/导出 PDF</button>
+  </div>
+</div>
+<div class="wrap">
+  {disc_html}
+  {hygiene_html}
+  <div class="kpi-grid">{kpi_html}</div>
+  <div class="card">
+    <div class="panel-title">中国省级门店布局投影图（离线矢量化底图）</div>
+    {map_svg}
+  </div>
+  {charts_html}
+  {"".join(l3_panels)}
+  {l4_panel}
+  <div class="card">
+    <div class="panel-title">品牌矩阵与商场店分布</div>
+    <table><thead><tr><th>品牌名称</th><th>行业类别</th><th>起源地</th><th>门店数</th><th>商场店数</th></tr></thead><tbody>{brand_rows_html}</tbody></table>
+  </div>
+  <div class="card">
+    <div class="panel-title">线下门店检索明细样本</div>
+    <div class="filter-bar"><input id="storeFilter" type="search" placeholder="筛选店名 / 地区 / 商圈..." oninput="filterStores()"></div>
+    <table><thead><tr><th>店铺名称</th><th>实际品牌</th><th>状态</th><th>实际地区</th><th>实际地址</th><th>人均价格</th></tr></thead><tbody id="storeBody">{offline_rows_html}</tbody></table>
+  </div>
+  {sup_card_html}
+</div>
+<script>{vendor_js}</script>
+<script>
+function filterStores(){{
+  var q=(document.getElementById('storeFilter').value||'').trim().toLowerCase();
+  document.querySelectorAll('#storeBody tr').forEach(function(tr){{
+    tr.style.display=(!q||tr.textContent.toLowerCase().indexOf(q)>=0)?'':'none';
+  }});
+}}
+(function(){{
+  if(typeof echarts==='undefined'||typeof handaasChartOption!=='function')return;
+  document.querySelectorAll('.chart-frame').forEach(function(frame){{
+    var c=frame.querySelector('.chart-canvas');
+    if(!c)return;
+    try{{
+      var spec=JSON.parse(c.getAttribute('data-spec')||'null');
+      var opt=handaasChartOption(spec);
+      if(!opt)return;
+      c.style.display='block';
+      var chart=echarts.init(c);
+      chart.setOption(opt);
+      frame.setAttribute('data-chart-state','interactive');
+      var st=frame.querySelector('.chart-static');if(st)st.style.display='none';
+    }}catch(e){{}}
+  }});
+}})();
+</script>
+</body>
+</html>"""
+    if 'class="chart-canvas"' in html_doc:
+        return embed_static_charts(html_doc, vendor_path)
+    return html_doc
+
+
+def write_store_map_html(payload: Mapping[str, Any], output_path: str | pathlib.Path) -> pathlib.Path:
+    out = pathlib.Path(output_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render_store_map_html(payload), encoding="utf-8")
+    return out

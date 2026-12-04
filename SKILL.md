@@ -19,7 +19,23 @@ description: "Use for generating a professional store big-data report (店铺大
 6. 报告正文必须是专业研究报告风格：只见店铺事实与结构化数据，绝不出现工具名、入参、product_id、内部字段或空表。
 7. 绝不打印 `secret_id`、`secret_key`、签名、token 或原始签名请求。
 8. 默认 dry-run；真实付费 / 凭证调用需用户明确要求且 MCP 连接配置完整。
-9. 数据为空时明确说明数据范围 / 口径，不渲染空表、不臆造事实。
+9. 数据为空时明确说明数据范围 / 口径，不渲染空表、不臆造事实；**按需关闭的可选模块（如 `--basic-only` / `--no-deep-probe`）必须在 Excel 台账与 HTML 地图看板中彻底隐藏对应 Sheet、KPI 与板块，严禁展示“未启用/未开启/未调用”空壳**。
+
+## 分析前需求澄清（表单点选，内置猜想）
+
+若用户仅给出企业名或宽泛的门店/加盟/选址查询意图，**在发起任何计费 MCP 调用前先执行一轮轻量表单澄清**（优先调用 `ask_question` 交互表单，每题首项预填基于上下文推导的 `(推荐)` 猜想，用户直接点选；若用户已明确全部参数或指示“按默认全量直接跑”，则直接采纳 `(推荐)` 跳过）：
+
+1. **门店分析模式（单选）**：`企业品牌矩阵与全国省市渗透 + 母体分支及食安风控穿透 (推荐)` / `仅查基础品牌门店与省市分布（--basic-only --no-deep-probe）` / `按店铺名称/品牌/分类与地区检索单店明细（需 --store-name/--brand/--category）`
+2. **可选扩展与跨 MCP 穿透模块（多选，未选模块交付物直接隐藏）**：
+   - `餐饮合作供应商扩展线索探测 (推荐)` → 未选传 `--basic-only`
+   - `L4 跨工商/风险 MCP 穿透品牌母体分支机构/对外投资结构与食安/涉诉处罚风险 (推荐)` → 未选传 `--no-deep-probe`
+3. **穿透与翻页预算（单选）**：`母体+核心运营子公司 Top 10 + 单页预算 (推荐)` / `仅 L3 城市线级渗透、CR3 与空白省份拆解（关闭 L4，传 --no-deep-probe）`
+
+- **采样分页预算（单选，按需控制计费与统计置信度）**：`快速 1 页（默认初筛，--max-pages 1）` / `标准 5 页（推荐，兼顾复购/分布规律与成本，--max-pages 5）` / `深度 20 页（全量深挖，--max-pages 20）`。若单页截断样本 `< 30` 条，结论引擎自动将明细级发现标注为「样本观察」并在摘要提示扩页建议。
+
+## MCP 回数第一步：数据质检与清洗加工（强制）
+
+获取品牌门店、省市分布、线下门店检索与合作供应商原始数据后，**第一步必须执行 `store_hygiene.py` 清洗加工**：按品牌/城市/省份/店名+地址归一化键严格去重，规范日期格式，拦截负门店数与负人均价异常（保留原始比例精度不擅改），写入审计块至 `data_source.data_hygiene` 后再执行 L3 城市线级渗透、独立口径 CR3、空白省份提示与交付物渲染。
 
 
 - MCP 返回的嵌套 JSON 字符串（如金额 `{"coinType":"人民币","value":430000000.0}`、地址 `{"city":"杭州市",...}`）必须解析为可读文本（如"4.30 亿 人民币"、"浙江省杭州市"），绝不在报告正文、表格或指标中输出原始 JSON 字符串。
@@ -147,6 +163,17 @@ python scripts/render_report.py --input output/store.json --output output/store.
 6. **交付前自检**：正文不出现 `keywordType` 等内部参数；不写“门店数量=品牌影响力”“城市越分散风险越低”等无证据结论。
 
 离线复核已有 JSON（不调用 MCP）：`python scripts/store_content_review.py --input <report.json> --out-dir <dir>`；纯函数为 `store_content_review.apply_content_review(report)`。
+
+<!-- DOMAIN_DELIVERABLES_SKILL_DOC -->
+### 领域原生高价值交付物（Deliverables）
+
+当传入 `--output` 或 `--report-output` 时，采集草稿与 `review_report.py` 终稿会在同目录自动生成下列领域原生交付物（写入 `payload["deliverables"]`）：
+
+- `门店扩张与分布台账_<主体>.xlsx`（``xlsx``）：4-Sheet 门店台账（门店扩张总览 / 品牌与省市分布 / 线下门店明细 / 餐饮供应链线索）
+- `门店全国布局地图与看板_<主体>.html`（``map_html``）：基于本地 `assets/china-geo.json` 离线绘制的中国省份热力地图 `<svg>` + 门店分布交互看板，零外部 CDN
+
+- **控制参数**：`--no-deliverables` 可跳过上述扩展交付物生成；`--basic-only` 可关闭扩展 MCP 探测调用（当前已兼容新增工具：`store_bigdata_catering_suppliers`）。
+- **反幻觉边界**：严格区分企业绑定门店画像与 `--store-name` 关键词检索模式；营业状态与在营门店数以官方最新门店名录复核为准。
 
 若 API 调用失败，明确报出缺失的配置 / 缺失的工具 / MCP 错误 / 参数校验错误 / 上游网络错误，给出 dry-run 命令或配置步骤，绝不暴露密钥。
 

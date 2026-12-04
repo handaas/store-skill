@@ -132,3 +132,15 @@ python scripts/render_report.py --input output/store.json --output output/store.
 CLI 会拒绝 `--out-dir` 的 `report.json` 解析为 `--input` 的调用；输出目标应位于本 skill 的 `output/content-quality-review/`，不得覆盖 `examples/` 或 `test-records/`。
 
 审校复核：完整保留有来源的摘要句子及采集层“数据缺口／主体解析受阻”提示；重审不得引用 `/core_analysis/ai_normalization` 等既有 AI 视图作为原始证据。HTML 与 Markdown 应使用一致的样本数量、趋势顺序及数据列，单元格中的竖线和换行不得破坏表格结构。
+
+<!-- DOMAIN_DELIVERABLES_REFOUT_DOC -->
+## 领域原生交付物契约
+
+除统一骨架报告外，`compose_*.py` 在 `prepare_draft()` 后与 `review_report.py` 在 `apply_review()` 后均会在同目录触发领域交付物渲染，并将元数据写入顶层 `deliverables` 列表（每项含 `kind` / `path` / `title`）：
+
+- **`门店扩张与分布台账_<主体>.xlsx`**（`deliverables[].kind = "`xlsx`"`）：4-Sheet 门店台账（门店扩张总览 / 品牌与省市分布 / 线下门店明细 / 餐饮供应链线索）。
+- **`门店全国布局地图与看板_<主体>.html`**（`deliverables[].kind = "`map_html`"`）：基于本地 `assets/china-geo.json` 离线绘制的中国省份热力地图 `<svg>` + 门店分布交互看板，零外部 CDN。
+
+- **开关与依赖**：需安装 `openpyxl`（及本机 Node.js 用于静态 SVG 预渲染）；支持 `--no-deliverables` 抑制交付件写入；`--basic-only` 关闭扩展 MCP 探测工具（`store_bigdata_catering_suppliers`）。
+- **离线与空值保底**：所有 Office 产物需通过 OOXML Schema 校验；所有 HTML 交付物零外部 CDN，稀疏/空数据回退渲染真实证据覆盖率仪表盘 `<svg>`，不编造业务数值。
+- **领域防幻觉底线**：严格区分企业绑定门店画像与 `--store-name` 关键词检索模式；营业状态与在营门店数以官方最新门店名录复核为准。
