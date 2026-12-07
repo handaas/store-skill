@@ -162,9 +162,9 @@ def build_store_footprint_model(payload: Mapping[str, Any], *, dry_run: bool = F
     sum_mall_stores = sum((_int_val(b.get("商场店数")) or 0) for b in brands)
 
     kpis = [
-        {"label": "查询模式", "value": "企业品牌模式" if mode == "enterprise" else "线下检索模式", "hint": _text(subject.get("keywordType"), "name")},
+        {"label": "商场店汇总", "value": str(sum_mall_stores) if sum_mall_stores else "-", "hint": "购物中心与商场渠道门店汇总"},
         {"label": "旗下品牌数", "value": str(total_brands) if total_brands else "-", "hint": "已返回餐饮品牌记录数"},
-        {"label": "品牌汇总门店数", "value": str(sum_brand_stores) if sum_brand_stores else "-", "hint": f"其中商场店汇总 {sum_mall_stores}" if sum_mall_stores else "仅汇总已返回品牌记录"},
+        {"label": "品牌汇总门店数", "value": str(sum_brand_stores) if sum_brand_stores else "-", "hint": "已返回连锁品牌门店数汇总"},
         {"label": "分布城市 / 省份样本", "value": f"{len(city_stats)} 城 / {len(province_stats)} 省", "hint": "城市与省份口径各自独立统计"},
         {"label": "线下检索 / 供应链线索", "value": f"{len(offline_rows)} / {len(supplier_rows)}", "hint": "本次分页返还门店明细与供应商扩展线索"},
     ]

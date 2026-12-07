@@ -254,7 +254,7 @@ def build_store_workbook(payload: Mapping[str, Any], output_path: str | pathlib.
         r5 = _banner(
             ws5, 7,
             f"{model['subject_name']} · 品牌母体分支机构/对外投资与食安涉诉风险穿透（L4）",
-            f"母体登记分支机构 {ps.get('branch_total', 0)} 家 ｜ 对外投资 {ps.get('invest_total', 0)} 家（跨工商与风险 MCP 穿透结果）。",
+            f"母体登记分支机构 {ps.get('branch_total', 0)} 家 ｜ 对外投资 {ps.get('invest_total', 0)} 家（深度穿透工商与风控记录结果）。",
         )
         e_probes = list(forensics.get("entity_probes") or [])
         if e_probes:
@@ -276,7 +276,7 @@ def build_store_workbook(payload: Mapping[str, Any], output_path: str | pathlib.
                 center_cols={2, 3, 4, 5},
             )
         else:
-            ws5.cell(r5, 1, f"已执行 L4 跨工商/风险 MCP 穿透（探测 {fkpis.get('probed_entities', 0)} 家主体），暂未检出行政处罚或司法红线。").font = _MUTED_FONT
+            ws5.cell(r5, 1, f"已执行 L4 工商与风控深度穿透（探测 {fkpis.get('probed_entities', 0)} 家主体），暂未检出行政处罚或司法红线。").font = _MUTED_FONT
         ws5.freeze_panes = "A5"
 
     out = pathlib.Path(output_path)

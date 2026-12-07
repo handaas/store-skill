@@ -103,7 +103,7 @@ def _build_dry_run_forensics(
         "parent_summary": {"enterprise": subject_name, "branch_total": 42, "invest_total": 6} if deep_probe_enabled else {},
         "entity_probes": e_probes,
         "probe_errors": [],
-        "methodology": "【样例演练】L3 基于清洗后品牌与省市独立口径执行城市线级渗透、各自 CR3 集中度、同城密度与空白省份提示及品牌业态矩阵拆解；L4 跨工商与风险 MCP 穿透品牌母体分支机构/对外投资结构及食安/市场监管处罚风险。",
+        "methodology": "【样例演练】L3 基于清洗后品牌与省市独立口径执行城市线级渗透、各自 CR3 集中度、同城密度与空白省份提示及品牌业态矩阵拆解；L4 深度穿透工商与风控记录品牌母体分支机构/对外投资结构及食安/市场监管处罚风险。",
     }
 
 
@@ -234,5 +234,5 @@ def build_store_forensics(
         "parent_summary": parent_summary,
         "entity_probes": e_probes,
         "probe_errors": probe_errors,
-        "methodology": "L3 严守城市/省份独立口径，执行城市线级渗透、各自样本 CR3 集中度、同城密度/空白省份提示与品牌商场店结构拆解；L4 开启时跨工商与风险 MCP 穿透品牌母体分支机构/对外投资结构与食安/涉诉风险。",
+        "methodology": "L3 严守城市/省份独立口径，执行城市线级渗透、各自样本 CR3 集中度、同城密度/空白省份提示与品牌商场店结构拆解；L4 开启时深度穿透工商与风控记录品牌母体分支机构/对外投资结构与食安/涉诉风险。",
     }

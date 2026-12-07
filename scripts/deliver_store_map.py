@@ -192,7 +192,7 @@ def render_store_map_html(payload: Mapping[str, Any]) -> str:
         + "</div>"
     )
     hygiene_html = (
-        f'<div class="hygiene-bar"><strong>MCP 首步数据质检：</strong>{_esc(hygiene.get("summary_text"))}</div>'
+        f'<div class="hygiene-bar"><strong>首步数据核查：</strong>{_esc(hygiene.get("summary_text"))}</div>'
         if hygiene.get("summary_text") else ""
     )
 
@@ -243,7 +243,7 @@ def render_store_map_html(payload: Mapping[str, Any]) -> str:
         else:
             l4_panel = (
                 '<div class="card"><div class="panel-title">L4 品牌母体分支结构与食安/涉诉风险穿透</div>'
-                f'<p style="font-size:12.5px;color:var(--muted);margin:0;">已跨工商/风险 MCP 穿透 {_esc(fkpis.get("probed_entities", 0))} 家主体，暂未检出行政处罚或司法红线。</p></div>'
+                f'<p style="font-size:12.5px;color:var(--muted);margin:0;">已深度穿透工商与风控记录 {_esc(fkpis.get("probed_entities", 0))} 家主体，暂未检出行政处罚或司法红线。</p></div>'
             )
 
     brand_rows_html = "".join(
@@ -315,7 +315,7 @@ table{{width:100%;border-collapse:collapse;font-size:13px;}}th{{background:var(-
 <div class="topbar">
   <div>
     <h1>{_esc(model.get('subject_name'))} · 门店全国布局地图与扩张看板</h1>
-    <div class="sub">查询模式：{_esc(model.get('mode'))} | 生成时间：{_esc(model.get('generated_at'))} | 离线自包含（china-geo.json 投影）</div>
+    <div class="sub">分析对象：{_esc(model.get('subject_name'))} | 生成时间：{_esc(model.get('generated_at'))}</div>
   </div>
   <div class="actions">
     <button class="btn" onclick="document.body.classList.toggle('theme-dark')">深浅切换</button>
@@ -327,7 +327,7 @@ table{{width:100%;border-collapse:collapse;font-size:13px;}}th{{background:var(-
   {hygiene_html}
   <div class="kpi-grid">{kpi_html}</div>
   <div class="card">
-    <div class="panel-title">中国省级门店布局投影图（离线矢量化底图）</div>
+    <div class="panel-title">中国省级门店分布热力图</div>
     {map_svg}
   </div>
   {charts_html}
