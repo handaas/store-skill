@@ -17,7 +17,7 @@ DOMAIN_REF_BASIS = '公开品牌全国线下门店 POI 与在营状态数据、�
 BRIEF_PREFIX = '门店布局速报'
 LAYOUT_MODE = 'standard'
 
-DOMAIN_GLOSSARY: List[Tuple[str, str]] = [('全国空间分布热力', '基于离线省市地理映射呈现门店密度，直观识别优势大本营区域与待开拓空白省份。'), ('城市线级渗透结构', '按一线/新一线/二线/三线及以下拆解门店占比，判断品牌定位是高线加密还是下沉市场扩张。'), ('在营率与闭店信号', '对比在营门店与停业/闭店记录比例，捕捉区域收缩或单店模型承压迹象。'), ('餐饮/连锁配套供应商', '识别连锁品牌已披露的食材、包材、设备或冷链合作供应商，助力切入连锁大客户供应链。'), ('L4 母体与分支合规', '穿透品牌运营主体及主要区域分公司的食品安全、消防与行政处罚记录。'), ('POI 更新时滞', '线下新开/闭店在地图与公开平台存在一定收录周期，区域精准数量建议结合最新官方小程序核对。')]
+DOMAIN_GLOSSARY: List[Tuple[str, str]] = [('全国空间分布热力', '基于离线省市地理映射呈现门店密度，直观识别优势大本营区域与待开拓空白省份。'), ('城市线级渗透结构', '按一线/新一线/二线/三线及以下拆解门店占比，判断品牌定位是高线加密还是下沉市场扩张。'), ('在营率与闭店信号', '对比在营门店与停业/闭店记录比例，捕捉区域收缩或单店模型承压迹象。'), ('餐饮/连锁配套供应商', '识别连锁品牌已披露的食材、包材、设备或冷链合作供应商，助力切入连锁大客户供应链。'), ('母体与分支合规', '穿透品牌运营主体及主要区域分公司的食品安全、消防与行政处罚记录。'), ('POI 更新时滞', '线下新开/闭店在地图与公开平台存在一定收录周期，区域精准数量建议结合最新官方小程序核对。')]
 
 _LEGACY_COPY_REPLACEMENTS: Tuple[Tuple[str, str], ...] = (
     (
@@ -132,7 +132,7 @@ _HL_PATTERN = re.compile(
     r"人工核实|原件核验|现场验厂|补充核查|签署CP|提前续证|专利FTO|供应商入库|技术标前置对接|联合体投标|备选二供|降本替代|精准破冰|扩样复核|重点跟进|对标突破"
     r")"
     r"|(?P<num>"
-    r"(?:CR\d|P[012](?:/P[012])?|L[1-4](?:\s*[–-]\s*L?[1-4])?|T[1-4]|Q[1-4]|Top\s*\d+)(?:\s*[≈约]\s*\d+(?:\.\d+)?%?)?"
+    r"(?<![A-Za-z0-9-])(?:CR\d|P[012](?:/P[012])?|L[1-4](?:\s*[–-]\s*L?[1-4])?|T[1-4]|Q[1-4]|Top\s*\d+)(?![A-Za-z0-9:])(?:\s*[≈约]\s*\d+(?:\.\d+)?%?)?"
     r"|\d{4}-\d{2}-\d{2}(?:\s*[至–-]\s*\d{4}-\d{2}-\d{2})?"
     r"|\d{4}\s*[–-]\s*\d{4}"
     r"|\d{4}\s*年"
@@ -585,7 +585,7 @@ def _render_top_v2_blocks(payload: Mapping[str, Any]) -> Tuple[str, str]:
         '</div><span class="v2-badge">阅读说明与术语表</span></div>'
         f'<div class="bv-gloss-grid">{gloss_items}</div>'
         '</section>'
-        f'<footer class="v2-print-footer">{_esc(target)} · {_esc(DOMAIN_NAME)}（V2 旗舰出版级打印视图） · 生成日期 {_esc(gen_at)}</footer>'
+        f'<footer class="v2-print-footer">{_esc(target)} · {_esc(DOMAIN_NAME)}（A4 规范打印视图） · 生成日期 {_esc(gen_at)}</footer>'
     )
     return exec_html + cal_html + issues_html, bottom_html
 
@@ -668,9 +668,14 @@ def render_domain_brief_md(payload: Mapping[str, Any]) -> str:
     lines: List[str] = [
         f"# {BRIEF_PREFIX} · {target}",
         "",
+    ]
+    abstract_txt = sanitize_scope_copy(payload.get("abstract") or "").strip()
+    if abstract_txt:
+        lines.extend([f"> {abstract_txt}", ""])
+    lines.extend([
         "## 一、核心决策研判",
         "",
-    ]
+    ])
     for c in cards:
         lines.append(f"- **【{c['tag']}】{c['title']}**：{highlight_conclusion_markdown(c['body'])}")
     lines.extend([
@@ -705,7 +710,7 @@ def render_domain_brief_md(payload: Mapping[str, Any]) -> str:
     lines.extend([
         "",
         "---",
-        f"注：完整交互式筛选看板、矢量图表与可编辑 Office 台账请查看同目录 `.html` 旗舰看板、`.pdf` 与 `.xlsx`/`.docx`/`.pptx` 文件（生成日期：{str(ds.get('generated_at') or '')[:10] or '-'}）。",
+        f"注：完整交互式筛选看板、矢量图表与可编辑 Office 台账请查看同目录 `.html` 交互看板、`.pdf` 与 `.xlsx`/`.docx`/`.pptx` 文件（生成日期：{str(ds.get('generated_at') or '')[:10] or '-'}）。",
     ])
     return "\n".join(lines).rstrip() + "\n"
 

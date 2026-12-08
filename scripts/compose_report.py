@@ -43,6 +43,8 @@ def prepare_draft(payload): return payload
 
 from store_content_review import apply_content_review
 from store_footprint_model import build_store_footprint_model
+from store_hygiene import clean_records_payload, summarize_hygiene
+from store_forensics import build_store_forensics
 from deliver_store_workbook import build_store_workbook
 from deliver_store_map import write_store_map_html
 
@@ -342,6 +344,56 @@ def _derive_core_metrics(metrics: List[Dict[str, Any]], core: Mapping[str, Any])
 # Section builders
 # --------------------------------------------------------------------------- #
 
+def _contact_availability_label(item: Mapping[str, Any]) -> str:
+    hm = item.get("hasMobile")
+    hp = item.get("hasPhone")
+    hc = item.get("hasContact")
+    has_m = str(hm).strip() in ("1", "true", "True", "有")
+    has_p = str(hp).strip() in ("1", "true", "True", "有")
+    has_c = str(hc).strip() in ("1", "true", "True", "有")
+    if has_m and has_p:
+        return "有手机+固话"
+    if has_m:
+        return "有手机"
+    if has_p:
+        return "有固话"
+    if has_c:
+        return "有联系方式"
+    if hm is not None or hp is not None or hc is not None:
+        return "无公开联系方式"
+    return "-"
+
+
+def _parse_offline_row(item: Mapping[str, Any], subject: Mapping[str, Any], *, brand_override: str = "") -> Dict[str, Any]:
+    cls = item.get("ooStoreCalClassification")
+    cls_text = _text(cls) if not isinstance(cls, dict) else "、".join(_text(v) for v in cls.values() if v)
+    actual_brand = _public_value(
+        item.get("ooStoreBrandList") or item.get("ooStoreBrand") or item.get("brandName")
+    ) or "-"
+    resolved_brand = brand_override or (actual_brand if actual_brand != "-" else _text(subject.get("brand")) or "-")
+    return {
+        "所属品牌": resolved_brand,
+        "店铺名称": _text(item.get("ooStoreName")) or "-",
+        "店铺分类": cls_text or "-",
+        "店铺状态": _text(item.get("ooStoreStatus")) or "-",
+        "商圈": _text(item.get("ooStoreTradingArea")) or "-",
+        "人均价格": _text(item.get("ooStorePerCapitaConsumption")) or "-",
+        "店铺排名": _text(item.get("ooStoreRank")) or "-",
+        "联系方式可用": _contact_availability_label(item),
+        "联系渠道数": _text(item.get("contactNumber")) or "-",
+        "实际品牌": actual_brand,
+        "实际地区": _public_value(item.get("address") or item.get("ooStoreAddress")) or "-",
+        "实际地址": _public_value(item.get("ooStoreAddressValue") or item.get("addressValue")) or "-",
+        "查询品牌条件": brand_override or _text(subject.get("brand")) or "-",
+        "查询地区条件": _text(subject.get("address")) or "-",
+        "查询地址条件": _text(subject.get("address_value")) or "-",
+        "品牌匹配验证": ("以实际品牌字段为准" if item.get("ooStoreBrandList") or item.get("ooStoreBrand") or item.get("brandName")
+                       else ("按所属品牌独立检索归集" if brand_override else ("未返回实际品牌，无法逐条验证多品牌条件" if subject.get("brand") else "未设置品牌条件"))),
+        "地址匹配验证": ("以实际地区/地址字段为准" if item.get("address") or item.get("ooStoreAddress") or item.get("ooStoreAddressValue") or item.get("addressValue")
+                       else ("未返回实际地区/地址，无法逐条验证地区条件" if subject.get("address") or subject.get("address_value") else "未设置地址条件")),
+    }
+
+
 def build_subject(mode: str, raw: str, resolved: Mapping[str, Any], keyword_type: str, filters: Mapping[str, Any]) -> Dict[str, Any]:
     subject: Dict[str, Any] = {
         "mode": mode,
@@ -356,6 +408,19 @@ def build_subject(mode: str, raw: str, resolved: Mapping[str, Any], keyword_type
             "resolve_reason": resolved.get("reason", ""),
             "fuzzy_requested": bool(resolved.get("fuzzy_requested")),
         })
+    elif mode == "brand_compare":
+        blist = [str(b).strip() for b in (filters.get("brands") or []) if str(b).strip()]
+        label = " vs ".join(blist) or raw
+        subject.update({
+            "enterprise": "",
+            "matchKeyword": label,
+            "brands": blist,
+            "brand": ";".join(blist),
+            "category": filters.get("category") or "",
+            "address": filters.get("address") or "",
+            "address_value": filters.get("address_value") or "",
+            "with_contact": bool(filters.get("with_contact")),
+        })
     else:
         subject.update({
             "enterprise": "",
@@ -365,6 +430,7 @@ def build_subject(mode: str, raw: str, resolved: Mapping[str, Any], keyword_type
             "category": filters.get("category") or "",
             "address": filters.get("address") or "",
             "address_value": filters.get("address_value") or "",
+            "with_contact": bool(filters.get("with_contact")),
         })
     return subject
 
@@ -423,7 +489,7 @@ def build_metrics(branches: Any, branch_stats: Any, offline_search: Any) -> List
 
 
 def requested_products(subject: Mapping[str, Any]) -> List[Dict[str, str]]:
-    if subject.get("mode") == "search":
+    if subject.get("mode") in ("search", "brand_compare"):
         return [{"name": "线下门店检索", "product_id": "66ed53be15858a879f40242f"}]
     products: List[Dict[str, str]] = []
     if subject.get("fuzzy_requested"):
@@ -437,9 +503,13 @@ def build_caliber(subject: Mapping[str, Any]) -> Dict[str, Any]:
     if subject.get("mode") == "enterprise":
         match_target = subject.get("enterprise") or subject.get("match_raw")
         match_type = "店铺大数据按企业主体匹配；支持企业名称、注册号、统一社会信用代码和企业 ID"
+    elif subject.get("mode") == "brand_compare":
+        blist = subject.get("brands") or []
+        match_target = " vs ".join(blist) or subject.get("match_raw") or "多品牌对比"
+        match_type = "按多品牌分别检索线下门店并横向对标（支持叠加地区、业态与联系方式筛选）"
     else:
         match_target = "、".join([v for v in (subject.get("store_name"), subject.get("brand"), subject.get("category"), subject.get("address"), subject.get("address_value")) if v]) or "线下门店检索条件"
-        match_type = "店铺大数据按门店检索条件匹配（店铺名称 / 经营品牌 / 店铺分类 / 地区 / 地址）"
+        match_type = "店铺大数据按门店检索条件匹配（店铺名称 / 经营品牌 / 店铺分类 / 地区 / 地址" + (" / 仅含联系方式门店" if subject.get("with_contact") else "") + "）"
     products = [item["name"] for item in requested_products(subject)]
     if products == ["企业模糊查询"]:
         match_type = "仅执行企业模糊查询；主体未唯一确认，未调用餐饮品牌门店"
@@ -504,28 +574,7 @@ def build_core_analysis(branches: Any, branch_stats: Any, offline_search: Any, s
     for item in _first_list(offline_search):
         if not isinstance(item, dict):
             continue
-        cls = item.get("ooStoreCalClassification")
-        cls_text = _text(cls) if not isinstance(cls, dict) else "、".join(_text(v) for v in cls.values() if v)
-        offline_rows.append({
-            "店铺名称": _text(item.get("ooStoreName")) or "-",
-            "店铺分类": cls_text or "-",
-            "店铺状态": _text(item.get("ooStoreStatus")) or "-",
-            "商圈": _text(item.get("ooStoreTradingArea")) or "-",
-            "人均价格": _text(item.get("ooStorePerCapitaConsumption")) or "-",
-            "店铺排名": _text(item.get("ooStoreRank")) or "-",
-            "实际品牌": _public_value(
-                item.get("ooStoreBrandList") or item.get("ooStoreBrand") or item.get("brandName")
-            ) or "-",
-            "实际地区": _public_value(item.get("address") or item.get("ooStoreAddress")) or "-",
-            "实际地址": _public_value(item.get("ooStoreAddressValue") or item.get("addressValue")) or "-",
-            "查询品牌条件": _text(subject.get("brand")) or "-",
-            "查询地区条件": _text(subject.get("address")) or "-",
-            "查询地址条件": _text(subject.get("address_value")) or "-",
-            "品牌匹配验证": ("以上游实际品牌字段为准" if item.get("ooStoreBrandList") or item.get("ooStoreBrand") or item.get("brandName")
-                           else ("上游未返回实际品牌，无法逐条验证多品牌条件" if subject.get("brand") else "未设置品牌条件")),
-            "地址匹配验证": ("以上游实际地区/地址字段为准" if item.get("address") or item.get("ooStoreAddress") or item.get("ooStoreAddressValue") or item.get("addressValue")
-                           else ("上游未返回实际地区/地址，无法逐条验证地区条件" if subject.get("address") or subject.get("address_value") else "未设置地址条件")),
-        })
+        offline_rows.append(_parse_offline_row(item, subject))
 
     sections: List[Dict[str, Any]] = []
     if subject.get("mode") == "enterprise":
@@ -545,9 +594,9 @@ def build_core_analysis(branches: Any, branch_stats: Any, offline_search: Any, s
                              "columns": [("省份", "省份"), ("门店数量", "门店数量")]})
     if offline_rows:
         note = (f"本次命中 {offline_total} 条，展示前 {len(offline_rows)} 条" if offline_total is not None
-                else f"上游未返回总量，展示前 {len(offline_rows)} 条")
+                else f"展示当前返回 {len(offline_rows)} 条")
         sections.append({"key": "offline_records", "title": "线下门店检索明细", "kind": "table", "note": note,
-                         "columns": [("店铺名称", "店铺名称"), ("实际品牌", "实际品牌"), ("店铺分类", "店铺分类"), ("店铺状态", "店铺状态"), ("实际地区", "实际地区"), ("实际地址", "实际地址"), ("商圈", "商圈"), ("人均价格", "人均价格"), ("店铺排名", "店铺排名"), ("品牌匹配验证", "品牌匹配验证"), ("地址匹配验证", "地址匹配验证")]})
+                         "columns": [("所属品牌", "所属品牌"), ("店铺名称", "店铺名称"), ("实际品牌", "实际品牌"), ("店铺分类", "店铺分类"), ("店铺状态", "店铺状态"), ("联系方式可用", "联系方式可用"), ("实际地区", "实际地区"), ("实际地址", "实际地址"), ("商圈", "商圈"), ("人均价格", "人均价格"), ("店铺排名", "店铺排名")]})
 
     return {"sections": sections, "brand_records": brand_rows, "branch_city_stats": city_rows,
             "branch_province_stats": province_rows, "offline_records": offline_rows}
@@ -674,12 +723,43 @@ def build_dry_run_payload(
         sample = {}
     sample = sample if isinstance(sample, dict) else {}
     enterprise_resolved = {"enterprise": filters.get("enterprise") or raw, "resolved": True, "reason": "dry-run"}
-    subject = sample.get("subject") or build_subject(mode, raw, enterprise_resolved, keyword_type, filters)
-    subject = {**subject, "mode": mode, "match_raw": raw, "keywordType": keyword_type}
+    if mode == "brand_compare":
+        subject = build_subject(mode, raw, enterprise_resolved, keyword_type, filters)
+    else:
+        subject = sample.get("subject") or build_subject(mode, raw, enterprise_resolved, keyword_type, filters)
+        subject = {**subject, "mode": mode, "match_raw": raw, "keywordType": keyword_type}
     core = dict(sample.get("core_analysis") or {})
+    if mode == "brand_compare":
+        blist = [str(b).strip() for b in (filters.get("brands") or []) if str(b).strip()] or ["示例品牌A", "示例品牌B"]
+        core["brand_comparison"] = [
+            {
+                "品牌名称": b,
+                "线下检索门店数": 1200 - idx * 350,
+                "官方连锁门店数": "-",
+                "商场店数": "-",
+                "样本门店数": 50,
+                "覆盖城市数": f"{18 - idx * 4} 城(样本)",
+                "覆盖省份数": f"{9 - idx * 2} 省(样本)",
+                "平均人均消费": f"约 ¥{22.5 + idx * 4.0:.1f}",
+                "avg_spend_num": round(22.5 + idx * 4.0, 1),
+                "在营门店数": 48 - idx * 3,
+                "含联系方式门店": f"{40 - idx * 5}/50（约 {(40 - idx * 5) * 2}%）",
+                "核心城市样本": "上海市、北京市、杭州市",
+            }
+            for idx, b in enumerate(blist)
+        ]
+        for row in core.get("offline_records") or []:
+            if isinstance(row, dict):
+                row.setdefault("所属品牌", blist[0])
+                row.setdefault("联系方式可用", "有手机")
+        metrics = [
+            {"label": "对比品牌数", "value": f"{len(blist)} 个", "hint": "本次横向对比的线下品牌数"},
+            {"label": "领先品牌检索门店", "value": f"{blist[0]}（1200 家）", "hint": "样例演练数据"},
+        ]
     if not include_extended:
         core.pop("catering_suppliers_raw", None)
-    metrics = sample.get("metrics") or []
+    if mode != "brand_compare":
+        metrics = sample.get("metrics") or []
     _, a1 = clean_records_payload(core.get("brand_records") or [], dataset="品牌门店明细(样例)", key_fields=("品牌名称", "brandName"))
     _, a2 = clean_records_payload(core.get("branch_city_stats") or core.get("branch_stats") or [], dataset="城市分布(样例)", key_fields=("城市", "地区"))
     _, a3 = clean_records_payload(core.get("offline_records") or [], dataset="线下门店(样例)", key_fields=("店铺名称", "实际地址"))
@@ -735,6 +815,9 @@ def _assemble(subject: Mapping[str, Any], core: Mapping[str, Any], metrics: Sequ
         print("⚠️ 质量门禁警告: 所有核心分析维度均无数据", file=sys.stderr)
     if subject.get("mode") == "enterprise":
         title = f"{subject.get('enterprise') or '目标企业'} 店铺大数据报告"
+    elif subject.get("mode") == "brand_compare":
+        blist = subject.get("brands") or []
+        title = f"“{' vs '.join(blist) or '多品牌'}” 线下门店多品牌对比报告"
     else:
         cond = "、".join([v for v in (subject.get("store_name"), subject.get("brand"), subject.get("category")) if v]) or "线下门店"
         title = f"“{cond}” 店铺大数据报告"
@@ -809,10 +892,29 @@ def build_payload_enterprise(
         else:
             suppliers_raw = raw_sup
 
+    # Supplemental offline store sample in enterprise mode so workbook/dashboard includes real store details
+    offline_sample: Any = {}
+    if T_OFFLINE_SEARCH in _available_tool_names():
+        brand_candidates = [
+            _text(r.get("brandName") or r.get("name") or r.get("ooStoreBrand") or r.get("brand"))
+            for r in _first_list(branches)
+            if isinstance(r, Mapping)
+        ]
+        top_brand = next((b for b in brand_candidates if b and b != "-"), "")
+        if top_brand:
+            raw_off = _safe_call(T_OFFLINE_SEARCH, {"ooStoreBrandList": top_brand, "pageIndex": 1, "pageSize": min(max(page_size, 50), 50)})
+            if not _is_api_error(raw_off) and not _first_list(raw_off):
+                raw_off = _safe_call(T_OFFLINE_SEARCH, {"ooStoreName": top_brand, "pageIndex": 1, "pageSize": min(max(page_size, 50), 50)})
+            if isinstance(raw_off, dict) and not _is_api_error(raw_off):
+                offline_sample, off_aud = clean_records_payload(
+                    raw_off, dataset="品牌线下门店抽样明细", key_fields=("ooStoreName", "storeName", "ooStoreAddress", "address"),
+                )
+                hy_audits.append(off_aud)
+
     data_hygiene = summarize_hygiene(hy_audits)
 
     subject = build_subject("enterprise", raw, resolved, keyword_type, {})
-    core = build_core_analysis(branches, branch_stats, {}, subject)
+    core = build_core_analysis(branches, branch_stats, offline_sample, subject)
     if isinstance(suppliers_raw, dict) and not _is_api_error(suppliers_raw):
         core["catering_suppliers_raw"] = suppliers_raw
     metrics = build_metrics(branches, branch_stats, {})
@@ -853,12 +955,9 @@ def build_payload_search(
     deep_probe: bool = False,
     probe_top: int = 10,
 ) -> Dict[str, Any]:
-    from store_hygiene import clean_records_payload, summarize_hygiene
-    from store_forensics import build_store_forensics
-
     if isinstance(max_pages, bool) or not isinstance(max_pages, int) or max_pages < 1:
         raise ValueError("max_pages 必须为正整数")
-    search_args: Dict[str, Any] = {"pageSize": page_size}
+    search_args: Dict[str, Any] = {"pageSize": min(max(page_size, 1), 50)}
     if filters.get("store_name"):
         search_args["ooStoreName"] = filters["store_name"]
     if filters.get("brand"):
@@ -869,9 +968,17 @@ def build_payload_search(
         search_args["address"] = filters["address"]
     if filters.get("address_value"):
         search_args["ooStoreAddressValue"] = filters["address_value"]
+    if filters.get("with_contact"):
+        search_args["hasMobile"] = "1"
     raw_offline = collect_detail_pages(_safe_call, T_OFFLINE_SEARCH, search_args,
                                        get_rows=_first_list, get_total=_safe_total, is_error=_is_api_error,
                                        max_pages=max_pages)
+    if filters.get("with_contact") and not _is_api_error(raw_offline) and not _first_list(raw_offline):
+        fallback_args = {k: v for k, v in search_args.items() if k != "hasMobile"}
+        fallback_args["hasPhone"] = 1
+        raw_offline = collect_detail_pages(_safe_call, T_OFFLINE_SEARCH, fallback_args,
+                                           get_rows=_first_list, get_total=_safe_total, is_error=_is_api_error,
+                                           max_pages=max_pages)
     offline_search, off_aud = clean_records_payload(
         raw_offline,
         dataset="线下门店检索明细",
@@ -879,10 +986,20 @@ def build_payload_search(
     )
     data_hygiene = summarize_hygiene([off_aud])
 
-    raw = filters.get("store_name") or filters.get("brand") or filters.get("category") or ""
+    raw = filters.get("store_name") or filters.get("brand") or filters.get("category") or filters.get("address") or ""
     subject = build_subject("search", raw, {}, "name", filters)
     core = build_core_analysis({}, {}, offline_search, subject)
     metrics = build_metrics({}, {}, offline_search)
+    if filters.get("with_contact"):
+        contact_hits = sum(
+            1 for r in (core.get("offline_records") or [])
+            if isinstance(r, Mapping) and str(r.get("联系方式可用") or "").startswith("有")
+        )
+        metrics.append({
+            "label": "含联系方式样本",
+            "value": f"{contact_hits}/{len(core.get('offline_records') or [])} 家",
+            "hint": "已启用联系方式过滤（手机/固话），便于本地拓展线索跟进",
+        })
     report = attach_pagination(
         _assemble(subject, core, metrics, dry_run=False, tool_errors=_failed_tools({"线下门店检索": offline_search})),
         {"线下门店检索": offline_search},
@@ -900,6 +1017,264 @@ def build_payload_search(
     report["data_source"]["enabled_modules"] = {
         "deep_probe_enabled": False,
         "extended_enabled": False,
+        "with_contact": bool(filters.get("with_contact")),
+    }
+    return synthesize_store_conclusions(report)
+
+
+def _infer_city_and_province_from_store(row: Mapping[str, Any]) -> tuple[str, str]:
+    from store_footprint_model import _CITY_TO_PROVINCE, _infer_province
+    blob = " ".join(str(row.get(k) or "") for k in ("实际地区", "实际地址", "店铺名称", "商圈"))
+    prov = _infer_province(blob)
+    city = ""
+    for c_pre in _CITY_TO_PROVINCE:
+        if c_pre in blob:
+            city = c_pre + "市"
+            if not prov:
+                prov = _CITY_TO_PROVINCE[c_pre]
+            break
+    return city, prov
+
+
+@paid_call_scope
+def build_payload_brands(
+    brands: Sequence[str],
+    filters: Mapping[str, Any],
+    page_size: int = 50,
+    max_pages: int = 1,
+    *,
+    deep_probe: bool = False,
+) -> Dict[str, Any]:
+    """Compare multiple retail/catering brands side by side using store-mcp-server's own tools."""
+    from store_hygiene import clean_records_payload, summarize_hygiene
+    from store_forensics import build_store_forensics
+
+    clean_brands = [b.strip() for b in brands if b and b.strip()][:6]
+    eff_filters = dict(filters)
+    eff_filters["brands"] = clean_brands
+    subject = build_subject("brand_compare", " vs ".join(clean_brands), {}, "name", eff_filters)
+
+    hy_audits: List[Dict[str, Any]] = []
+    comp_rows: List[Dict[str, Any]] = []
+    merged_offline: List[Dict[str, Any]] = []
+    agg_city_counter: Dict[str, int] = {}
+    agg_prov_counter: Dict[str, int] = {}
+    tool_errors: Dict[str, Any] = {}
+    paginated_map: Dict[str, Any] = {}
+    avail_tools = _available_tool_names()
+
+    eff_page_size = min(max(page_size, 50), 50)
+    for brand in clean_brands:
+        q_args: Dict[str, Any] = {"ooStoreBrandList": brand, "pageIndex": 1, "pageSize": eff_page_size}
+        if filters.get("address"):
+            q_args["address"] = filters["address"]
+        if filters.get("category"):
+            q_args["ooStoreCalClassification"] = filters["category"]
+        if filters.get("with_contact"):
+            q_args["hasMobile"] = "1"
+        raw_res = collect_detail_pages(
+            _safe_call, T_OFFLINE_SEARCH, q_args,
+            get_rows=_first_list, get_total=_safe_total, is_error=_is_api_error,
+            max_pages=max_pages,
+        )
+        # Upstream ooStoreBrandList requires exact internal brand-tag spelling; fallback to ooStoreName when empty
+        if not _is_api_error(raw_res) and not _first_list(raw_res):
+            q_fallback = {k: v for k, v in q_args.items() if k != "ooStoreBrandList"}
+            q_fallback["ooStoreName"] = brand
+            raw_res = collect_detail_pages(
+                _safe_call, T_OFFLINE_SEARCH, q_fallback,
+                get_rows=_first_list, get_total=_safe_total, is_error=_is_api_error,
+                max_pages=max_pages,
+            )
+        tool_errors[f"线下门店检索({brand})"] = raw_res
+        cleaned, aud = clean_records_payload(
+            raw_res,
+            dataset=f"品牌线下门店({brand})",
+            key_fields=("ooStoreName", "storeName", "ooStoreAddress", "address"),
+        )
+        hy_audits.append(aud)
+        paginated_map[f"线下门店({brand})"] = cleaned
+        total_n = _int(_safe_total(cleaned, "total"))
+
+        b_offline_rows: List[Dict[str, Any]] = []
+        spend_vals: List[float] = []
+        operating_n = 0
+        contact_n = 0
+        b_cities: Dict[str, int] = {}
+        b_provs: Dict[str, int] = {}
+        for item in _first_list(cleaned):
+            if not isinstance(item, dict):
+                continue
+            row = _parse_offline_row(item, subject, brand_override=brand)
+            b_offline_rows.append(row)
+            merged_offline.append(row)
+            st_s = str(row.get("店铺状态") or "")
+            if any(k in st_s for k in ("营业", "在营")) and not any(k in st_s for k in ("暂停", "尚未", "歇业", "关闭")):
+                operating_n += 1
+            if str(row.get("联系方式可用") or "").startswith("有"):
+                contact_n += 1
+            raw_spend = item.get("ooStorePerCapitaConsumption")
+            try:
+                sv = float(raw_spend)
+                if sv > 0:
+                    spend_vals.append(sv)
+            except (TypeError, ValueError):
+                pass
+            c_name, p_name = _infer_city_and_province_from_store(row)
+            if c_name:
+                b_cities[c_name] = b_cities.get(c_name, 0) + 1
+                agg_city_counter[c_name] = agg_city_counter.get(c_name, 0) + 1
+            if p_name:
+                b_provs[p_name] = b_provs.get(p_name, 0) + 1
+                agg_prov_counter[p_name] = agg_prov_counter.get(p_name, 0) + 1
+
+        # Optional official chain branch enrichment via store's own fuzzy + company_restaurant_branches + branch_stats
+        official_stores: Any = "-"
+        official_malls: Any = "-"
+        official_city_n: Optional[int] = None
+        official_prov_n: Optional[int] = None
+        official_top_cities: List[str] = []
+        if T_FUZZY in avail_tools and T_BRANCHES in avail_tools:
+            fres = _safe_call(T_FUZZY, {"matchKeyword": brand, "pageIndex": 1, "pageSize": 10})
+            cands = [c for c in _first_list(fres) if isinstance(c, dict) and str(c.get("name") or "").strip()]
+            cands.sort(key=lambda c: float(c.get("regCapitalValue") or 0), reverse=True)
+            for cand in cands[:6]:
+                cname = str(cand.get("name") or "").strip()
+                br = _safe_call(T_BRANCHES, {"matchKeyword": cname, "keywordType": "name"})
+                matched_br = None
+                for b_item in _first_list(br.get("storeList") if isinstance(br, dict) else br):
+                    if not isinstance(b_item, dict):
+                        continue
+                    bnm = str(b_item.get("brandName") or "").strip()
+                    if bnm and (brand in bnm or bnm in brand):
+                        matched_br = b_item
+                        break
+                if matched_br:
+                    if matched_br.get("brandStoreNum") is not None:
+                        official_stores = _int(matched_br.get("brandStoreNum")) or matched_br.get("brandStoreNum")
+                    if matched_br.get("mallStoreNum") is not None:
+                        official_malls = _int(matched_br.get("mallStoreNum")) or matched_br.get("mallStoreNum")
+                    c_stats = _first_list(matched_br.get("brandStoreCityStats"))
+                    p_stats = _first_list(matched_br.get("brandStoreProvinceStats"))
+                    bid = str(matched_br.get("brandId") or "").strip()
+                    if (not c_stats or not p_stats) and bid and T_BRANCH_STATS in avail_tools:
+                        bs_extra = _safe_call(T_BRANCH_STATS, {"matchKeyword": bid, "pageIndex": 1, "pageSize": 50})
+                        if isinstance(bs_extra, dict) and not _is_api_error(bs_extra):
+                            c_stats = c_stats or _first_list(bs_extra.get("cityStatsList"))
+                            p_stats = p_stats or _first_list(bs_extra.get("provinceStatsList"))
+                    if c_stats:
+                        official_city_n = len(c_stats)
+                        official_top_cities = [
+                            f"{x.get('city')}({x.get('count')})"
+                            for x in sorted(c_stats, key=lambda r: _int((r or {}).get("count")) or 0, reverse=True)[:3]
+                            if isinstance(x, dict) and x.get("city")
+                        ]
+                        for x in c_stats:
+                            if isinstance(x, dict) and x.get("city"):
+                                cn = str(x["city"]).strip()
+                                cv = _int(x.get("count")) or 0
+                                if cv > 0:
+                                    agg_city_counter[cn] = agg_city_counter.get(cn, 0) + cv
+                    if p_stats:
+                        official_prov_n = len(p_stats)
+                        for x in p_stats:
+                            if isinstance(x, dict) and x.get("province"):
+                                pn = str(x["province"]).strip()
+                                pv = _int(x.get("count")) or 0
+                                if pv > 0:
+                                    agg_prov_counter[pn] = agg_prov_counter.get(pn, 0) + pv
+                    break
+
+        avg_spend_num = round(sum(spend_vals) / len(spend_vals), 1) if spend_vals else None
+        sample_n = len(b_offline_rows)
+        contact_txt = f"{contact_n}/{sample_n}（约 {contact_n / sample_n * 100:.0f}%）" if sample_n else "-"
+        top_cities_txt = (
+            "、".join(official_top_cities)
+            if official_top_cities
+            else ("、".join(f"{k}({v})" for k, v in sorted(b_cities.items(), key=lambda kv: kv[1], reverse=True)[:3]) or "-")
+        )
+        comp_rows.append({
+            "品牌名称": brand,
+            "线下检索门店数": total_n if total_n is not None else sample_n,
+            "官方连锁门店数": official_stores,
+            "商场店数": official_malls,
+            "样本门店数": sample_n,
+            "覆盖城市数": f"{official_city_n} 城" if official_city_n is not None else (f"{len(b_cities)} 城(样本)" if b_cities else "-"),
+            "覆盖省份数": f"{official_prov_n} 省" if official_prov_n is not None else (f"{len(b_provs)} 省(样本)" if b_provs else "-"),
+            "平均人均消费": f"约 ¥{avg_spend_num:.1f}" if avg_spend_num is not None else "-",
+            "avg_spend_num": avg_spend_num,
+            "在营门店数": operating_n,
+            "含联系方式门店": contact_txt,
+            "核心城市样本": top_cities_txt,
+        })
+
+    comp_rows.sort(key=lambda r: int(r.get("线下检索门店数") or 0), reverse=True)
+    city_rows = [{"城市": k, "门店数量": str(v)} for k, v in sorted(agg_city_counter.items(), key=lambda kv: kv[1], reverse=True)[:20]]
+    prov_rows = [{"省份": k, "门店数量": str(v)} for k, v in sorted(agg_prov_counter.items(), key=lambda kv: kv[1], reverse=True)[:34]]
+
+    sections: List[Dict[str, Any]] = [
+        {
+            "key": "brand_comparison",
+            "title": "多品牌线下门店横向对比",
+            "kind": "table",
+            "note": f"横向对比 {len(comp_rows)} 个品牌线下门店总量、样本人均消费与覆盖范围（每品牌独立检索）",
+            "columns": [
+                ("品牌名称", "品牌名称"), ("线下检索门店数", "线下检索门店数"), ("官方连锁门店数", "官方连锁门店数"),
+                ("样本门店数", "样本门店数"), ("覆盖城市数", "覆盖城市数"), ("覆盖省份数", "覆盖省份数"),
+                ("平均人均消费", "平均人均消费"), ("含联系方式门店", "含联系方式门店"), ("核心城市样本", "核心城市样本"),
+            ],
+        },
+        {
+            "key": "offline_records",
+            "title": "各品牌代表性线下门店明细",
+            "kind": "table",
+            "note": f"共汇集 {len(merged_offline)} 条代表性线下门店样本，按「所属品牌」独立标注",
+            "columns": [
+                ("所属品牌", "所属品牌"), ("店铺名称", "店铺名称"), ("店铺分类", "店铺分类"),
+                ("店铺状态", "店铺状态"), ("联系方式可用", "联系方式可用"), ("实际地区", "实际地区"),
+                ("实际地址", "实际地址"), ("商圈", "商圈"), ("人均价格", "人均价格"),
+            ],
+        },
+    ]
+    core: Dict[str, Any] = {
+        "sections": sections,
+        "brand_records": [],
+        "brand_comparison": comp_rows,
+        "branch_city_stats": city_rows,
+        "branch_province_stats": prov_rows,
+        "offline_records": merged_offline,
+    }
+
+    metrics: List[Dict[str, Any]] = [
+        {"label": "对比品牌数", "value": f"{len(comp_rows)} 个", "hint": "本次横向对标品牌数量"},
+    ]
+    for cr in comp_rows[:4]:
+        metrics.append({
+            "label": f"{cr['品牌名称']} 门店数",
+            "value": f"{int(cr['线下检索门店数']):,}",
+            "hint": f"样本均价 {cr['平均人均消费']}｜{cr['覆盖城市数']}",
+        })
+
+    data_hygiene = summarize_hygiene(hy_audits)
+    report = attach_pagination(
+        _assemble(subject, core, metrics, dry_run=False, tool_errors=_failed_tools(tool_errors)),
+        paginated_map,
+    )
+    fp_model = build_store_footprint_model(report, dry_run=False)
+    report["core_analysis"]["store_footprint"] = fp_model
+    report["core_analysis"]["store_forensics"] = build_store_forensics(
+        fp_model,
+        probe_result=None,
+        extended_enabled=False,
+        deep_probe_enabled=False,
+        dry_run=False,
+    )
+    report.setdefault("data_source", {})["data_hygiene"] = data_hygiene
+    report["data_source"]["enabled_modules"] = {
+        "deep_probe_enabled": False,
+        "extended_enabled": False,
+        "brand_compare_enabled": True,
+        "with_contact": bool(filters.get("with_contact")),
     }
     return synthesize_store_conclusions(report)
 
@@ -909,45 +1284,53 @@ def build_payload_search(
 # --------------------------------------------------------------------------- #
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Compose a store big-data report via the store MCP. Two modes: enterprise (--enterprise) or search (--store-name/--brand/--category).")
+    parser = argparse.ArgumentParser(description="Compose a store big-data report via the store MCP. Modes: enterprise (--enterprise), brand comparison (--brands), or search (--store-name/--brand/--category/--region).")
     parser.add_argument("--enterprise", default=None, help="企业全称或关键词（关键词将自动模糊补全）；启用企业模式：餐饮品牌门店 + 门店分布统计")
     parser.add_argument("--keyword-type", default="name", help="主体类型：name/nameId/regNumber/socialCreditCode（仅企业模式）")
+    parser.add_argument("--brands", default=None, help="多品牌横向对比（逗号或分号分隔，例如 \"瑞幸咖啡,库迪咖啡\"）")
     parser.add_argument("--store-name", default=None, help="店铺名称（启用检索模式）")
     parser.add_argument("--brand", default=None, help="经营品牌（启用检索模式，多选用英文分号分隔）")
     parser.add_argument("--category", default=None, help="店铺分类（启用检索模式，格式如 汽车服务,汽车维修；多选用英文分号分隔）")
-    parser.add_argument("--address", default=None, help="地区过滤（检索模式），如 广东省,广州市")
+    parser.add_argument("--address", "--region", dest="address", default=None, help="地区过滤（检索/对比模式），如 广东省,广州市 或 上海")
     parser.add_argument("--address-value", default=None, help="店铺地址关键词（检索模式）")
+    parser.add_argument("--with-contact", action="store_true", help="仅筛选具备联系方式（手机/固话）的线下门店，用于本地商机线索导出")
     parser.add_argument("--page-size", type=int, default=10, help="分页大小（最多 50）")
-    parser.add_argument("--max-pages", type=int, default=1, help="检索模式：线下门店检索明细的付费调用页数上限，默认1；先按 total 估算，只有必要且已授权时提高")
-    parser.add_argument("--dry-run", action="store_true", help="不调用真实 MCP，使用样例数据组装报告骨架")
+    parser.add_argument("--max-pages", type=int, default=1, help="检索模式：线下门店检索明细的付费调用页数上限，默认1")
+    parser.add_argument("--dry-run", action="store_true", help="不调用真实数据服务，使用样例数据组装报告骨架")
     parser.add_argument("--output", help="输出 JSON 路径；省略则打印到 stdout")
     parser.add_argument("--report-output", help="同时输出 HTML 报告（.html）与 Markdown 报告（.md）")
     parser.add_argument("--pdf-output", help="额外输出 PDF 报告（.pdf）；需要 Playwright + Chromium")
     parser.add_argument("--basic-only", action="store_true", help="仅调用基础门店工具，不探测餐饮供应商扩展接口，交付物彻底隐藏供应链板块")
-    parser.add_argument("--probe-top", type=int, default=10, help="L4 跨工商/风险 MCP 穿透品牌母体及区域运营子公司上限（默认 10）")
-    parser.add_argument("--no-deep-probe", action="store_true", help="关闭 L4 跨 MCP 品牌母体分支结构与食安/涉诉风险穿透，交付物彻底隐藏 L4 板块")
+    parser.add_argument("--probe-top", type=int, default=10, help="品牌母体及区域运营子公司合规穿透上限（默认 10）")
+    parser.add_argument("--no-deep-probe", action="store_true", help="关闭品牌母体分支结构与食安/涉诉风险穿透，交付物隐藏对应板块")
     parser.add_argument("--no-deliverables", action="store_true", help="跳过生成门店扩张 Excel 与离线地图 HTML")
     args = parser.parse_args()
 
+    brand_list = [b.strip() for b in _re.split(r"[,，;；]+", args.brands or "") if b.strip()] if args.brands else []
     search_mode = any([args.store_name, args.brand, args.category, args.address, args.address_value])
-    if not args.enterprise and not search_mode:
-        parser.error("必须提供 --enterprise（企业模式）或 --store-name/--brand/--category 之一（检索模式）")
+    if not args.enterprise and not brand_list and not search_mode:
+        parser.error("必须提供 --enterprise（企业模式）、--brands（多品牌对比）或 --store-name/--brand/--category/--region 之一（检索模式）")
     if args.max_pages < 1:
         raise SystemExit("--max-pages 必须为正整数")
 
-    if args.enterprise:
+    if brand_list:
+        mode = "brand_compare"
+        raw = " vs ".join(brand_list)
+    elif args.enterprise:
         mode = "enterprise"
         raw = args.enterprise
     else:
         mode = "search"
-        raw = args.store_name or args.brand or args.category or ""
+        raw = args.store_name or args.brand or args.category or args.address or ""
 
     filters = {
         "store_name": args.store_name,
         "brand": args.brand,
+        "brands": brand_list,
         "category": args.category,
         "address": args.address,
         "address_value": args.address_value,
+        "with_contact": bool(args.with_contact),
         "enterprise": args.enterprise,
     }
 
@@ -961,6 +1344,14 @@ def main() -> None:
             args.keyword_type,
             filters,
             include_extended=ext_on,
+            deep_probe=deep_on,
+        )
+    elif mode == "brand_compare":
+        payload = build_payload_brands(
+            brand_list,
+            filters,
+            max(args.page_size, 50),
+            args.max_pages,
             deep_probe=deep_on,
         )
     elif mode == "enterprise":

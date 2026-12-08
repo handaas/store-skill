@@ -145,7 +145,35 @@ def render_store_map_html(payload: Mapping[str, Any]) -> str:
     vendor_js = vendor_path.read_text(encoding="utf-8") if vendor_path.exists() else ""
 
     map_svg = _render_china_map_svg(model, geo_path)
+    brand_comp = [x for x in (model.get("brand_comparison") or []) if isinstance(x, Mapping)]
     charts: List[str] = []
+    if brand_comp:
+        charts.append(
+            _chart_block(
+                "多品牌线下门店规模对比（家）",
+                "bar",
+                {
+                    "type": "bar",
+                    "orient": "v",
+                    "names": [str(x.get("品牌名称") or "-") for x in brand_comp],
+                    "values": [int(x.get("线下检索门店数") or 0) for x in brand_comp],
+                },
+            )
+        )
+        spend_items = [x for x in brand_comp if x.get("avg_spend_num") is not None]
+        if spend_items:
+            charts.append(
+                _chart_block(
+                    "各品牌样本平均人均消费对比（元）",
+                    "bar",
+                    {
+                        "type": "bar",
+                        "orient": "v",
+                        "names": [str(x.get("品牌名称") or "-") for x in spend_items],
+                        "values": [float(x.get("avg_spend_num") or 0) for x in spend_items],
+                    },
+                )
+            )
     if model.get("city_stats"):
         top_c = model["city_stats"][:10][::-1]
         charts.append(
@@ -180,15 +208,48 @@ def render_store_map_html(payload: Mapping[str, Any]) -> str:
         )
     if deep_probe_enabled and forensics:
         kpi_cards.append(
-            f'<div class="kpi"><div class="kl">L4 母体分支/合规穿透</div>'
+            f'<div class="kpi"><div class="kl">母体分支与合规穿透</div>'
             f'<div class="kv">{_esc(fkpis.get("parent_branch_total", 0))} 分支 / {_esc(fkpis.get("probed_entities", 0))} 主体</div>'
             f'<div class="kh">食安/涉诉提醒 {_esc(fkpis.get("compliance_alerts", 0))} 家</div></div>'
         )
+    existing_labels = {str(k.get("label") or "") for k in (model.get("kpis") or [])}
+    for m in payload.get("metrics") or []:
+        if isinstance(m, Mapping) and str(m.get("label") or "") == "线下门店检索结果" and "线下门店检索结果" not in existing_labels:
+            kpi_cards.append(
+                f'<div class="kpi"><div class="kl">{_esc(m.get("label"))}</div>'
+                f'<div class="kv">{_esc(m.get("value"))}</div>'
+                f'<div class="kh">{_esc(m.get("hint") or "")}</div></div>'
+            )
+            existing_labels.add("线下门店检索结果")
     kpi_html = "".join(kpi_cards)
 
+    brand_comp_html = ""
+    if brand_comp:
+        bc_tr = "".join(
+            f'<tr><td><strong>{_esc(x.get("品牌名称"))}</strong></td>'
+            f'<td><strong>{int(x.get("线下检索门店数") or 0):,}</strong></td>'
+            f'<td>{_esc(x.get("官方连锁门店数", "-"))}</td>'
+            f'<td>{_esc(x.get("样本门店数", "-"))}</td>'
+            f'<td>{_esc(x.get("覆盖城市数", "-"))} / {_esc(x.get("覆盖省份数", "-"))}</td>'
+            f'<td><span class="badge">{_esc(x.get("平均人均消费", "-"))}</span></td>'
+            f'<td>{_esc(x.get("含联系方式门店", "-"))}</td>'
+            f'<td>{_esc(x.get("核心城市样本", "-"))}</td></tr>'
+            for x in brand_comp
+        )
+        brand_comp_html = (
+            '<div class="card">'
+            '<div class="panel-title">多品牌线下门店横向对比矩阵</div>'
+            '<table><thead><tr><th>品牌名称</th><th>线下检索门店数</th><th>官方连锁门店数</th><th>入样门店</th><th>覆盖城/省</th><th>样本平均人均消费</th><th>含联系方式比例</th><th>核心城市样本</th></tr></thead>'
+            f'<tbody>{bc_tr}</tbody></table></div>'
+        )
+
+    disc_items = list(model.get("disclosures") or [])
+    abs_txt = str(payload.get("abstract") or "").strip()
+    if abs_txt and abs_txt not in disc_items:
+        disc_items.insert(0, abs_txt)
     disc_html = (
         '<div class="notice">'
-        + "".join(f'<div>• {_esc(d)}</div>' for d in model.get("disclosures") or [])
+        + "".join(f'<div>• {_esc(d)}</div>' for d in disc_items)
         + "</div>"
     )
     hygiene_html = (
@@ -206,7 +267,7 @@ def render_store_map_html(payload: Mapping[str, Any]) -> str:
             for x in ct_rows
         )
         l3_panels.append(
-            f'<div class="card"><div class="panel-title">L3 城市线级渗透结构（城市样本 CR3：{_esc(fkpis.get("city_cr3_text", "-"))}）</div>'
+            f'<div class="card"><div class="panel-title">城市线级渗透结构（城市样本 CR3：{_esc(fkpis.get("city_cr3_text", "-"))}）</div>'
             '<table><thead><tr><th>城市线级</th><th>城市数</th><th>样本门店数</th><th>占比推算</th><th>口径说明</th></tr></thead>'
             f'<tbody>{tr}</tbody></table></div>'
         )
@@ -217,12 +278,12 @@ def render_store_map_html(payload: Mapping[str, Any]) -> str:
             for x in ws_rows
         )
         l3_panels.append(
-            '<div class="card"><div class="panel-title">L3 同城密度与未入榜省份拓展空白提示</div>'
+            '<div class="card"><div class="panel-title">同城密度与未入榜省份拓展空白提示</div>'
             '<table><thead><tr><th>分析维度</th><th>观测事实</th><th>核验提示</th></tr></thead>'
             f'<tbody>{tr}</tbody></table></div>'
         )
 
-    # L4 Brand Parent Branch & Risk Penetration (STRICTLY hidden when deep_probe_enabled=False)
+    # Brand Parent Branch & Risk Penetration (STRICTLY hidden when deep_probe_enabled=False)
     l4_panel = ""
     if deep_probe_enabled and forensics:
         ps = forensics.get("parent_summary") if isinstance(forensics.get("parent_summary"), Mapping) else {}
@@ -236,13 +297,13 @@ def render_store_map_html(payload: Mapping[str, Any]) -> str:
                 for x in e_probes
             )
             l4_panel = (
-                f'<div class="card"><div class="panel-title">L4 品牌母体分支结构与食安/涉诉风险穿透（登记分支 {ps.get("branch_total", 0)} 家 · 对外投资 {ps.get("invest_total", 0)} 家）</div>'
+                f'<div class="card"><div class="panel-title">品牌母体分支结构与食安/涉诉风险穿透（登记分支 {ps.get("branch_total", 0)} 家 · 对外投资 {ps.get("invest_total", 0)} 家）</div>'
                 '<table><thead><tr><th>穿透主体</th><th>股权角色</th><th>风险评分/等级</th><th>行政处罚</th><th>诉讼画像</th><th>食安/合规提示</th></tr></thead>'
                 f'<tbody>{ep_tr}</tbody></table></div>'
             )
         else:
             l4_panel = (
-                '<div class="card"><div class="panel-title">L4 品牌母体分支结构与食安/涉诉风险穿透</div>'
+                '<div class="card"><div class="panel-title">品牌母体分支结构与食安/涉诉风险穿透</div>'
                 f'<p style="font-size:12.5px;color:var(--muted);margin:0;">已深度穿透工商与风控记录 {_esc(fkpis.get("probed_entities", 0))} 家主体，暂未检出行政处罚或司法红线。</p></div>'
             )
 
@@ -255,15 +316,24 @@ def render_store_map_html(payload: Mapping[str, Any]) -> str:
         for b in model.get("brands") or []
     ) or '<tr><td colspan="5" style="color:#64748b;">当前未返回品牌矩阵记录。</td></tr>'
 
+    brand_opts = list(dict.fromkeys(str(o.get("所属品牌") or o.get("实际品牌") or "") for o in (model.get("offline_records") or []) if str(o.get("所属品牌") or o.get("实际品牌") or "") not in ("", "-")))
+    brand_sel_html = (
+        '<select id="brandSel" onchange="filterStores()" style="padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--ink);font-size:13px;"><option value="">全部品牌</option>'
+        + "".join(f'<option value="{_esc(b)}">{_esc(b)}</option>' for b in brand_opts)
+        + '</select>'
+    ) if len(brand_opts) >= 2 else ""
+
     offline_rows_html = "".join(
-        f'<tr><td><strong>{_esc(o.get("店铺名称"))}</strong></td>'
-        f'<td><span class="badge">{_esc(o.get("实际品牌"))}</span></td>'
+        f'<tr data-brand="{_esc(o.get("所属品牌") or o.get("实际品牌") or "-")}">'
+        f'<td><span class="badge">{_esc(o.get("所属品牌") or o.get("实际品牌") or "-")}</span></td>'
+        f'<td><strong>{_esc(o.get("店铺名称"))}</strong></td>'
         f'<td>{_esc(o.get("店铺状态"))}</td>'
+        f'<td>{_esc(o.get("联系方式可用", "-"))}</td>'
         f'<td>{_esc(o.get("实际地区"))}</td>'
         f'<td>{_esc(o.get("实际地址"))}</td>'
         f'<td>{_esc(o.get("人均价格"))}</td></tr>'
         for o in model.get("offline_records") or []
-    ) or '<tr><td colspan="6" style="color:#64748b;">当前模式未检索线下单店明细。</td></tr>'
+    ) or '<tr><td colspan="7" style="color:#64748b;">当前模式未检索线下单店明细。</td></tr>'
 
     # Extended Catering Suppliers card STRICTLY hidden when extended_enabled=False (--basic-only)
     sup_card_html = ""
@@ -326,6 +396,7 @@ table{{width:100%;border-collapse:collapse;font-size:13px;}}th{{background:var(-
   {disc_html}
   {hygiene_html}
   <div class="kpi-grid">{kpi_html}</div>
+  {brand_comp_html}
   <div class="card">
     <div class="panel-title">中国省级门店分布热力图</div>
     {map_svg}
@@ -333,14 +404,11 @@ table{{width:100%;border-collapse:collapse;font-size:13px;}}th{{background:var(-
   {charts_html}
   {"".join(l3_panels)}
   {l4_panel}
-  <div class="card">
-    <div class="panel-title">品牌矩阵与商场店分布</div>
-    <table><thead><tr><th>品牌名称</th><th>行业类别</th><th>起源地</th><th>门店数</th><th>商场店数</th></tr></thead><tbody>{brand_rows_html}</tbody></table>
-  </div>
+  {"" if brand_comp else f'<div class="card"><div class="panel-title">品牌矩阵与商场店分布</div><table><thead><tr><th>品牌名称</th><th>行业类别</th><th>起源地</th><th>门店数</th><th>商场店数</th></tr></thead><tbody>{brand_rows_html}</tbody></table></div>'}
   <div class="card">
     <div class="panel-title">线下门店检索明细样本</div>
-    <div class="filter-bar"><input id="storeFilter" type="search" placeholder="筛选店名 / 地区 / 商圈..." oninput="filterStores()"></div>
-    <table><thead><tr><th>店铺名称</th><th>实际品牌</th><th>状态</th><th>实际地区</th><th>实际地址</th><th>人均价格</th></tr></thead><tbody id="storeBody">{offline_rows_html}</tbody></table>
+    <div class="filter-bar"><input id="storeFilter" type="search" placeholder="筛选品牌 / 店名 / 地区 / 商圈..." oninput="filterStores()">{brand_sel_html}</div>
+    <table><thead><tr><th>所属品牌</th><th>店铺名称</th><th>状态</th><th>联系方式</th><th>实际地区</th><th>实际地址</th><th>人均价格</th></tr></thead><tbody id="storeBody">{offline_rows_html}</tbody></table>
   </div>
   {sup_card_html}
 </div>
@@ -348,8 +416,11 @@ table{{width:100%;border-collapse:collapse;font-size:13px;}}th{{background:var(-
 <script>
 function filterStores(){{
   var q=(document.getElementById('storeFilter').value||'').trim().toLowerCase();
+  var bSel=document.getElementById('brandSel');
+  var bVal=bSel?(bSel.value||''):'';
   document.querySelectorAll('#storeBody tr').forEach(function(tr){{
-    tr.style.display=(!q||tr.textContent.toLowerCase().indexOf(q)>=0)?'':'none';
+    var ok=(!q||tr.textContent.toLowerCase().indexOf(q)>=0)&&(!bVal||(tr.getAttribute('data-brand')||'')===bVal);
+    tr.style.display=ok?'':'none';
   }});
 }}
 (function(){{

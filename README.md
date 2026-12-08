@@ -1,49 +1,58 @@
-# 品牌线下门店布局与扩张洞察 Skill（`store-skill` V2）
+# 线下连锁门店扩张、多品牌对比与区域拓客（`store-skill`）
 
-> 基于 HandaaS 公开企业大数据 MCP，采用 **V2 高质量交付物驱动架构**，输出**单一旗舰双态 HTML（交互看板 + 原生 A4 打印/PDF）+ 领域原生 Office（.xlsx/.docx/.pptx）+ IM 决策速报 + `data.json`**，全面适配 Antigravity、WorkBuddy、Claude Code、Codex 与 Cursor。
+面向连锁拓展、消费研究与本地商业服务团队，支持单品牌门店盘点与 50 家代表单店明细导出、多品牌门店规模与客单价并排对比（`--brands`），以及按区域、品类与联系方式条件筛选导出本地线下门店拓展名单，输出交互网页看板、A4 PDF 报告、Excel 台账、文字速报与 `data.json`。
 
 ## 一句话安装
 
 ```bash
 pip install -r store-skill/requirements.txt
-# （可选）配置远端 MCP 专属环境变量；未配置时自动连接本地 handaas-mcp-server
+
+# （可选）配置远端门店 MCP 服务地址与令牌；未配置时自动连接本地 handaas-mcp-server
 export STORE_MCP_URL="https://mcp.handaas.com/store/store_bigdata"
 export STORE_MCP_TOKEN="<你的专属令牌>"
 ```
 
+> **令牌安全提示**：专属 `STORE_MCP_TOKEN` 由你妥善保管，仅通过受控环境变量或客户端密钥设置注入，请勿写入 URL、代码仓库、日志或对话记录中，如发生泄露请立即轮换。
 
-> **令牌安全提示**：专属 `*_MCP_TOKEN` 由你妥善保管，仅通过受控环境变量或客户端密钥设置注入，请勿写入 URL、代码仓库、日志或对话记录中，如发生泄露请立即轮换。
-## 快速上手
+## 使用方法
 
-### 1. 离线样例 5 秒验通（不消耗 MCP 额度）
+### 1. 离线样例快速验证
 
 ```bash
 python3 store-skill/scripts/collect_data.py \
-  --enterprise "示例科技有限公司" --dry-run \
-  --output-dir store-skill/output/v2/dry_demo \
-  --build
+  --enterprise "示例连锁餐饮有限公司" --dry-run \
+  --output-dir store-skill/output/v2/dry_demo --build
 ```
 
-### 2. 真实分析三步闭环（含出版级 A4 PDF）
+### 2. 单品牌门店分布与代表门店盘点
 
 ```bash
-# Step 1: 采集、清洗与建模
 python3 store-skill/scripts/collect_data.py \
-  --enterprise "<企业全称>" \
-  --max-pages 1 \
-  --output store-skill/output/v2/case1/data.json
-
-# Step 2 (可选): 宿主 AI 基于 data.json 写入 ai_insights.json
-
-# Step 3: 一键编译全套 V2 交付物 + 质量门禁（--pdf 同步导出 A4 PDF）
-python3 store-skill/scripts/build_deliverables.py \
-  --input store-skill/output/v2/case1/data.json \
-  --output-dir store-skill/output/v2/case1 \
-  --pdf
+  --enterprise "瑞幸咖啡（中国）有限公司" \
+  --output-dir store-skill/output/v2/store_case \
+  --build --pdf
 ```
 
-### 3. 交付质量门禁复检
+### 3. 多品牌门店横向对比
 
 ```bash
-python3 store-skill/scripts/verify_gate.py --dir store-skill/output/v2/case1
+python3 store-skill/scripts/collect_data.py \
+  --brands "瑞幸咖啡,库迪咖啡" \
+  --output-dir store-skill/output/v2/store_brands_compare \
+  --build --pdf
+```
+
+### 4. 区域 + 品类 + 带联系方式本地门店拓客
+
+```bash
+python3 store-skill/scripts/collect_data.py \
+  --region "上海" --category "美食,咖啡" --with-contact --page-size 50 \
+  --output-dir store-skill/output/v2/store_sh_coffee \
+  --build --pdf
+```
+
+### 5. 交付质量检查
+
+```bash
+python3 store-skill/scripts/verify_gate.py --dir store-skill/output/v2/store_case
 ```

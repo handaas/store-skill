@@ -124,6 +124,7 @@ def build_store_footprint_model(payload: Mapping[str, Any], *, dry_run: bool = F
             city_rows.append({"城市": area, "门店数量": cnt})
 
     offline_rows = [dict(r) for r in (core.get("offline_records") or []) if isinstance(r, Mapping)]
+    brand_comparison = [dict(r) for r in (core.get("brand_comparison") or []) if isinstance(r, Mapping)]
     supplier_rows = _parse_supplier_rows(core.get("catering_suppliers_raw"))
     metrics = [dict(r) for r in (payload.get("metrics") or []) if isinstance(r, Mapping)]
     insights = [dict(r) for r in (payload.get("insights") or []) if isinstance(r, Mapping)]
@@ -161,28 +162,47 @@ def build_store_footprint_model(payload: Mapping[str, Any], *, dry_run: bool = F
     sum_brand_stores = sum((_int_val(b.get("门店数")) or 0) for b in brands)
     sum_mall_stores = sum((_int_val(b.get("商场店数")) or 0) for b in brands)
 
-    kpis = [
-        {"label": "商场店汇总", "value": str(sum_mall_stores) if sum_mall_stores else "-", "hint": "购物中心与商场渠道门店汇总"},
-        {"label": "旗下品牌数", "value": str(total_brands) if total_brands else "-", "hint": "已返回餐饮品牌记录数"},
-        {"label": "品牌汇总门店数", "value": str(sum_brand_stores) if sum_brand_stores else "-", "hint": "已返回连锁品牌门店数汇总"},
-        {"label": "分布城市 / 省份样本", "value": f"{len(city_stats)} 城 / {len(province_stats)} 省", "hint": "城市与省份口径各自独立统计"},
-        {"label": "线下检索 / 供应链线索", "value": f"{len(offline_rows)} / {len(supplier_rows)}", "hint": "本次分页返还门店明细与供应商扩展线索"},
-    ]
+    if brand_comparison:
+        leader = brand_comparison[0]
+        spends = [float(x["avg_spend_num"]) for x in brand_comparison if x.get("avg_spend_num") is not None]
+        spend_range = (
+            f"¥{min(spends):.1f}–¥{max(spends):.1f}" if len(spends) >= 2
+            else (f"约 ¥{spends[0]:.1f}" if spends else "-")
+        )
+        kpis = [
+            {"label": "横向对比品牌数", "value": f"{len(brand_comparison)} 个", "hint": " vs ".join(str(x.get("品牌名称") or "-") for x in brand_comparison)},
+            {"label": "领先品牌门店总量", "value": f"{leader.get('品牌名称')} {int(leader.get('线下检索门店数') or 0):,} 家", "hint": "线下门店检索命中总量首位"},
+            {"label": "样本平均客单区间", "value": spend_range, "hint": "按各品牌代表样本人均消费均价对比"},
+            {"label": "入样代表性门店", "value": f"{len(offline_rows)} 家", "hint": "按「所属品牌」分列标注联系方式与商圈"},
+            {"label": "样本覆盖省/市", "value": f"{len(province_stats)} 省 / {len(city_stats)} 城", "hint": "按返回门店属地线索汇总"},
+        ]
+    else:
+        kpis = [
+            {"label": "商场店汇总", "value": str(sum_mall_stores) if sum_mall_stores else "-", "hint": "购物中心与商场渠道门店汇总"},
+            {"label": "旗下品牌数", "value": str(total_brands) if total_brands else "-", "hint": "已返回餐饮品牌记录数"},
+            {"label": "品牌汇总门店数", "value": str(sum_brand_stores) if sum_brand_stores else "-", "hint": "已返回连锁品牌门店数汇总"},
+            {"label": "分布城市 / 省份样本", "value": f"{len(city_stats)} 城 / {len(province_stats)} 省", "hint": "城市与省份口径各自独立统计"},
+            {"label": "线下检索 / 供应链线索", "value": f"{len(offline_rows)} / {len(supplier_rows)}", "hint": "本次分页返还门店明细与供应商扩展线索"},
+        ]
 
     disclosures: List[str] = [
         "城市门店分布与省份门店分布属于两个独立统计口径，禁止跨口径混合或简单加总计算集中度。",
         "地图仅按本次返回数据的省份/城市字段投影着色，未披露地理坐标或省份的门店不予虚构补点。",
     ]
+    if subject.get("with_contact"):
+        disclosures.append("已开启联系方式过滤（优先筛选含手机号/固话的线下门店），可用于本地拓展线索核验。")
     if dry_run or ds.get("dry_run"):
-        disclosures.append("当前基于样例数据生成，用于校验地图投影与 4-Sheet 台账结构。")
+        disclosures.append("当前基于样例数据生成，用于校验地图投影与多工作表台账结构。")
 
     return {
         "subject_name": subject_name,
         "mode": mode,
+        "with_contact": bool(subject.get("with_contact")),
         "generated_at": _text(ds.get("generated_at")),
         "dry_run": bool(dry_run or ds.get("dry_run")),
         "kpis": kpis,
         "brands": brands,
+        "brand_comparison": brand_comparison,
         "city_stats": sorted(city_stats, key=lambda x: x["value"], reverse=True),
         "province_stats": sorted(province_stats, key=lambda x: x["value"], reverse=True),
         "offline_records": offline_rows,

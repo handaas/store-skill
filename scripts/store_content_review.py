@@ -62,7 +62,12 @@ def _fix_caliber(report: Dict[str, Any]) -> None:
     caliber = report.get("caliber")
     if not isinstance(caliber, dict):
         return
-    if subject.get("mode") == "search":
+    if subject.get("mode") == "brand_compare":
+        blist = [str(x).strip() for x in (subject.get("brands") or []) if str(x).strip()]
+        caliber["match_target"] = " vs ".join(blist) or "多品牌横向对比"
+        caliber["match_type"] = "按各品牌分别检索公开线下门店并横向对比（含门店总量、覆盖区域、样本人均消费与联系方式可用性）"
+        caliber["limit"] = "数据来自店铺公开数据库；各品牌门店总量来自检索计数，人均消费与城市覆盖基于已返回代表样本汇总，不代表品牌全量财报客单价。"
+    elif subject.get("mode") == "search":
         parts = []
         if subject.get("store_name"):
             parts.append(f"店铺名称：{subject['store_name']}")
@@ -74,8 +79,10 @@ def _fix_caliber(report: Dict[str, Any]) -> None:
             parts.append("地区：" + str(subject["address"]).replace(",", " / "))
         if subject.get("address_value"):
             parts.append(f"地址：{subject['address_value']}")
+        if subject.get("with_contact"):
+            parts.append("联系方式过滤：仅含手机/固话线索")
         caliber["match_target"] = "；".join(parts) or "线下门店检索条件"
-        caliber["match_type"] = "按门店检索条件匹配（店铺名称 / 经营品牌 / 店铺分类 / 地区 / 地址）；检索条件之间是并列筛选，不构成企业主体"
+        caliber["match_type"] = "按门店检索条件匹配（店铺名称 / 经营品牌 / 店铺分类 / 地区 / 地址" + (" / 含联系方式" if subject.get("with_contact") else "") + "）；检索条件之间是并列筛选，不构成企业主体"
         caliber["limit"] = "数据来自店铺公开数据库；少量字段可能存在更新延迟。检索条件为并列筛选，不构成企业主体；多品牌检索值是查询条件，不代表每条记录同时命中全部品牌"
     else:
         caliber["match_type"] = "店铺大数据按企业主体匹配；支持企业名称、注册号、统一社会信用代码和企业 ID"
@@ -247,7 +254,7 @@ def _build_insights(report: Dict[str, Any], core: Dict[str, Any], offline: List[
 
 
 def _core_has_body(core: Mapping[str, Any]) -> bool:
-    return any(core.get(k) for k in ("brand_records", "branch_city_stats", "branch_province_stats", "offline_records"))
+    return any(core.get(k) for k in ("brand_records", "brand_comparison", "branch_city_stats", "branch_province_stats", "offline_records"))
 
 
 def _build_abstract(report: Dict[str, Any]) -> str:
@@ -269,7 +276,10 @@ def _build_abstract(report: Dict[str, Any]) -> str:
     failure = ("本次查询存在上游调用失败维度：" + "、".join(errors) + "；相关字段缺失，不据此生成业务规模或市场结论。"
                if errors else "")
     metrics = [m for m in (report.get("metrics") or []) if isinstance(m, dict)]
-    if subject.get("mode") == "search":
+    if subject.get("mode") == "brand_compare":
+        blist = [str(x).strip() for x in (subject.get("brands") or []) if str(x).strip()]
+        text = f"本报告围绕「{' vs '.join(blist) or '多品牌'}」开展线下门店横向对比，基于店铺公开数据，呈现各品牌门店总量、区域覆盖、样本人均消费与代表性门店明细。"
+    elif subject.get("mode") == "search":
         parts = []
         if subject.get("store_name"):
             parts.append(f"店铺名称：{subject['store_name']}")
@@ -279,6 +289,8 @@ def _build_abstract(report: Dict[str, Any]) -> str:
             parts.append("店铺分类：" + str(subject["category"]).replace(",", " / "))
         if subject.get("address"):
             parts.append("地区：" + str(subject["address"]).replace(",", " / "))
+        if subject.get("with_contact"):
+            parts.append("仅含联系方式门店")
         cond = "；".join(parts) or "门店检索条件"
         text = f"本报告以检索条件（{cond}）为对象，基于店铺公开数据，呈现线下门店检索命中总量与当前样本明细。"
     else:
@@ -356,7 +368,10 @@ def apply_content_review(report: Mapping[str, Any]) -> Dict[str, Any]:
     reviewed["abstract"] = _build_abstract(reviewed)
     reviewed["summary"] = reviewed["abstract"]
     subject = reviewed.get("subject") if isinstance(reviewed.get("subject"), dict) else {}
-    if subject.get("mode") == "search":
+    if subject.get("mode") == "brand_compare":
+        blist = [str(x).strip() for x in (subject.get("brands") or []) if str(x).strip()]
+        reviewed["title"] = f"“{' vs '.join(blist) or '多品牌'}” 多品牌线下门店对比报告"
+    elif subject.get("mode") == "search":
         cond = []
         for key in ("store_name", "brand"):
             if subject.get(key):

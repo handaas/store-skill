@@ -105,7 +105,7 @@ def _pagination_gate(report: Mapping[str, Any]) -> Dict[str, Any]:
 
 def _detail_conf(sample_n: int, gate: Mapping[str, Any], *, is_stats: bool = False, is_l4: bool = False) -> Tuple[str, float]:
     if is_l4:
-        return "高置信(跨源核验)", 1.0
+        return "高置信(多维核验)", 1.0
     if is_stats:
         return "高置信(全量统计)", 0.95
     trunc = gate.get("truncated") or []
@@ -113,7 +113,7 @@ def _detail_conf(sample_n: int, gate: Mapping[str, Any], *, is_stats: bool = Fal
         return f"中置信(样本{sample_n}条)", 0.85
     if trunc and sample_n > 0:
         lbl, f, t = trunc[0]
-        return f"样本观察({f}/{t}条，建议--max-pages 5)", 0.68
+        return f"样本观察({f}/{t}条，可扩样复核)", 0.68
     if sample_n > 0:
         return f"样本观察(样本{sample_n}条)", 0.72
     return "线索观察(待补采)", 0.60
@@ -216,7 +216,7 @@ def _apply_conclusions(
             extra_bits.append(consolidated_limit_note)
         if gate["small_truncated"]:
             lbl, f, t = gate["truncated"][0]
-            gate_txt = f"采样边界提示：{lbl}当前仅采集 {f}/{t} 条，明细级规律标注为「样本观察」，如需全量统计请使用 --max-pages 5 或更高预算。"
+            gate_txt = f"采样边界提示：{lbl}当前仅采集 {f}/{t} 条，明细级规律标注为「样本观察」，如需全量统计可扩大分页采样范围复核。"
             if "采样边界提示" not in str(caliber.get("limit") or ""):
                 extra_bits.append(gate_txt)
         if extra_bits:
@@ -232,12 +232,45 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
     gate = _pagination_gate(report)
     out: List[Dict[str, Any]] = []
 
+    brand_comp = [x for x in (core.get("brand_comparison") or []) if isinstance(x, Mapping)]
+    if brand_comp:
+        conf, cs = _detail_conf(len(brand_comp), gate, is_stats=True)
+        comp_txt = "；".join(
+            f"「{x.get('品牌名称')}」{int(x.get('线下检索门店数') or 0):,} 店（均价 {x.get('平均人均消费', '-')}、{x.get('覆盖城市数', '-')}）"
+            for x in brand_comp[:4]
+        )
+        lead = brand_comp[0]
+        gap_txt = ""
+        if len(brand_comp) >= 2:
+            n0 = int(lead.get("线下检索门店数") or 0)
+            n1 = int(brand_comp[1].get("线下检索门店数") or 0)
+            if n1 > 0:
+                gap_txt = f"，领先品牌规模约为第二名「{brand_comp[1].get('品牌名称')}」的约 {n0 / n1:.2f} 倍"
+        out.append(_mk(
+            "核心发现", conf, cs, "多品牌线下门店对标",
+            f"横向对比 {len(brand_comp)} 个品牌：{comp_txt}{gap_txt}",
+            "各品牌独立执行公开线下门店检索与代表样本统计（均价基于已返回非空样本均值）",
+            "结合各品牌客单价定位、区域空白省份与商场店密度制定差异化选址与渠道竞品策略",
+        ))
+
+    subj = report.get("subject") or {}
+    if subj.get("with_contact") and (core.get("offline_records") or []):
+        off_rows = list(core.get("offline_records") or [])
+        c_hits = sum(1 for r in off_rows if isinstance(r, Mapping) and str(r.get("联系方式可用") or "").startswith("有"))
+        conf, cs = _detail_conf(len(off_rows), gate)
+        out.append(_mk(
+            "核心发现", conf, cs, "本地门店可触达商机筛选",
+            f"已按联系方式可用条件导出 {len(off_rows)} 家区域线下门店线索（其中明确含手机/固话标识 {c_hits} 家）",
+            f"筛选条件：{subj.get('address') or '全区域'} / {subj.get('category') or subj.get('brand') or '全部类目'}",
+            "按商圈与在营状态分级推进电销或地推拜访，外呼前核验店铺最新营业状态",
+        ))
+
     tiers = list(f.get("city_tier_penetration") or [])
     if tiers:
         conf, cs = _detail_conf(0, gate, is_stats=True)
         t_txt = "、".join(f"{t.get('tier')} {t.get('store_count', '-')}店({t.get('share_text', '-')})" for t in tiers[:2])
         out.append(_mk(
-            "核心发现", conf, cs, "L3城市能级渗透结构",
+            "核心发现", conf, cs, "城市能级渗透结构",
             f"门店城市能级分布：{t_txt}",
             f"独立统计省份与城市两套口径，共涵盖 {len(fp.get('province_stats') or [])} 省 / {len(fp.get('city_stats') or [])} 城样本",
             "对照低渗透能级空白市场制定加盟/直营下沉选址优先级",
@@ -247,7 +280,7 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
     if ws:
         conf, cs = _detail_conf(len(ws), gate, is_stats=True)
         out.append(_mk(
-            "核心发现", conf, cs, f"L3{ws[0].get('dimension', '区域密度与空白市场')}",
+            "核心发现", conf, cs, f"{ws[0].get('dimension', '区域密度与空白市场')}",
             f"{ws[0].get('dimension', '核心区域')}：{ws[0].get('detail', '-')}",
             str(ws[0].get("note") or "-"),
             "结合空间地图重点评估空白省份冷链配套与单店加密后的分流风险",
@@ -258,7 +291,7 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
         b0 = bfm[0]
         conf, cs = _detail_conf(len(bfm), gate, is_stats=True)
         out.append(_mk(
-            "核心发现", conf, cs, "L3品牌门店与商场占比结构",
+            "核心发现", conf, cs, "品牌门店与商场占比结构",
             f"主力品牌「{b0.get('brand')}」（{b0.get('format')}）汇总 {b0.get('stores')} 家门店，其中商场店 {b0.get('mall_stores')} 家（{b0.get('mall_ratio')}）",
             f"母体对外投资 {((f.get('parent_summary') or {}).get('invest_total', 0))} 家关联主体",
             "结合商场店租金敏感度与餐饮共享供应链评估品牌盈利韧性",
@@ -268,7 +301,7 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
     if sups:
         conf, cs = _detail_conf(len(sups), gate)
         out.append(_mk(
-            "核心发现", conf, cs, "L3餐饮供应链共享生态",
+            "核心发现", conf, cs, "餐饮供应链共享生态",
             f"识别 {len(sups)} 家合作餐饮供应商（首家：{sups[0].get('supplier_name')}，供应 {sups[0].get('category')}）",
             f"同供品牌生态：{sups[0].get('cooperation_note', '-')}",
             "通过共享头部连锁供应商背书评估品控成熟度与同品类供应链拓展切入点",
@@ -278,9 +311,9 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
     if eps:
         conf, cs = _detail_conf(len(eps), gate, is_l4=True)
         out.append(_mk(
-            "核心发现", conf, cs, "L4品牌主体分支与合规穿透",
+            "核心发现", conf, cs, "品牌主体分支与合规穿透",
             f"穿透 {len(eps)} 家品牌关联主体/分支机构，核验存续状态与司法合规暴露",
-            "跨 enterprise 与 risk 排查连锁加盟体系主体稳定性",
+            "核查连锁运营体系主体工商存续与监管记录",
             "重点抽查区域运营分公司的食安/消防行政处罚记录",
         ))
     return out
