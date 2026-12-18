@@ -234,14 +234,17 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
 
     brand_comp = [x for x in (core.get("brand_comparison") or []) if isinstance(x, Mapping)]
     if brand_comp:
+        region_sample = bool((report.get("data_source") or {}).get("store_region_sample"))
+        count_key = "样本门店数" if region_sample else "线下检索门店数"
+        count_suffix = " 家入样门店" if region_sample else " 店"
         conf, cs = _detail_conf(len(brand_comp), gate, is_stats=True)
         comp_txt = "；".join(
-            f"「{x.get('品牌名称')}」{int(x.get('线下检索门店数') or 0):,} 店（均价 {x.get('平均人均消费', '-')}、{x.get('覆盖城市数', '-')}）"
+            f"「{x.get('品牌名称')}」{int(x.get(count_key) or 0):,}{count_suffix}（均价 {x.get('平均人均消费', '-')}、{x.get('覆盖城市数', '-')}）"
             for x in brand_comp[:4]
         )
         lead = brand_comp[0]
         gap_txt = ""
-        if len(brand_comp) >= 2:
+        if len(brand_comp) >= 2 and not region_sample:
             n0 = int(lead.get("线下检索门店数") or 0)
             n1 = int(brand_comp[1].get("线下检索门店数") or 0)
             if n1 > 0:
@@ -297,24 +300,30 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
             "结合商场店租金敏感度与餐饮共享供应链评估品牌盈利韧性",
         ))
 
-    sups = list(fp.get("suppliers") or [])
+    sups = list(fp.get("catering_suppliers") or fp.get("suppliers") or [])
     if sups:
         conf, cs = _detail_conf(len(sups), gate)
         out.append(_mk(
             "核心发现", conf, cs, "餐饮供应链共享生态",
-            f"识别 {len(sups)} 家合作餐饮供应商（首家：{sups[0].get('supplier_name')}，供应 {sups[0].get('category')}）",
+            f"识别 {len(sups)} 家合作餐饮供应商（代表：{sups[0].get('supplier_name')}，供应 {sups[0].get('category')}）",
             f"同供品牌生态：{sups[0].get('cooperation_note', '-')}",
             "通过共享头部连锁供应商背书评估品控成熟度与同品类供应链拓展切入点",
         ))
 
     eps = list(f.get("entity_probes") or [])
+    dual_top = report.get("risk_dual_track") if isinstance(report.get("risk_dual_track"), Mapping) else {}
     if eps:
         conf, cs = _detail_conf(len(eps), gate, is_l4=True)
+        cur_alerts = sum(1 for x in eps if x.get("has_current_alert"))
+        hist_only = sum(1 for x in eps if not x.get("current_risk_count") and x.get("historical_risk_count"))
+        sev = "高关注" if cur_alerts > 0 else ("中关注" if any(x.get("current_risk_count") for x in eps) else "核心发现")
+        verdict_txt = str(dual_top.get("verdict") or "")
+        verdict_bit = f"；品牌主体司法记录摘要：{verdict_txt}" if verdict_txt else ""
         out.append(_mk(
-            "核心发现", conf, cs, "品牌主体分支与合规穿透",
-            f"穿透 {len(eps)} 家品牌关联主体/分支机构，核验存续状态与司法合规暴露",
-            "核查连锁运营体系主体工商存续与监管记录",
-            "重点抽查区域运营分公司的食安/消防行政处罚记录",
+            sev, conf, cs, "品牌分支及处罚和司法记录",
+            f"核查 {len(eps)} 家品牌母体及子公司：检出当前存续/近12月高危预警 {cur_alerts} 家，仅存12月前历史记录 {hist_only} 家{verdict_bit}",
+            "对行政处罚与司法涉诉严格按当前存续/近12个月与12个月前历史记录分别列示，避免陈旧案件误判当前经营状态",
+            "优先核查有当前失信、限高或近12个月新增处罚、涉诉记录的区域运营子公司，历史已结案件作背景参考",
         ))
     return out
 

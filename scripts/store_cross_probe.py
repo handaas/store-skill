@@ -12,6 +12,11 @@ import pathlib
 import sys
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
+from common import format_source_ratio
+import risk_time_split
+
+from mcp_server_wrapper import local_stdio_env
+
 
 # 单 MCP 闭环配置：生产环境严格仅连接当前 Skill 专属 MCP 服务（store-mcp-server）；
 # 仅在研发测试阶段显式设置 HANDAAS_ALLOW_EXPERIMENTAL_CROSS_MCP=1 时才允许跨源实验探查。
@@ -88,13 +93,8 @@ def _get_connection(domain: str = "own") -> Optional[Dict[str, str]]:
     return _get_experimental_connection(domain)
 
 
-def _resolve_wrapper_path() -> Optional[pathlib.Path]:
-    here = pathlib.Path(__file__).resolve()
-    for base in (here.parents[1], here.parents[2] if len(here.parents) > 2 else here.parents[1]):
-        cand = base / "assets" / "mcp_server_wrapper.py"
-        if cand.is_file():
-            return cand
-    return None
+def _resolve_wrapper_path() -> pathlib.Path:
+    return pathlib.Path(__file__).resolve().parent / "mcp_server_wrapper.py"
 
 def _sys_exec() -> str:
     py = os.environ.get("HANDAAS_MCP_PYTHON", "").strip()
@@ -306,8 +306,9 @@ class _SiblingClient:
                 tok = conn.get("token", "")
                 if tok and "token=" not in conn["url"]:
                     headers["Authorization"] = f"Bearer {tok}"
+                from mcp_client import _make_sse_safe_http_client
                 hc = await self._stack.enter_async_context(
-                    httpx.AsyncClient(headers=headers, timeout=httpx.Timeout(60, read=120), follow_redirects=True)
+                    _make_sse_safe_http_client(httpx, headers=headers, timeout=httpx.Timeout(60, read=120), follow_redirects=True)
                 )
                 streams = await self._stack.enter_async_context(streamable_http_client(url=conn["url"], http_client=hc))
                 r, w, *_ = streams
@@ -317,8 +318,8 @@ class _SiblingClient:
                 spath = pathlib.Path(conn["server_path"])
                 cwd = str(spath.resolve().parents[1])
                 wp = _resolve_wrapper_path()
-                wrapper_args = [str(wp), str(spath)] if wp else [str(spath), "stdio"]
-                params = StdioServerParameters(command=_sys_exec(), args=wrapper_args, env=None, cwd=cwd)
+                wrapper_args = [str(wp), str(spath)]
+                params = StdioServerParameters(command=_sys_exec(), args=wrapper_args, env=local_stdio_env(), cwd=cwd)
                 streams = await self._stack.enter_async_context(stdio_client(params))
                 r, w, *_ = streams
             session = await self._stack.enter_async_context(ClientSession(r, w))
@@ -352,10 +353,114 @@ class _SiblingClient:
             return {"_error": f"[{OWN_SERVER_DIR}:{tool}] {exc}"}
 
 
+def _build_entity_dual_record(
+    name: str,
+    role: str,
+    ratio: str,
+    pen_res: Any,
+    lt_res: Any,
+    *,
+    extra: Optional[Mapping[str, Any]] = None,
+) -> Dict[str, Any]:
+    """Compute a single entity's dual-track (Current/12m vs Historical) compliance & food-safety summary."""
+    lt = _as_result(lt_res) if not _is_err(lt_res) else {}
+    lp = lt.get("profile") if isinstance(lt, dict) and isinstance(lt.get("profile"), dict) else (lt if isinstance(lt, dict) else {})
+    pen_obj = _as_result(pen_res) if not _is_err(pen_res) else {}
+    pen_rows = _first_list(pen_obj) if isinstance(pen_obj, (dict, list)) else []
+    pen_cnt = 0
+    if isinstance(pen_obj, dict):
+        pen_cnt = _pick_int(pen_obj, "punishmentCount", "total", "totalCount", "count") or len(pen_rows)
+    elif isinstance(pen_obj, list):
+        pen_cnt = len(pen_rows)
+
+    dual = risk_time_split.analyze_risk_bundle_dual(
+        litigation_profile=lp if isinstance(lp, Mapping) else None,
+        penalties=pen_obj if isinstance(pen_obj, (Mapping, list)) else None,
+    )
+    dims = dual.get("dimensions") or {}
+    pen_dim = dims.get("penalties") or {}
+    pen_cur = int(pen_dim.get("current") or 0)
+    pen_hist = int(pen_dim.get("historical") or 0)
+
+    ex_cnt = _pick_int(lp, "enforcementTotal", "executedCount", "bzxrCount") or 0
+    sx_cnt = _pick_int(lp, "edTotal", "dishonestCount", "sxCount") or 0
+    xg_cnt = _pick_int(lp, "limitedTotal", "limitHighCount", "xgCount") or 0
+    kt_cnt = _pick_int(lp, "caKaitingTotal", "courtCount", "ktggCount") or 0
+    jd_cnt = _pick_int(lp, "jdTotal") or 0
+    ca_cnt = _pick_int(lp, "caTotal") or 0
+
+    food_hits = sum(
+        1 for r in pen_rows
+        if any(k in json.dumps(r, ensure_ascii=False) for k in ("食品", "餐饮", "卫生", "食药", "市场监管", "消防", "卫生许可"))
+    )
+
+    cur_items = list(dual.get("current_items") or [])
+    hist_items = list(dual.get("historical_items") or [])
+    has_high_cur = any(it.get("severity") == "high" for it in cur_items)
+    has_cur = len(cur_items) > 0
+
+    cur_summary = "；".join(str(x.get("label") or "") for x in cur_items[:3]) if cur_items else "当前存续及近12月未见新增实质风险"
+    hist_summary = "；".join(str(x.get("label") or "") for x in hist_items[:3]) if hist_items else "未检出12个月前历史记录"
+
+    flags: List[str] = []
+    if sx_cnt > 0 or xg_cnt > 0:
+        flags.append(f"当前记录：失信 {sx_cnt} / 限高 {xg_cnt}")
+    if food_hits > 0:
+        flags.append(f"食安/市场监管处罚({food_hits}，近12月 {pen_cur} / 历史 {pen_hist})")
+    elif pen_cnt > 0:
+        flags.append(f"行政处罚({pen_cnt}，近12月 {pen_cur} / 历史 {pen_hist})")
+    enf_dim = dims.get("enforcement") or {}
+    if ex_cnt > 0:
+        flags.append(f"被执行 {ex_cnt}（近12月 {enf_dim.get('current', 0)} / 历史 {enf_dim.get('historical', 0)}）")
+    if kt_cnt > 0:
+        kt_dim = dims.get("court_hearings") or {}
+        flags.append(f"开庭 {kt_cnt}（近期 {kt_dim.get('current', 0)} / 历史 {kt_dim.get('historical', 0)}）")
+
+    rec: Dict[str, Any] = {
+        "name": name,
+        "role": role,
+        "ratio": ratio,
+        "dual_verdict": str(dual.get("verdict") or "低风险清洁"),
+        "current_risk_count": len(cur_items),
+        "historical_risk_count": len(hist_items),
+        "current_high_risk": has_high_cur,
+        "current_risk_summary": cur_summary,
+        "historical_risk_summary": hist_summary,
+        "penalty_count": pen_cnt,
+        "penalties_current": pen_cur,
+        "penalties_historical": pen_hist,
+        "food_safety_penalties": food_hits,
+        "enforcement_total": ex_cnt,
+        "dishonest_total": sx_cnt,
+        "limited_total": xg_cnt,
+        "kaiting_total": kt_cnt,
+        "judgment_total": jd_cnt,
+        "court_annc_total": ca_cnt,
+        "litigation_summary": f"被执行 {ex_cnt} / 失信 {sx_cnt} / 限高 {xg_cnt} / 裁判 {jd_cnt} / 开庭 {kt_cnt}",
+        "risk_flags": "；".join(flags) or "在已查公开记录中未发现行政处罚或高风险司法事项",
+        "has_current_alert": has_high_cur or pen_cur > 0,
+        "has_alert": bool(has_high_cur or pen_cnt > 0 or sx_cnt > 0 or xg_cnt > 0 or ex_cnt > 0),
+        "risk_dual_track": dual,
+    }
+    if extra:
+        rec.update(extra)
+    return rec
+
+
 async def _probe_async(enterprise: str, max_entities: int) -> Dict[str, Any]:
     errors: List[str] = []
     if not enterprise or enterprise == "-":
-        return {"parent_summary": {}, "entity_probes": [], "probed_count": 0, "errors": []}
+        return {
+            "parent_summary": {},
+            "entity_probes": [],
+            "branch_rows": [],
+            "invest_rows": [],
+            "target_risk_dual": {},
+            "probed_count": 0,
+            "alert_count": 0,
+            "current_alert_count": 0,
+            "errors": [],
+        }
 
     async with _SiblingClient(["own"]) as cli:
         br_res, inv_res = await asyncio.gather(
@@ -384,90 +489,117 @@ async def _probe_async(enterprise: str, max_entities: int) -> Dict[str, Any]:
             if any(bad in st for bad in ("注销", "吊销")):
                 continue
             seen.add(nm)
+            raw_ratio = item.get("ratio")
+            if raw_ratio in (None, ""):
+                raw_ratio = item.get("fundedRatio")
+            if raw_ratio in (None, ""):
+                raw_ratio = item.get("investmentRatio")
             queue.append({
                 "name": nm,
                 "role": "区域运营/供应链子公司",
-                "ratio": _text(item.get("ratio") or item.get("fundedRatio") or item.get("investmentRatio")) or "-",
+                "ratio": format_source_ratio(raw_ratio),
             })
 
         async def _one(t: Dict[str, str]) -> Dict[str, Any]:
             nm = t["name"]
-            sc_res, pen_res, lt_res = await asyncio.gather(
-                cli.call("enterprise-risk", "enterprise_risk_insight_score", {"matchKeyword": nm, "keywordType": "name"}),
+            pen_res, lt_res = await asyncio.gather(
                 cli.call("enterprise-risk", "store_bigdata_penalties", {"matchKeyword": nm, "keywordType": "name"}),
                 cli.call("enterprise-risk", "store_bigdata_litigation_risk_profile", {"matchKeyword": nm, "keywordType": "name"}),
             )
-            if _is_err(sc_res) and _is_err(pen_res) and _is_err(lt_res):
-                errors.append(f"{nm}: 风险MCP探测失败")
+            if _is_err(pen_res) and _is_err(lt_res):
+                errors.append(f"{nm}: 公开风控记录核查失败")
+            return _build_entity_dual_record(nm, t["role"], t["ratio"], pen_res, lt_res)
 
-            sc = _as_result(sc_res) if not _is_err(sc_res) else {}
-            lt = _as_result(lt_res) if not _is_err(lt_res) else {}
-            lp = lt.get("profile") if isinstance(lt, dict) and isinstance(lt.get("profile"), dict) else (lt if isinstance(lt, dict) else {})
-            pen_rows = _first_list(pen_res) if not _is_err(pen_res) else []
-            pen_cnt = _total_of(pen_res, len(pen_rows)) if not _is_err(pen_res) else 0
-            ex_cnt = _pick_int(lp, "enforcementTotal", "executedCount", "bzxrCount") or 0
-            sx_cnt = _pick_int(lp, "edTotal", "dishonestCount", "sxCount") or 0
-            xg_cnt = _pick_int(lp, "limitedTotal", "limitHighCount", "xgCount") or 0
-            kt_cnt = _pick_int(lp, "caKaitingTotal", "courtCount", "ktggCount") or 0
+        results = list(await asyncio.gather(*(_one(t) for t in queue[:max_entities])))
 
-            score_v = sc.get("score") if isinstance(sc, dict) else None
-            risk_level = _text(sc.get("riskLevel") or sc.get("grade")) or "-" if isinstance(sc, dict) else "-"
-            food_hits = sum(
-                1 for r in pen_rows
-                if any(k in json.dumps(r, ensure_ascii=False) for k in ("食品", "餐饮", "卫生", "食药", "市场监管", "消防"))
-            )
-
-            flags: List[str] = []
-            if food_hits > 0:
-                flags.append(f"食安/市场监管处罚({food_hits})")
-            elif pen_cnt > 0:
-                flags.append(f"行政处罚({pen_cnt})")
-            if sx_cnt > 0 or xg_cnt > 0:
-                flags.append(f"失信/限高({sx_cnt}/{xg_cnt})")
-            if ex_cnt > 0:
-                flags.append(f"被执行({ex_cnt})")
-            if kt_cnt > 0:
-                flags.append(f"开庭({kt_cnt})")
-
-            has_alert = bool(pen_cnt > 0 or sx_cnt > 0 or xg_cnt > 0 or ex_cnt > 0)
-            return {
-                "name": nm,
-                "role": t["role"],
-                "ratio": t["ratio"],
-                "risk_score": str(score_v) if score_v is not None else "-",
-                "risk_level": risk_level,
-                "penalty_count": pen_cnt,
-                "litigation_summary": f"被执行 {ex_cnt} / 失信 {sx_cnt} / 限高 {xg_cnt} / 开庭 {kt_cnt}",
-                "risk_flags": "、".join(flags) or "暂未检出食安/市场处罚或司法红线",
-                "has_alert": has_alert,
-            }
-
-        results = await asyncio.gather(*(_one(t) for t in queue[:max_entities]))
-
+    target_dual = results[0].get("risk_dual_track") if results else {}
     return {
         "parent_summary": {
             "enterprise": enterprise,
             "branch_total": branch_total,
             "invest_total": invest_total,
         },
+        "branch_rows": br_rows,
+        "invest_rows": inv_rows,
+        "target_risk_dual": target_dual or {},
         "entity_probes": results,
         "probed_count": len(results),
-        "alert_count": sum(1 for x in results if x["has_alert"]),
+        "alert_count": sum(1 for x in results if x.get("has_alert")),
+        "current_alert_count": sum(1 for x in results if x.get("has_current_alert")),
         "errors": errors[:10],
     }
 
 
+async def _probe_entities_dual_async(entities: Sequence[Mapping[str, Any]]) -> Dict[str, Any]:
+    errors: List[str] = []
+    clean_ents = [dict(e) for e in entities if isinstance(e, Mapping) and str(e.get("name") or "").strip()]
+    if not clean_ents:
+        return {"entity_probes": [], "probed_count": 0, "alert_count": 0, "current_alert_count": 0, "errors": []}
+
+    async with _SiblingClient(["own"]) as cli:
+        async def _one(e: Mapping[str, Any]) -> Dict[str, Any]:
+            nm = str(e.get("name") or "").strip()
+            role = str(e.get("role") or "核查主体").strip()
+            ratio = str(e.get("ratio") or "-").strip()
+            pen_res, lt_res = await asyncio.gather(
+                cli.call("enterprise-risk", "store_bigdata_penalties", {"matchKeyword": nm, "keywordType": "name"}),
+                cli.call("enterprise-risk", "store_bigdata_litigation_risk_profile", {"matchKeyword": nm, "keywordType": "name"}),
+            )
+            if _is_err(pen_res) and _is_err(lt_res):
+                errors.append(f"{nm}: 公开风控核查失败")
+            extra = {k: v for k, v in e.items() if k not in ("name", "role", "ratio")}
+            return _build_entity_dual_record(nm, role, ratio, pen_res, lt_res, extra=extra)
+
+        results = list(await asyncio.gather(*(_one(e) for e in clean_ents)))
+
+    return {
+        "entity_probes": results,
+        "probed_count": len(results),
+        "alert_count": sum(1 for x in results if x.get("has_alert")),
+        "current_alert_count": sum(1 for x in results if x.get("has_current_alert")),
+        "errors": errors[:10],
+    }
+
+
+def probe_entities_risk_dual(entities: Sequence[Mapping[str, Any]]) -> Dict[str, Any]:
+    """Synchronously screen an ordered list of entities (e.g. target + Top 6 catering suppliers) with dual-track risk split."""
+    try:
+        return asyncio.run(_probe_entities_dual_async(entities))
+    except Exception as exc:
+        return {
+            "entity_probes": [],
+            "probed_count": 0,
+            "alert_count": 0,
+            "current_alert_count": 0,
+            "errors": [f"主体风险记录核查筛查异常: {exc}"],
+        }
+
+
 def probe_brand_parent_store(enterprise: str, *, max_entities: int = 10) -> Dict[str, Any]:
-    """Synchronously probe brand parent branch/investment layout & risk/penalties via enterprise + enterprise-risk MCPs."""
+    """Synchronously probe brand parent branch/investment layout & dual-track compliance via own store MCP."""
     if not enterprise or enterprise == "-" or max_entities <= 0:
-        return {"parent_summary": {}, "entity_probes": [], "probed_count": 0, "alert_count": 0, "errors": []}
+        return {
+            "parent_summary": {},
+            "branch_rows": [],
+            "invest_rows": [],
+            "target_risk_dual": {},
+            "entity_probes": [],
+            "probed_count": 0,
+            "alert_count": 0,
+            "current_alert_count": 0,
+            "errors": [],
+        }
     try:
         return asyncio.run(_probe_async(enterprise, max_entities=max_entities))
     except Exception as exc:
         return {
             "parent_summary": {},
+            "branch_rows": [],
+            "invest_rows": [],
+            "target_risk_dual": {},
             "entity_probes": [],
             "probed_count": 0,
             "alert_count": 0,
+            "current_alert_count": 0,
             "errors": [f"品牌母体分支与食安风控穿透异常: {exc}"],
         }

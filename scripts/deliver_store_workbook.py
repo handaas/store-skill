@@ -119,8 +119,8 @@ def build_store_workbook(payload: Mapping[str, Any], output_path: str | pathlib.
     ws1.title = "门店扩张总览"
     sub1 = f"模式：{model['mode']} | 生成时间：{model['generated_at']}"
     if hygiene.get("summary_text"):
-        sub1 += f" | 首步质检：{hygiene['summary_text']}"
-    r = _banner(ws1, 3, f"{model['subject_name']} · 门店扩张、线级渗透与地域分布总览", sub1)
+        sub1 += f" | 样本整理：{hygiene['summary_text']}"
+    r = _banner(ws1, 3, f"{model['subject_name']} · 门店规模及省市分布", sub1)
     ws1.cell(r, 1, "一、关键指标与运营口径").font = _SEC_FONT
     kpi_rows = []
     for k in model["kpis"]:
@@ -128,19 +128,19 @@ def build_store_workbook(payload: Mapping[str, Any], output_path: str | pathlib.
         if not extended_enabled and "供应链" in lbl:
             lbl = "线下检索门店样本"
             val = str(len(model["offline_records"]))
-            hint = "本次分页返还门店明细样本"
+            hint = "本次取得的门店明细"
         kpi_rows.append([lbl, val, hint])
     if forensics:
         kpi_rows.append([
-            "城市线级渗透 / 样本 CR3",
+            "城市线级分布及集中度",
             f"一线+新一线 {fkpis.get('tier1_plus_new1_share', '-')}",
             f"城市样本 CR3：{fkpis.get('city_cr3_text', '-')} ｜ 省份样本 CR3：{fkpis.get('province_cr3_text', '-')}",
         ])
     if deep_probe_enabled and forensics:
         kpi_rows.append([
-            "品牌母体分支与风控穿透",
-            f"分支 {fkpis.get('parent_branch_total', 0)} / 投资 {fkpis.get('parent_invest_total', 0)} ｜ 穿透 {fkpis.get('probed_entities', 0)} 家",
-            f"食安/涉诉提醒 {fkpis.get('compliance_alerts', 0)} 家（详见 品牌主体分支与合规穿透 Sheet）",
+            "品牌运营企业的分支机构与相关记录",
+            f"分支 {fkpis.get('parent_branch_total', 0)} / 投资 {fkpis.get('parent_invest_total', 0)} ｜ 核查 {fkpis.get('probed_entities', 0)} 家",
+            f"近12个月有待核实事项 {fkpis.get('current_compliance_alerts', 0)} 家 · 历史及近期有相关记录 {fkpis.get('compliance_alerts', 0)} 家（详见 分支机构与相关记录 Sheet）",
         ])
     r = _table(
         ws1,
@@ -152,33 +152,37 @@ def build_store_workbook(payload: Mapping[str, Any], output_path: str | pathlib.
     )
 
     if forensics.get("city_tier_penetration"):
-        ws1.cell(r, 1, "二、城市线级渗透结构（已返回城市样本内独立计算）").font = _SEC_FONT
+        ws1.cell(r, 1, "二、各城市线级的门店数和占比").font = _SEC_FONT
         ct_rows = [[x["tier"], f"{x['city_count']} 城 / {x['store_count']} 店（{x['share_text']}）", x["note"]] for x in (forensics.get("city_tier_penetration") or [])]
         r = _table(ws1, r + 1, ["城市线级", "样本城市与门店占比", "口径说明"], ct_rows, [24, 34, 48], wrap_cols={2, 3})
 
     if forensics.get("whitespace_and_density"):
-        ws1.cell(r, 1, "三、同城密度与空白省份拓展提示").font = _SEC_FONT
+        ws1.cell(r, 1, "三、城市门店密度与样本省份").font = _SEC_FONT
         ws_rows = [[x["dimension"], x["detail"], x["note"]] for x in (forensics.get("whitespace_and_density") or [])]
         r = _table(ws1, r + 1, ["分析维度", "观测事实", "核验提示"], ws_rows, [26, 44, 44], wrap_cols={2, 3})
 
-    ws1.cell(r, 1, "边界披露与拓店结构化研判").font = _SEC_FONT
-    disc_rows = [["口径与边界披露", d, "城市与省份口径严格独立"] for d in model["disclosures"]]
+    ws1.cell(r, 1, "门店分布与样本说明").font = _SEC_FONT
+    disc_rows = [["统计范围", d, "城市和省份分别统计"] for d in model["disclosures"]]
     ins_rows = [[i.get("feature", "-"), i.get("evidence", "-"), i.get("interpretation", "-")] for i in model["insights"]]
-    _table(ws1, r + 1, ["洞察主题", "事实依据 / 口径提示", "拓店研判解读"], disc_rows + ins_rows, [22, 44, 50], wrap_cols={2, 3})
+    _table(ws1, r + 1, ["洞察主题", "事实依据 / 口径提示", "说明"], disc_rows + ins_rows, [22, 44, 50], wrap_cols={2, 3})
     ws1.freeze_panes = "A6"
 
     # Optional Multi-Brand Comparison Sheet
     brand_comp = [x for x in (model.get("brand_comparison") or []) if isinstance(x, Mapping)]
     if brand_comp:
+        region_sample = bool(ds.get("store_region_sample"))
         ws_bc = wb.create_sheet("多品牌对比分析")
-        rbc = _banner(ws_bc, 9, f"{model['subject_name']} · 多品牌线下门店横向对比", "各品牌独立检索线下门店，对比门店总量、区域覆盖、样本人均消费与联系方式可用性")
+        note = ("对比各品牌地区来源样本、人均消费与联系方式可用性" if region_sample
+                else "各品牌独立检索线下门店，对比门店总量、区域覆盖、样本人均消费与联系方式可用性")
+        rbc = _banner(ws_bc, 9, f"{model['subject_name']} · 多品牌线下门店横向对比", note)
         _table(
             ws_bc,
             rbc,
             ["品牌名称", "线下检索门店数", "官方连锁门店数", "入样门店数", "覆盖城市数", "覆盖省份数", "样本平均人均消费", "含联系方式比例", "核心城市样本"],
             [
                 [
-                    x.get("品牌名称"), int(x.get("线下检索门店数") or 0), x.get("官方连锁门店数", "-"),
+                    x.get("品牌名称"), "-" if region_sample else int(x.get("线下检索门店数") or 0),
+                    x.get("官方连锁门店数", "-"),
                     x.get("样本门店数", "-"), x.get("覆盖城市数", "-"), x.get("覆盖省份数", "-"),
                     x.get("平均人均消费", "-"), x.get("含联系方式门店", "-"), x.get("核心城市样本", "-"),
                 ]
@@ -192,8 +196,8 @@ def build_store_workbook(payload: Mapping[str, Any], output_path: str | pathlib.
 
     # Sheet 2: 品牌与省市分布
     ws2 = wb.create_sheet("品牌与省市分布")
-    r2 = _banner(ws2, 6, f"{model['subject_name']} · 餐饮品牌矩阵与省市分布", "城市分布与省份分布单独建表，禁止跨口径混合占比")
-    ws2.cell(r2, 1, "品牌矩阵明细与商场店占比").font = _SEC_FONT
+    r2 = _banner(ws2, 6, f"{model['subject_name']} · 餐饮品牌及门店分布", "城市和省份分别统计门店数")
+    ws2.cell(r2, 1, "餐饮品牌及商场店占比").font = _SEC_FONT
     bf_map = {x["brand"]: x.get("mall_ratio", "-") for x in (forensics.get("brand_format_matrix") or []) if isinstance(x, Mapping)}
     r2 = _table(
         ws2,
@@ -212,7 +216,7 @@ def build_store_workbook(payload: Mapping[str, Any], output_path: str | pathlib.
         ],
         [24, 20, 14, 14, 14, 20],
         center_cols={3, 4, 5, 6},
-        empty_msg="当前模式或查询条件未返回企业餐饮品牌列表。",
+        empty_msg="本次查询暂无该企业旗下餐饮品牌记录。",
     )
     ws2.cell(r2, 1, "城市分布独立统计").font = _SEC_FONT
     r2 = _table(
@@ -236,7 +240,7 @@ def build_store_workbook(payload: Mapping[str, Any], output_path: str | pathlib.
 
     # Sheet 3: 线下门店明细
     ws3 = wb.create_sheet("线下门店明细")
-    r3 = _banner(ws3, 10, f"{model['subject_name']} · 线下门店检索明细样本", f"共 {len(model['offline_records'])} 条返回样本（含所属品牌与联系方式可用性标注）")
+    r3 = _banner(ws3, 10, f"{model['subject_name']} · 线下门店明细", f"共 {len(model['offline_records'])} 条门店记录，含品牌及联系方式是否公开")
     _table(
         ws3,
         r3,
@@ -251,14 +255,14 @@ def build_store_workbook(payload: Mapping[str, Any], output_path: str | pathlib.
         [16, 26, 16, 18, 12, 16, 18, 34, 18, 12],
         wrap_cols={2, 8},
         center_cols={1, 5, 6, 10},
-        empty_msg="当前模式为企业品牌模式或检索未返回线下单店明细。",
+        empty_msg="本次查询未取得单店明细。",
     )
     ws3.freeze_panes = "A5"
 
     # Sheet 4: 餐饮供应链线索 (STRICTLY omitted when extended_enabled=False / --basic-only)
     if extended_enabled:
         ws4 = wb.create_sheet("餐饮供应链线索")
-        r4 = _banner(ws4, 5, f"{model['subject_name']} · 餐饮合作供应商扩展线索", f"扩展工具返回 {len(model['catering_suppliers'])} 条合作供应商记录")
+        r4 = _banner(ws4, 5, f"{model['subject_name']} · 餐饮合作供应商", f"本表列出 {len(model['catering_suppliers'])} 条合作供应商记录")
         _table(
             ws4,
             r4,
@@ -266,40 +270,42 @@ def build_store_workbook(payload: Mapping[str, Any], output_path: str | pathlib.
             [[s["supplier_name"], s["category"], s["brand"], s["region"], s["cooperation_note"]] for s in model["catering_suppliers"]],
             [32, 34, 18, 16, 30],
             wrap_cols={2, 5},
-            empty_msg="当前查询暂未命中餐饮合作供应商记录。",
+            empty_msg="本次查询暂无餐饮合作供应商记录。",
         )
         ws4.freeze_panes = "A5"
 
     # Sheet 5: Brand Parent Branch & Risk Penetration (STRICTLY omitted when deep_probe_enabled=False)
     if deep_probe_enabled and forensics:
-        ws5 = wb.create_sheet("品牌主体分支与合规穿透")
+        ws5 = wb.create_sheet("分支机构与相关记录")
         ps = forensics.get("parent_summary") if isinstance(forensics.get("parent_summary"), Mapping) else {}
         r5 = _banner(
-            ws5, 7,
-            f"{model['subject_name']} · 品牌母体分支机构/对外投资与食安涉诉风险穿透",
-            f"母体登记分支机构 {ps.get('branch_total', 0)} 家 ｜ 对外投资 {ps.get('invest_total', 0)} 家（深度穿透工商与风控记录结果）。",
+            ws5, 8,
+            f"{model['subject_name']} · 分支机构、对外投资及食品安全相关记录",
+            f"母公司登记分支机构 {ps.get('branch_total', 0)} 家 ｜ 对外投资 {ps.get('invest_total', 0)} 家。当前存续及近12个月新记录与较早记录分列。",
         )
         e_probes = list(forensics.get("entity_probes") or [])
         if e_probes:
             ep_rows = [
                 [
                     x.get("name"), x.get("role"), x.get("ratio"),
-                    f"{x.get('risk_score', '-')} / {x.get('risk_level', '-')}",
-                    x.get("penalty_count", 0), x.get("litigation_summary"),
-                    x.get("risk_flags"),
+                    x.get("dual_verdict") or "未列核查结果",
+                    x.get("current_risk_summary") or "未列当前存续或近12个月新增记录",
+                    x.get("historical_risk_summary") or "未列12个月前的记录",
+                    f"{x.get('penalty_count', 0)}（近12月 {x.get('penalties_current', 0)} / 历史 {x.get('penalties_historical', 0)}）",
+                    x.get("litigation_summary"),
                 ]
                 for x in e_probes
             ]
             _table(
                 ws5, r5,
-                ["穿透主体", "角色定位", "持股比例", "风险评分/等级", "行政处罚", "诉讼画像摘要", "食安/合规风险提示"],
+                ["核查企业", "角色定位", "持股比例", "记录核查结果", "当前存续 / 近12月风险", "历史（12月前）风险", "行政处罚", "司法记录摘要"],
                 ep_rows,
-                [28, 18, 12, 16, 12, 26, 36],
-                wrap_cols={1, 6, 7},
-                center_cols={2, 3, 4, 5},
+                [28, 18, 12, 26, 32, 32, 20, 28],
+                wrap_cols={1, 4, 5, 6, 8},
+                center_cols={2, 3, 7},
             )
         else:
-            ws5.cell(r5, 1, f"已执行 L4 工商与风控深度穿透（探测 {fkpis.get('probed_entities', 0)} 家主体），暂未检出行政处罚或司法红线。").font = _MUTED_FONT
+            ws5.cell(r5, 1, f"已核查公开工商资料及司法记录（ {fkpis.get('probed_entities', 0)} 家主体），在已查范围内未发现行政处罚或高风险司法事项。").font = _MUTED_FONT
         ws5.freeze_panes = "A5"
 
     out = pathlib.Path(output_path)

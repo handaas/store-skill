@@ -104,6 +104,7 @@ def build_store_footprint_model(payload: Mapping[str, Any], *, dry_run: bool = F
     subject = dict(payload.get("subject") or {})
     core = dict(payload.get("core_analysis") or {})
     ds = dict(payload.get("data_source") or {})
+    region_sample = bool(ds.get("store_region_sample"))
 
     mode = _text(subject.get("mode"), "enterprise")
     subject_name = _text(subject.get("enterprise") or subject.get("match_raw"), "目标主体")
@@ -146,6 +147,8 @@ def build_store_footprint_model(payload: Mapping[str, Any], *, dry_run: bool = F
         prov_counter: Dict[str, int] = {}
         city_counter: Dict[str, int] = {}
         for r in offline_rows:
+            if region_sample and r.get("地址匹配验证") != "按返回地址核对":
+                continue
             reg = _text(r.get("实际地区") or r.get("实际地址"), "")
             pname = _infer_province(reg)
             if pname:
@@ -171,11 +174,14 @@ def build_store_footprint_model(payload: Mapping[str, Any], *, dry_run: bool = F
         )
         kpis = [
             {"label": "横向对比品牌数", "value": f"{len(brand_comparison)} 个", "hint": " vs ".join(str(x.get("品牌名称") or "-") for x in brand_comparison)},
-            {"label": "领先品牌门店总量", "value": f"{leader.get('品牌名称')} {int(leader.get('线下检索门店数') or 0):,} 家", "hint": "线下门店检索命中总量首位"},
             {"label": "样本平均客单区间", "value": spend_range, "hint": "按各品牌代表样本人均消费均价对比"},
-            {"label": "入样代表性门店", "value": f"{len(offline_rows)} 家", "hint": "按「所属品牌」分列标注联系方式与商圈"},
+            {"label": "各品牌样本条数" if region_sample else "入样代表性门店",
+             "value": f"{len(offline_rows)} {'条' if region_sample else '家'}",
+             "hint": "按查询品牌汇总候选样本" if region_sample else "按「所属品牌」分列标注联系方式与商圈"},
             {"label": "样本覆盖省/市", "value": f"{len(province_stats)} 省 / {len(city_stats)} 城", "hint": "按返回门店属地线索汇总"},
         ]
+        if not region_sample:
+            kpis.insert(1, {"label": "领先品牌门店总量", "value": f"{leader.get('品牌名称')} {int(leader.get('线下检索门店数') or 0):,} 家", "hint": "线下门店检索命中总量首位"})
     else:
         kpis = [
             {"label": "商场店汇总", "value": str(sum_mall_stores) if sum_mall_stores else "-", "hint": "购物中心与商场渠道门店汇总"},

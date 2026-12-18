@@ -29,7 +29,7 @@ def _project_lon_lat(lon: float, lat: float) -> Tuple[float, float]:
 def _render_china_map_svg(model: Mapping[str, Any], geo_path: pathlib.Path) -> str:
     """Project bundled china-geo.json into an offline deterministic SVG map."""
     if not geo_path.exists():
-        return '<div class="notice">未找到离线地图底图资产，请核对 assets/china-geo.json。</div>'
+        return '<div class="notice">暂未加载离线地图底图，请查看下方省市分布统计图表。</div>'
     geo_data = json.loads(geo_path.read_text(encoding="utf-8"))
     features = ((geo_data.get("china") or {}).get("features")) or []
 
@@ -45,9 +45,9 @@ def _render_china_map_svg(model: Mapping[str, Any], geo_path: pathlib.Path) -> s
         matched = next((p for cp, p in _CITY_TO_PROVINCE.items() if cname.startswith(cp)), "")
         if matched:
             pk = _norm_prov(matched)
-            prov_values.setdefault(pk, val)
             city_notes.setdefault(pk, []).append(f"{cname}({val})")
 
+    mapped: dict[str, int] = {}
     paths_svg: List[str] = []
     markers_svg: List[str] = []
     max_val = max(prov_values.values(), default=1) or 1
@@ -78,11 +78,14 @@ def _render_china_map_svg(model: Mapping[str, Any], geo_path: pathlib.Path) -> s
                     d_parts.append("M" + "L".join(pts) + "Z")
         if not d_parts:
             continue
+        if val > 0:
+            mapped[pk] = val
         fill = "rgba(14,165,233,0.48)" if val > 0 else "rgba(30,58,108,0.22)"
         stroke = "#38bdf8" if val > 0 else "#475569"
+        quantity = f"{val} 家（已返回口径）" if pk in prov_values else "省级数量未披露"
         paths_svg.append(
             f'<path d="{"".join(d_parts)}" fill="{fill}" stroke="{stroke}" stroke-width="0.9">'
-            f'<title>{_esc(pname)}: {val} 家（已返回口径）</title></path>'
+            f'<title>{_esc(pname)}: {quantity}</title></path>'
         )
         cp = props.get("cp")
         if val > 0 and isinstance(cp, (list, tuple)) and len(cp) >= 2:
@@ -96,7 +99,7 @@ def _render_china_map_svg(model: Mapping[str, Any], geo_path: pathlib.Path) -> s
                 f'<text x="{cx}" y="{cy - r - 3}" text-anchor="middle" font-size="10" font-weight="600" fill="#e0f2fe" stroke="#0b172a" stroke-width="2" paint-order="stroke">{_esc(pk)} {val}</text>'
             )
 
-    return (
+    svg = (
         '<svg viewBox="0 0 660 470" width="100%" height="360" xmlns="http://www.w3.org/2000/svg" '
         'style="background:radial-gradient(circle at 50% 45%,#112647,#071122);border-radius:10px;border:1px solid #1e3a5f;">'
         + "".join(paths_svg)
@@ -104,6 +107,10 @@ def _render_china_map_svg(model: Mapping[str, Any], geo_path: pathlib.Path) -> s
         + '<text x="16" y="454" font-size="10" fill="#94a3b8">注：区域高亮基于本次已返回省份/城市分布绘制；城市与省份口径严格独立，未披露地区不补点</text>'
         + "</svg>"
     )
+    from chart_evidence import describe_reading, interpret
+    observation = "".join(interpret({"type": "bar", "names": list(mapped), "values": list(mapped.values()), "unit": "家"}))
+    reading = "图示已披露门店中，" + observation if observation else "暂无可比较的省级已披露门店数量。"
+    return describe_reading(svg, reading + "省级数量与城市明细分别统计。")
 
 
 def _chart_block(title: str, chart_type: str, spec: Dict[str, Any]) -> str:
@@ -120,6 +127,7 @@ def render_store_map_html(payload: Mapping[str, Any]) -> str:
     """Render standalone offline Store Footprint Regional Map, L3 Penetration & Optional L4 Parent Probe HTML."""
     core = payload.get("core_analysis") or {}
     ds = payload.get("data_source") or {}
+    region_sample = bool(ds.get("store_region_sample"))
     ds_enabled = ds.get("enabled_modules") or {}
     forensics = core.get("store_forensics") if isinstance(core.get("store_forensics"), Mapping) else {}
     hygiene = ds.get("data_hygiene") if isinstance(ds.get("data_hygiene"), Mapping) else {}
@@ -150,13 +158,13 @@ def render_store_map_html(payload: Mapping[str, Any]) -> str:
     if brand_comp:
         charts.append(
             _chart_block(
-                "多品牌线下门店规模对比（家）",
+                "各品牌地区来源样本对比（家）" if region_sample else "多品牌线下门店规模对比（家）",
                 "bar",
                 {
                     "type": "bar",
                     "orient": "v",
                     "names": [str(x.get("品牌名称") or "-") for x in brand_comp],
-                    "values": [int(x.get("线下检索门店数") or 0) for x in brand_comp],
+                    "values": [int(x.get("样本门店数" if region_sample else "线下检索门店数") or 0) for x in brand_comp],
                 },
             )
         )
@@ -207,10 +215,12 @@ def render_store_map_html(payload: Mapping[str, Any]) -> str:
             f'<div class="kh">{_esc(hint)}</div></div>'
         )
     if deep_probe_enabled and forensics:
+        cur_alerts = fkpis.get("current_compliance_alerts", 0)
+        tot_alerts = fkpis.get("compliance_alerts", 0)
         kpi_cards.append(
-            f'<div class="kpi"><div class="kl">母体分支与合规穿透</div>'
+            f'<div class="kpi"><div class="kl">母体分支与处罚及司法记录核查</div>'
             f'<div class="kv">{_esc(fkpis.get("parent_branch_total", 0))} 分支 / {_esc(fkpis.get("probed_entities", 0))} 主体</div>'
-            f'<div class="kh">食安/涉诉提醒 {_esc(fkpis.get("compliance_alerts", 0))} 家</div></div>'
+            f'<div class="kh">近12月高危预警 {_esc(cur_alerts)} 家 · 累计风险提示 {_esc(tot_alerts)} 家</div></div>'
         )
     existing_labels = {str(k.get("label") or "") for k in (model.get("kpis") or [])}
     for m in payload.get("metrics") or []:
@@ -225,9 +235,10 @@ def render_store_map_html(payload: Mapping[str, Any]) -> str:
 
     brand_comp_html = ""
     if brand_comp:
+        total_label = "线下检索总量" if region_sample else "线下检索门店数"
         bc_tr = "".join(
             f'<tr><td><strong>{_esc(x.get("品牌名称"))}</strong></td>'
-            f'<td><strong>{int(x.get("线下检索门店数") or 0):,}</strong></td>'
+            f'<td><strong>{"-" if region_sample else format(int(x.get("线下检索门店数") or 0), ",")}</strong></td>'
             f'<td>{_esc(x.get("官方连锁门店数", "-"))}</td>'
             f'<td>{_esc(x.get("样本门店数", "-"))}</td>'
             f'<td>{_esc(x.get("覆盖城市数", "-"))} / {_esc(x.get("覆盖省份数", "-"))}</td>'
@@ -239,7 +250,7 @@ def render_store_map_html(payload: Mapping[str, Any]) -> str:
         brand_comp_html = (
             '<div class="card">'
             '<div class="panel-title">多品牌线下门店横向对比矩阵</div>'
-            '<table><thead><tr><th>品牌名称</th><th>线下检索门店数</th><th>官方连锁门店数</th><th>入样门店</th><th>覆盖城/省</th><th>样本平均人均消费</th><th>含联系方式比例</th><th>核心城市样本</th></tr></thead>'
+            f'<table><thead><tr><th>品牌名称</th><th>{total_label}</th><th>官方连锁门店数</th><th>入样门店</th><th>覆盖城/省</th><th>样本平均人均消费</th><th>含联系方式比例</th><th>核心城市样本</th></tr></thead>'
             f'<tbody>{bc_tr}</tbody></table></div>'
         )
 
@@ -267,7 +278,7 @@ def render_store_map_html(payload: Mapping[str, Any]) -> str:
             for x in ct_rows
         )
         l3_panels.append(
-            f'<div class="card"><div class="panel-title">城市线级渗透结构（城市样本 CR3：{_esc(fkpis.get("city_cr3_text", "-"))}）</div>'
+            f'<div class="card"><div class="panel-title">各城市等级的门店分布（城市样本 CR3：{_esc(fkpis.get("city_cr3_text", "-"))}）</div>'
             '<table><thead><tr><th>城市线级</th><th>城市数</th><th>样本门店数</th><th>占比推算</th><th>口径说明</th></tr></thead>'
             f'<tbody>{tr}</tbody></table></div>'
         )
@@ -289,22 +300,31 @@ def render_store_map_html(payload: Mapping[str, Any]) -> str:
         ps = forensics.get("parent_summary") if isinstance(forensics.get("parent_summary"), Mapping) else {}
         e_probes = list(forensics.get("entity_probes") or [])
         if e_probes:
+            def _verdict_badge(v: str) -> str:
+                if "高风险" in v:
+                    return f'<span class="pill-risk">{_esc(v)}</span>'
+                if "中度" in v:
+                    return f'<span class="pill-warn">{_esc(v)}</span>'
+                return f'<span class="pill-ok">{_esc(v)}</span>'
+
             ep_tr = "".join(
-                f'<tr><td><strong>{_esc(x.get("name"))}</strong></td><td>{_esc(x.get("role"))} ({_esc(x.get("ratio"))})</td>'
-                f'<td>{_esc(x.get("risk_score"))} / {_esc(x.get("risk_level"))}</td>'
-                f'<td>{_esc(x.get("penalty_count", 0))}</td><td>{_esc(x.get("litigation_summary"))}</td>'
-                f'<td>{_esc(x.get("risk_flags"))}</td></tr>'
+                f'<tr><td><strong>{_esc(x.get("name"))}</strong></td>'
+                f'<td>{_esc(x.get("role"))}（{_esc(x.get("ratio") or "-")}）</td>'
+                f'<td>{_verdict_badge(str(x.get("dual_verdict") or "低风险清洁"))}</td>'
+                f'<td>{_esc(x.get("current_risk_summary") or "当前存续及近12月未见新增实质风险")}</td>'
+                f'<td>{_esc(x.get("historical_risk_summary") or "未检出12个月前历史记录")}</td>'
+                f'<td>处罚 {_esc(x.get("penalty_count", 0))} 次（近12月 {_esc(x.get("penalties_current", 0))} / 历史 {_esc(x.get("penalties_historical", 0))}）<br><span style="font-size:11.5px;color:var(--muted);">{_esc(x.get("litigation_summary"))}</span></td></tr>'
                 for x in e_probes
             )
             l4_panel = (
-                f'<div class="card"><div class="panel-title">品牌母体分支结构与食安/涉诉风险穿透（登记分支 {ps.get("branch_total", 0)} 家 · 对外投资 {ps.get("invest_total", 0)} 家）</div>'
-                '<table><thead><tr><th>穿透主体</th><th>股权角色</th><th>风险评分/等级</th><th>行政处罚</th><th>诉讼画像</th><th>食安/合规提示</th></tr></thead>'
+                f'<div class="card"><div class="panel-title">品牌母体分支结构与食安/涉诉风险记录核查穿透（登记分支 {ps.get("branch_total", 0)} 家 · 对外投资 {ps.get("invest_total", 0)} 家）</div>'
+                '<table><thead><tr><th>穿透主体</th><th>股权角色与持股</th><th>记录核查结果</th><th>当前存续 / 近12月风险</th><th>历史（12月前）风险</th><th>行政处罚与诉讼摘要</th></tr></thead>'
                 f'<tbody>{ep_tr}</tbody></table></div>'
             )
         else:
             l4_panel = (
-                '<div class="card"><div class="panel-title">品牌母体分支结构与食安/涉诉风险穿透</div>'
-                f'<p style="font-size:12.5px;color:var(--muted);margin:0;">已深度穿透工商与风控记录 {_esc(fkpis.get("probed_entities", 0))} 家主体，暂未检出行政处罚或司法红线。</p></div>'
+                '<div class="card"><div class="panel-title">品牌母体分支结构与食安/涉诉风险记录核查穿透</div>'
+                f'<p style="font-size:12.5px;color:var(--muted);margin:0;">已穿透核查工商与风控记录 {_esc(fkpis.get("probed_entities", 0))} 家主体，在已查范围内未发现行政处罚或高风险司法事项。</p></div>'
             )
 
     brand_rows_html = "".join(
@@ -323,17 +343,38 @@ def render_store_map_html(payload: Mapping[str, Any]) -> str:
         + '</select>'
     ) if len(brand_opts) >= 2 else ""
 
-    offline_rows_html = "".join(
-        f'<tr data-brand="{_esc(o.get("所属品牌") or o.get("实际品牌") or "-")}">'
-        f'<td><span class="badge">{_esc(o.get("所属品牌") or o.get("实际品牌") or "-")}</span></td>'
-        f'<td><strong>{_esc(o.get("店铺名称"))}</strong></td>'
-        f'<td>{_esc(o.get("店铺状态"))}</td>'
-        f'<td>{_esc(o.get("联系方式可用", "-"))}</td>'
-        f'<td>{_esc(o.get("实际地区"))}</td>'
-        f'<td>{_esc(o.get("实际地址"))}</td>'
-        f'<td>{_esc(o.get("人均价格"))}</td></tr>'
-        for o in model.get("offline_records") or []
-    ) or '<tr><td colspan="7" style="color:#64748b;">当前模式未检索线下单店明细。</td></tr>'
+    offline_list = list(model.get("offline_records") or [])
+    store_fold_limit = 30
+    brand_header = "查询品牌" if region_sample else "所属品牌"
+    region_headers = "<th>查询地区条件</th><th>地区核对情况</th><th>品牌核对情况</th>" if region_sample else ""
+    offline_row_parts: List[str] = []
+    for idx, o in enumerate(offline_list):
+        extra_cls = ' class="row-extra"' if idx >= store_fold_limit else ""
+        region_cells = (
+            (f'<td>{_esc(o.get("查询地区条件"))}</td><td>{_esc(o.get("地址匹配验证"))}</td>'
+             f'<td>{_esc(o.get("品牌匹配验证"))}</td>') if region_sample else ""
+        )
+        offline_row_parts.append(
+            f'<tr{extra_cls} data-brand="{_esc(o.get("所属品牌") or o.get("实际品牌") or "-")}">'
+            f'<td><span class="badge">{_esc(o.get("所属品牌") or o.get("实际品牌") or "-")}</span></td>'
+            f'<td><strong>{_esc(o.get("店铺名称"))}</strong></td>'
+            f'<td>{_esc(o.get("店铺状态"))}</td>'
+            f'<td>{_esc(o.get("联系方式可用", "-"))}</td>'
+            f'<td>{_esc(o.get("实际地区"))}</td>'
+            f'<td>{_esc(o.get("实际地址"))}</td>'
+            f'{region_cells}'
+            f'<td>{_esc(o.get("人均价格"))}</td></tr>'
+        )
+    offline_rows_html = "".join(offline_row_parts) or f'<tr class="empty-row"><td colspan="{10 if region_sample else 7}" style="color:#64748b;">当前模式未检索线下单店明细。</td></tr>'
+    fold_btn_html = (
+        f'<button class="btn-mini" data-open="0" data-total="{len(offline_list)}" data-limit="{store_fold_limit}" '
+        f'onclick="toggleStoreRows(this)">展开全部 {len(offline_list)} 条</button>'
+        if len(offline_list) > store_fold_limit else ""
+    )
+    csv_btn_html = (
+        f'<button class="btn-mini" onclick="exportStoreCsv(\'storeTable\',\'线下门店明细_{_esc(model.get("subject_name"))}.csv\')">导出 CSV</button>'
+        if offline_list else ""
+    )
 
     # Extended Catering Suppliers card STRICTLY hidden when extended_enabled=False (--basic-only)
     sup_card_html = ""
@@ -378,7 +419,14 @@ body.theme-dark .panel-title{{color:var(--accent);}}
 .filter-bar input{{padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--ink);font-size:13px;min-width:260px;}}
 table{{width:100%;border-collapse:collapse;font-size:13px;}}th{{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;}}td{{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top;}}
 .badge{{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--badge);color:var(--badge-fg);font-size:11.5px;}}
-@media print{{.actions,.filter-bar{{display:none !important;}}}}
+.pill-ok{{display:inline-block;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-size:11px;font-weight:700;}}
+.pill-warn{{display:inline-block;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:11px;font-weight:700;}}
+.pill-risk{{display:inline-block;padding:2px 8px;border-radius:999px;background:#fee2e2;color:#b91c1c;font-size:11px;font-weight:700;}}
+.btn-mini{{border:1px solid var(--border);background:var(--bg);color:var(--ink);padding:5px 10px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;}}
+.btn-mini:hover{{background:var(--navy);color:#fff;border-color:var(--navy);}}
+.cnt-pill{{font-size:11.5px;color:var(--muted);margin-left:auto;align-self:center;}}
+.row-extra{{display:none;}}tr.row-extra[data-expanded="1"],tr.row-extra[data-open="1"]{{display:table-row;}}
+@media print{{.actions,.filter-bar,.btn-mini{{display:none !important;}}}}
 </style>
 </head>
 <body>
@@ -388,7 +436,7 @@ table{{width:100%;border-collapse:collapse;font-size:13px;}}th{{background:var(-
     <div class="sub">分析对象：{_esc(model.get('subject_name'))} | 生成时间：{_esc(model.get('generated_at'))}</div>
   </div>
   <div class="actions">
-    <button class="btn" onclick="document.body.classList.toggle('theme-dark')">深浅切换</button>
+    <button class="btn" onclick="document.body.classList.toggle('theme-dark')">切换显示主题</button>
     <button class="btn" onclick="window.print()">打印/导出 PDF</button>
   </div>
 </div>
@@ -406,9 +454,9 @@ table{{width:100%;border-collapse:collapse;font-size:13px;}}th{{background:var(-
   {l4_panel}
   {"" if brand_comp else f'<div class="card"><div class="panel-title">品牌矩阵与商场店分布</div><table><thead><tr><th>品牌名称</th><th>行业类别</th><th>起源地</th><th>门店数</th><th>商场店数</th></tr></thead><tbody>{brand_rows_html}</tbody></table></div>'}
   <div class="card">
-    <div class="panel-title">线下门店检索明细样本</div>
-    <div class="filter-bar"><input id="storeFilter" type="search" placeholder="筛选品牌 / 店名 / 地区 / 商圈..." oninput="filterStores()">{brand_sel_html}</div>
-    <table><thead><tr><th>所属品牌</th><th>店铺名称</th><th>状态</th><th>联系方式</th><th>实际地区</th><th>实际地址</th><th>人均价格</th></tr></thead><tbody id="storeBody">{offline_rows_html}</tbody></table>
+    <div class="panel-title">线下门店检索明细样本（共 {len(offline_list)} 条）</div>
+    <div class="filter-bar"><input id="storeFilter" type="search" placeholder="筛选品牌 / 店名 / 地区 / 商圈..." oninput="filterStores()">{brand_sel_html}{fold_btn_html}{csv_btn_html}<span class="cnt-pill" id="storeCountPill">当前显示 {min(len(offline_list), store_fold_limit)} / {len(offline_list)} 条</span></div>
+    <table id="storeTable"><thead><tr><th>{brand_header}</th><th>店铺名称</th><th>状态</th><th>联系方式</th><th>实际地区</th><th>实际地址</th>{region_headers}<th>人均价格</th></tr></thead><tbody id="storeBody">{offline_rows_html}</tbody></table>
   </div>
   {sup_card_html}
 </div>
@@ -418,10 +466,52 @@ function filterStores(){{
   var q=(document.getElementById('storeFilter').value||'').trim().toLowerCase();
   var bSel=document.getElementById('brandSel');
   var bVal=bSel?(bSel.value||''):'';
+  var filtering=!!(q||bVal);
+  var shown=0, total=0;
   document.querySelectorAll('#storeBody tr').forEach(function(tr){{
+    if(tr.classList.contains('empty-row'))return;
+    total++;
     var ok=(!q||tr.textContent.toLowerCase().indexOf(q)>=0)&&(!bVal||(tr.getAttribute('data-brand')||'')===bVal);
-    tr.style.display=ok?'':'none';
+    var foldOk=filtering||tr.getAttribute('data-expanded')==='1'||!tr.classList.contains('row-extra');
+    var vis=ok&&foldOk;
+    tr.style.display=vis?'table-row':'none';
+    if(vis)shown++;
   }});
+  var pill=document.getElementById('storeCountPill');
+  if(pill)pill.textContent='当前显示 '+shown+' / '+total+' 条';
+}}
+function toggleStoreRows(btn){{
+  var open=btn.getAttribute('data-open')!=='1';
+  btn.setAttribute('data-open',open?'1':'0');
+  document.querySelectorAll('#storeBody tr.row-extra').forEach(function(tr){{
+    tr.setAttribute('data-expanded',open?'1':'0');
+    tr.style.display=open?'table-row':'none';
+  }});
+  var tot=btn.getAttribute('data-total')||'';
+  var lim=btn.getAttribute('data-limit')||'30';
+  btn.textContent=open?('收起至前 '+lim+' 条'):('展开全部 '+tot+' 条');
+  filterStores();
+}}
+function exportStoreCsv(tableId,filename){{
+  var tbl=document.getElementById(tableId);
+  if(!tbl)return;
+  var rows=[];
+  tbl.querySelectorAll('tr').forEach(function(tr){{
+    if(tr.classList.contains('empty-row'))return;
+    var cols=[];
+    tr.querySelectorAll('th,td').forEach(function(cell){{
+      var t=(cell.textContent||'').replace(/\\s+/g,' ').trim().replace(/"/g,'""');
+      cols.push('"'+t+'"');
+    }});
+    if(cols.length)rows.push(cols.join(','));
+  }});
+  var blob=new Blob(['\uFEFF'+rows.join('\\n')],{{type:'text/csv;charset=utf-8;'}});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){{URL.revokeObjectURL(a.href);a.remove();}},300);
 }}
 (function(){{
   if(typeof echarts==='undefined'||typeof handaasChartOption!=='function')return;
@@ -435,8 +525,7 @@ function filterStores(){{
       c.style.display='block';
       var chart=echarts.init(c);
       chart.setOption(opt);
-      frame.setAttribute('data-chart-state','interactive');
-      var st=frame.querySelector('.chart-static');if(st)st.style.display='none';
+      frame.setAttribute('data-chart-state','ready');
     }}catch(e){{}}
   }});
 }})();
