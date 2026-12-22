@@ -22,15 +22,39 @@
 
 查单个企业时输入品牌名或主体简称即可，系统会尝试补全企业全称；做城市市场分析时无需提供企业名，只需说明“目标城市 + 细分业态”（如“上海市 咖啡”“成都市 火锅”）。
 
-## 🧭 5 个方向，按业务问题选用
+## 🧭 使用场景：怎么提问，能得到什么
 
-| 您想知道 | 可以查看 | 适合用在 |
-| --- | --- | --- |
-| 📍 品牌门店主要铺在哪些省市？ | 门店总量、省市分布、商场店占比与一线/新一线渗透结构 | 商业地产招商与品牌扩张研判 |
-| 🏷️ 城市赛道里哪个价位最拥挤？ | 四档客单价价格带分布、未披露客单价对账与品牌集中度 | 新店选品定价与消费投研 |
-| 📞 哪些商圈的在营门店能直接联系？ | 高频商圈排行、门店营业状态与公开手机/固话可触达台账 | 本地生活、收银、设备与食材地推拓客 |
-| ⚔️ 两大连锁对手谁在核心城市更密？ | 多品牌门店体量、样本均价、重叠城市密度与商圈代表店 | 连锁竞品对标与区域防守反击 |
-| 🚚 连锁餐饮背后谁在供货，有无隐患？ | 合作供应商生态、供应品类、共享品牌背书与头部供应商红线排查 | 餐饮供应链准入审核与食安风控 |
+查连锁布局用品牌名，查供应链用经营企业全称。想开店或找本地客户，不必先选品牌，直接写城市和业态，例如“上海市咖啡店”。
+
+复制最接近的问法，换成您的信息即可。点击文件名查看成品，或浏览[全部示例](examples/README.md)。
+
+### 规划区域合作，这个品牌的门店主要开在哪里？
+
+> 请查瑞幸咖啡（中国）有限公司的全国门店布局，列出门店集中的省市、商场店占比和常见商圈，并核查经营主体近期的合规记录。
+
+**您会得到**：全国门店分布图、重点区域和门店类型，以及企业近期风险提示，可据此选定首批拜访城市。  
+**交付文件**：[HTML 交互看板](examples/store_luckin_ent/门店全国布局地图与看板_瑞幸咖啡（中国）有限公司.html) · [Word 专报](examples/store_luckin_ent/企业线下门店布局与合规专报_瑞幸咖啡（中国）有限公司.docx) · [JSON 数据](examples/store_luckin_ent/data.json) ｜ [单企业/单品牌全国门店布局与合规核查 · 示例说明](examples/store_luckin_ent/README.md)
+
+### 争取连锁品牌合作，谁在目标城市布点更密？
+
+> 请比较瑞幸咖啡和库迪咖啡的全国布局。我更想看两家都进入的核心城市里，各自的门店密度和人均消费差多少。
+
+**您会得到**：品牌门店分布图和各城市的门店数、样本人均消费对照，方便区分全国规模优势与本地布点优势。  
+**交付文件**：[HTML 交互看板](examples/store_brands_luckin_cotti/门店全国布局地图与看板_瑞幸咖啡_vs_库迪咖啡.html) · [Word 专报](examples/store_brands_luckin_cotti/多品牌线下门店对比专报_瑞幸咖啡_vs_库迪咖啡.docx) · [JSON 数据](examples/store_brands_luckin_cotti/data.json) ｜ [多品牌门店规模与客单价横向对比 · 示例说明](examples/store_brands_luckin_cotti/README.md)
+
+### 筹备开店，哪些商圈同价位门店最集中？
+
+> 想在上海开一家人均 20–40 元的咖啡店。请比较主要商圈的在营门店、连锁和独立店分布，单列未公开人均消费的门店，并标出能查到公开电话的店。
+
+**您会得到**：商圈、价格带与品牌分布，以及可按公开电话标记筛选的在营门店台账。标记表示有电话记录，走访前仍需核实。  
+**交付文件**：[HTML 交互看板](examples/store_market_sh_coffee/城市业态市场格局看板_上海市_咖啡.html) · [Word 专报](examples/store_market_sh_coffee/城市业态市场格局专报_上海市_咖啡.docx) · [Excel 台账](examples/store_market_sh_coffee/城市业态价格带与拓客台账_上海市_咖啡.xlsx) · [JSON 数据](examples/store_market_sh_coffee/data.json) ｜ [城市细分业态价格带分层与商圈格局 · 示例说明](examples/store_market_sh_coffee/README.md)
+
+### 准备引入餐饮供应商，有哪些合作记录和合规事项要核实？
+
+> 请查四川海底捞餐饮股份有限公司的公开供应商和供货品类。哪些供应商也服务其他连锁品牌？重点核查对象近期有没有处罚或履约风险？
+
+**您会得到**：供应商及合作品牌名单、供货品类和重点核查记录，可据此向候选方索取对应产品的资质与检测证明。  
+**交付文件**：[HTML 交互看板](examples/store_supply_haidilao/连锁餐饮供应链与合规审计看板_四川海底捞餐饮股份有限公司.html) · [Word 专报](examples/store_supply_haidilao/连锁餐饮供应链与合规审计专报_四川海底捞餐饮股份有限公司.docx) · [JSON 数据](examples/store_supply_haidilao/data.json) ｜ [连锁餐饮供应链生态与食安合规审计 · 示例说明](examples/store_supply_haidilao/README.md)
 
 ## 🔬 示例解读｜三千多家咖啡店，真的被连锁巨头垄断了吗？
 
@@ -77,24 +101,6 @@
 | 交互式地图与图表、筛选门店明细与分享 | 独立封面、高清图表与格局研判，适合汇报 | 城市业态场景分表导出价格带与拓客名单 | 结构化留底与业务系统对接 |
 
 含交互看板的场景支持在浏览器中直接打印或导出 PDF。
-
-### 📂 适用场景与交付组合
-
-| 适用场景 | 交付组合 | 推荐关注 |
-| --- | --- | --- |
-| 单企业/单品牌全国门店布局与合规核查 | HTML 交互看板 + Word 专报 + JSON 数据 | 省市与商场店占比、高频商圈与母体近期合规排查 |
-| 多品牌门店规模与客单价横向对比 | HTML 交互看板 + Word 专报 + JSON 数据 | 品牌体量倍数差、样本人均消费与核心城市密度 |
-| 城市细分业态价格带分层与商圈格局 | HTML 交互看板 + Word 专报 + Excel 台账 + JSON 数据 | 四档客单价分布、独立店占比与可触达拓客台账 |
-| 连锁餐饮供应链生态与食安合规审计 | HTML 交互看板 + Word 专报 + JSON 数据 | 合作供应商池、同行共享背书与头部供应商高危预警 |
-
-**快速查看示例交付物**（更多说明见 [示例总览](examples/README.md)）：
-
-| 示例场景 | 快速查看 |
-| --- | --- |
-| “瑞幸咖啡 vs 库迪咖啡” 多品牌线下门店对比报告 | [HTML](examples/store_brands_luckin_cotti/门店全国布局地图与看板_瑞幸咖啡_vs_库迪咖啡.html) · [Word](examples/store_brands_luckin_cotti/多品牌线下门店对比专报_瑞幸咖啡_vs_库迪咖啡.docx) · [JSON](examples/store_brands_luckin_cotti/data.json) · [说明](examples/store_brands_luckin_cotti/README.md) |
-| 瑞幸咖啡（中国）有限公司 店铺大数据报告 | [HTML](examples/store_luckin_ent/门店全国布局地图与看板_瑞幸咖啡（中国）有限公司.html) · [Word](examples/store_luckin_ent/企业线下门店布局与合规专报_瑞幸咖啡（中国）有限公司.docx) · [JSON](examples/store_luckin_ent/data.json) · [说明](examples/store_luckin_ent/README.md) |
-| 上海市 咖啡 城市业态价格带与商圈格局分析 | [HTML](examples/store_market_sh_coffee/城市业态市场格局看板_上海市_咖啡.html) · [Word](examples/store_market_sh_coffee/城市业态市场格局专报_上海市_咖啡.docx) · [Excel](examples/store_market_sh_coffee/城市业态价格带与拓客台账_上海市_咖啡.xlsx) · [JSON](examples/store_market_sh_coffee/data.json) · [说明](examples/store_market_sh_coffee/README.md) |
-| 四川海底捞餐饮股份有限公司 连锁餐饮供应链与食安合规审计报告 | [HTML](examples/store_supply_haidilao/连锁餐饮供应链与合规审计看板_四川海底捞餐饮股份有限公司.html) · [Word](examples/store_supply_haidilao/连锁餐饮供应链与合规审计专报_四川海底捞餐饮股份有限公司.docx) · [JSON](examples/store_supply_haidilao/data.json) · [说明](examples/store_supply_haidilao/README.md) |
 
 ## 💡 使用数据时，请留意
 
