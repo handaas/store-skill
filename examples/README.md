@@ -1,16 +1,17 @@
-# store-skill：已验收示例
+# store-skill：业务场景示例交付物
 
-本目录只展示 **4 个完全通过的真实正向场景**（最低要求4例）。
+本目录与 [README.md](../README.md)、[PRODUCT_README.md](../PRODUCT_README.md) 中的业务场景一一对应，提供可直接打开查阅的最新完整交付物组合。
 
-每例均为真实、非空、非缓存调用；技术检查、独立业务检查和离线浏览器检查全部通过。不把空数据、报错处理或仅生成页面计作通过。历史验收记录保留在本地 test-records/；本目录的 HTML/Markdown 由原 JSON 重渲染，不代表重新查询或重新验收。
+| 场景标题 | 模式 | 示例对象 | 快速查看交付物 |
+| --- | --- | --- | --- |
+| [“瑞幸咖啡 vs 库迪咖啡” 多品牌线下门店对比报告](store_brands_luckin_cotti/README.md) | `brand_compare` | 瑞幸咖啡 vs 库迪咖啡 | [HTML](store_brands_luckin_cotti/门店全国布局地图与看板_瑞幸咖啡_vs_库迪咖啡.html) · [Word](store_brands_luckin_cotti/多品牌线下门店对比专报_瑞幸咖啡_vs_库迪咖啡.docx) · [JSON](store_brands_luckin_cotti/data.json) |
+| [瑞幸咖啡（中国）有限公司 店铺大数据报告](store_luckin_ent/README.md) | `enterprise` | 瑞幸咖啡（中国）有限公司 | [HTML](store_luckin_ent/门店全国布局地图与看板_瑞幸咖啡（中国）有限公司.html) · [Word](store_luckin_ent/企业线下门店布局与合规专报_瑞幸咖啡（中国）有限公司.docx) · [JSON](store_luckin_ent/data.json) |
+| [上海市 咖啡 城市业态价格带与商圈格局分析](store_market_sh_coffee/README.md) | `market` | 上海市_咖啡 | [HTML](store_market_sh_coffee/城市业态市场格局看板_上海市_咖啡.html) · [Word](store_market_sh_coffee/城市业态市场格局专报_上海市_咖啡.docx) · [Excel](store_market_sh_coffee/城市业态价格带与拓客台账_上海市_咖啡.xlsx) · [JSON](store_market_sh_coffee/data.json) |
+| [四川海底捞餐饮股份有限公司 连锁餐饮供应链与食安合规审计报告](store_supply_haidilao/README.md) | `supply_chain` | 四川海底捞餐饮股份有限公司 | [HTML](store_supply_haidilao/连锁餐饮供应链与合规审计看板_四川海底捞餐饮股份有限公司.html) · [Word](store_supply_haidilao/连锁餐饮供应链与合规审计专报_四川海底捞餐饮股份有限公司.docx) · [JSON](store_supply_haidilao/data.json) |
 
-| 场景 | 真实使用需求 | 报告 |
-|---|---|---|
-| [连锁餐饮品牌门店盘点](01-restaurant-portfolio/README.md) | 盘点四川海底捞餐饮股份有限公司旗下餐饮品牌与门店分布，用于区域扩张复盘。 | [HTML](01-restaurant-portfolio/report.html) / [MD](01-restaurant-portfolio/report.md) / [JSON](01-restaurant-portfolio/report.json) |
-| [广州汽车维修营业状态初筛](09-auto-service-status-shortlist/README.md) | 请检索广州汽车服务/汽车维修门店，依据实际店名、分类和门店状态区分可继续核验与已关闭/下架样本；不要验证地址或维修资质。 | [HTML](09-auto-service-status-shortlist/report.html) / [MD](09-auto-service-status-shortlist/report.md) / [JSON](09-auto-service-status-shortlist/report.json) |
-| [成都海底捞门店经营字段快照](10-hotpot-local-operation-snapshot/README.md) | 请检索成都名称包含海底捞的门店样本，展示实际店名与状态，并从商圈、人均价格、排名中至少提供两项可用字段，用于观察本地样本差异；不核验地址或品牌归属。 | [HTML](10-hotpot-local-operation-snapshot/report.html) / [MD](10-hotpot-local-operation-snapshot/report.md) / [JSON](10-hotpot-local-operation-snapshot/report.json) |
-| [杭州药店拜访优先字段清单](11-pharmacy-visit-priority/README.md) | 请检索杭州药店类门店，按实际店名、营业状态、商圈以及人均价格或排名整理人工拜访优先字段；不要判断药品许可或地址匹配。 | [HTML](11-pharmacy-visit-priority/report.html) / [MD](11-pharmacy-visit-priority/report.md) / [JSON](11-pharmacy-visit-priority/report.json) |
+## 说明与归档
 
-- [逐例验收结果](results.json) · [业务复核](review.json) · [证据摘要](evidence-index.json)
-- 完整测试记录仅存于本地 test-records/live-replaced-20261027/（仅本地审计用，不随本目录发布），不属于可展示示例。
-- 当前数据与结论限于原查询时点及公开样本；覆盖率不代表准确率或低风险。
+- 场景元数据清单：[scenarios.json](scenarios.json)
+- 以上示例均由实测数据按当前规范离线复编而成；各项指标口径、样本边界及局限详见各场景子目录 `README.md` 与报告文末「口径与边界」。
+- 早期历史验收批次（2026-10-27）原始记录保留在本地 `test-records/live-replaced-20261027/`（仅本地审计留档，不随远端仓库发布）。
+- 若场景包含 HTML 交互看板/报告，支持在浏览器中直接打开、离线交互筛选以及通过打印功能导出 PDF。

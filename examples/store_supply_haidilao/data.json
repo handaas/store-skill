@@ -1,0 +1,3872 @@
+{
+  "schema_version": "v2",
+  "report_type": "store_supply_chain_audit",
+  "title": "四川海底捞餐饮股份有限公司 连锁餐饮供应链与食安合规审计报告",
+  "banner": "连锁餐饮供应链与合规审计报告",
+  "subject": {
+    "mode": "supply_chain",
+    "enterprise": "四川海底捞餐饮股份有限公司",
+    "matchKeyword": "四川海底捞餐饮股份有限公司",
+    "match_raw": "四川海底捞餐饮股份有限公司",
+    "keywordType": "name",
+    "resolved": true
+  },
+  "abstract": "本报告围绕「四川海底捞餐饮股份有限公司」开展连锁餐饮供应链生态与食安合规审计，综合旗下 3 个餐饮品牌（3,040 店）、66 家合作供应商图谱、母体分支与对外投资结构，并对母体及前 6 家头部供应商执行当前存续/近12个月和较早记录分别核查。",
+  "summary": "本报告围绕「四川海底捞餐饮股份有限公司」开展连锁餐饮供应链生态与食安合规审计，综合旗下 3 个餐饮品牌（3,040 店）、66 家合作供应商图谱、母体分支与对外投资结构，并对母体及前 6 家头部供应商执行当前存续/近12个月和较早记录分别核查。",
+  "executive_highlights": [
+    {
+      "tone": "risk",
+      "tag": "供应商高风险记录",
+      "title": "抽检 6 家头部供应商检出 2 家有当前或近期高风险记录",
+      "body": "重点预警：「南京爱佳密胺制品有限公司」（餐厨用具、包装耗材）：当前限制高消费 1 条；近12月新增被执行 4 条（最新 2026-09-28；样本总披露 9 条）；近12月新增裁判文书 4 份（最新 2026-04-07）；「雀巢（中国）有限公司」（复合调味料、乳制品）：近12月新增被执行 1 条（最新 2026-06-18；样本总披露 3 条）；近12月新增裁判文书 1 份（最新 2026-04-23）；近12月新增法院公告 5 条（最新 2026-09-24）；其余 4 家当前清洁（含仅存历史记录主体）。建议立即对涉限高/近期被执行供应商开展原件核验与现场验厂，同步评估备选二供切换方案以防断供或食安舆情传导。"
+    },
+    {
+      "tone": "navy",
+      "tag": "餐饮供应链生态规模",
+      "title": "已披露 66 家合作供应商，头部同行高度共享背书",
+      "body": "「四川海底捞餐饮股份有限公司」旗下 3 个餐饮品牌合计 3,040 家门店（主力「海底捞火锅」2,874 家，商场店占比 约 78.9%（推算））；合作供应商覆盖 「复合调味料」(13家)、「火锅汤底」(10家)、「调理品预制菜」(9家)，并与 「呷哺呷哺」(14家共享)、「西贝莜面村」(14家共享)、「大龙燚」(9家共享)、「德庄火锅」(9家共享) 等头部连锁品牌共享供应商池，具备较高品控协同壁垒。"
+    },
+    {
+      "tone": "accent",
+      "tag": "品牌主体近期与历史记录",
+      "title": "母体行政处罚 0 次 · 中度关注",
+      "body": "针对母体「四川海底捞餐饮股份有限公司」执行时效分层切分：当前存续/近12个月风险 1 项（近期/当年案号开庭公告 1 条（累计总披露 130 条）），12个月前历史记录 4 项（12个月前历史被执行 3 条（历史最新 2014-02-17）；12个月前历史裁判文书 50 份（历史最新 2025-07-01）；12个月前历史法院公告 2 条）。陈旧执行或历史结案已隔离至历史轨，避免误判企业当前正常履约能力。"
+    },
+    {
+      "tone": "ok",
+      "tag": "母体分支与纵向布局",
+      "title": "工商分支 57 家 · 对外投资 14 家（产业链配套 8 家）",
+      "body": "母体登记分支机构共 57 家（已返回样本中在营/存续 1 家、注销/关闭 49 家，属工商注册调整口径，不等同于终端门店闭店率）；对外投资 14 家中含 8 家食品加工/供应链相关主体，呈现「自建核心底料食材 + 头部共享外采」混合供应架构。"
+    }
+  ],
+  "executive_summary": [
+    "【供应商高风险记录】抽检 6 家头部供应商检出 2 家有当前或近期高风险记录：重点预警：「南京爱佳密胺制品有限公司」（餐厨用具、包装耗材）：当前限制高消费 1 条；近12月新增被执行 4 条（最新 2026-09-28；样本总披露 9 条）；近12月新增裁判文书 4 份（最新 2026-04-07）；「雀巢（中国）有限公司」（复合调味料、乳制品）：近12月新增被执行 1 条（最新 2026-06-18；样本总披露 3 条）；近12月新增裁判文书 1 份（最新 2026-04-23）；近12月新增法院公告 5 条（最新 2026-09-24）；其余 4 家当前清洁（含仅存历史记录主体）。建议立即对涉限高/近期被执行供应商开展原件核验与现场验厂，同步评估备选二供切换方案以防断供或食安舆情传导。",
+    "【餐饮供应链生态规模】已披露 66 家合作供应商，头部同行高度共享背书：「四川海底捞餐饮股份有限公司」旗下 3 个餐饮品牌合计 3,040 家门店（主力「海底捞火锅」2,874 家，商场店占比 约 78.9%（推算））；合作供应商覆盖 「复合调味料」(13家)、「火锅汤底」(10家)、「调理品预制菜」(9家)，并与 「呷哺呷哺」(14家共享)、「西贝莜面村」(14家共享)、「大龙燚」(9家共享)、「德庄火锅」(9家共享) 等头部连锁品牌共享供应商池，具备较高品控协同壁垒。",
+    "【品牌主体近期与历史记录】母体行政处罚 0 次 · 中度关注：针对母体「四川海底捞餐饮股份有限公司」执行时效分层切分：当前存续/近12个月风险 1 项（近期/当年案号开庭公告 1 条（累计总披露 130 条）），12个月前历史记录 4 项（12个月前历史被执行 3 条（历史最新 2014-02-17）；12个月前历史裁判文书 50 份（历史最新 2025-07-01）；12个月前历史法院公告 2 条）。陈旧执行或历史结案已隔离至历史轨，避免误判企业当前正常履约能力。",
+    "【母体分支与纵向布局】工商分支 57 家 · 对外投资 14 家（产业链配套 8 家）：母体登记分支机构共 57 家（已返回样本中在营/存续 1 家、注销/关闭 49 家，属工商注册调整口径，不等同于终端门店闭店率）；对外投资 14 家中含 8 家食品加工/供应链相关主体，呈现「自建核心底料食材 + 头部共享外采」混合供应架构。"
+  ],
+  "metrics": [
+    {
+      "label": "旗下品牌 / 门店总量",
+      "value": "3 品牌 / 3,040 店",
+      "hint": "商场店汇总 2,301 家"
+    },
+    {
+      "label": "合作餐饮供应商总数",
+      "value": "66 家",
+      "hint": "覆盖 31 个细分供应品类"
+    },
+    {
+      "label": "共享供应链同行品牌",
+      "value": "564 个",
+      "hint": "合作供应商同时服务的外部连锁餐饮品牌数"
+    },
+    {
+      "label": "抽检中有高风险记录的供应商",
+      "value": "2 / 6 家",
+      "hint": "当前存续失信/限高或近12月高危预警"
+    },
+    {
+      "label": "母体当前 / 历史风险项",
+      "value": "1 项 / 4 项",
+      "hint": "母体行政处罚 0 次（按发生时间归类）"
+    },
+    {
+      "label": "母体工商分支 / 投资",
+      "value": "57 分支 / 14 投资",
+      "hint": "含 8 家食品/供应链纵向配套主体"
+    }
+  ],
+  "risk_dual_track": {
+    "cutoff_date": "2025-12-09",
+    "months": 12,
+    "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+    "current_count": 1,
+    "historical_count": 4,
+    "current_items": [
+      {
+        "category": "开庭公告（当年/近期）",
+        "count": 1,
+        "label": "近期/当年案号开庭公告 1 条（累计总披露 130 条）",
+        "severity": "medium"
+      }
+    ],
+    "historical_items": [
+      {
+        "category": "历史被执行人",
+        "count": 3,
+        "latest_date": "2014-02-17",
+        "label": "12个月前历史被执行 3 条（历史最新 2014-02-17）"
+      },
+      {
+        "category": "历史裁判文书",
+        "count": 50,
+        "latest_date": "2025-07-01",
+        "label": "12个月前历史裁判文书 50 份（历史最新 2025-07-01）"
+      },
+      {
+        "category": "历史法院公告",
+        "count": 2,
+        "latest_date": "2025-11-06",
+        "label": "12个月前历史法院公告 2 条"
+      },
+      {
+        "category": "历史开庭公告",
+        "count": 46,
+        "label": "历史年份开庭公告 46 条（按案号年份归类）"
+      }
+    ],
+    "dimensions": {
+      "enforcement": {
+        "total": 3,
+        "current": 0,
+        "historical": 3,
+        "latest_current": "",
+        "latest_historical": "2014-02-17"
+      },
+      "judgments": {
+        "total": 219,
+        "current": 0,
+        "historical": 50,
+        "latest_current": "",
+        "latest_historical": "2025-07-01"
+      },
+      "court_hearings": {
+        "total": 130,
+        "current": 1,
+        "historical": 46,
+        "by_case_year": true
+      }
+    }
+  },
+  "caliber": {
+    "match_target": "四川海底捞餐饮股份有限公司",
+    "match_type": "连锁餐饮主体供应链图谱 + 品牌门店分布 + 母体及头部供应商近期和历史记录核查",
+    "data_scope": "审计对象为「四川海底捞餐饮股份有限公司」；覆盖旗下 3 个餐饮品牌（汇总 3,040 店）、全部 66 家合作餐饮供应商、工商分支机构（登记 57 家）与对外投资（14 家），并对目标母体及前 6 家头部供应商完成行政处罚与司法涉诉按时间核查。",
+    "reference_basis": "公开餐饮连锁品牌门店统计、餐饮合作供应商关联图谱、工商分支与对外投资登记及行政处罚/司法诉讼公开档案。",
+    "products": [
+      "餐饮品牌门店",
+      "餐饮合作供应商",
+      "企业分支机构",
+      "企业对外投资",
+      "行政处罚",
+      "司法诉讼风险画像"
+    ],
+    "limit": "1. 处罚和司法记录的时间范围：当前仍在列失信/限高及近12个月新增行政处罚、涉诉动态纳入「当前风险」优先核验；12个月前历史执行与结案文书归入「历史风险」作背景参考。 2. 供应商抽检范围：供应链生态统计覆盖全部已披露合作供应商（66 家）；司法与行政处罚合规核查覆盖目标母体及前 6 家代表供应商，如需扩大核查范围可分批追加。 3. 独立口径边界：城市门店分布与省份门店分布为品牌级 Top 样本独立口径，互不混合计算集中度；工商分支机构注销属于法人组织调整，不代表终端门店闭店率。 4. 数值与合作核验：对外投资持股比例严格保留原始披露精度；公开供应链名单反映合作关系线索，不披露单家采购金额，商务准入前建议开展现场验厂与资质原件核验。"
+  },
+  "core_analysis": {
+    "scenario_mode": "supply_chain",
+    "sections": [
+      {
+        "key": "compliance_probes",
+        "title": "目标主体与头部供应商风险记录核查筛查",
+        "kind": "table"
+      },
+      {
+        "key": "suppliers",
+        "title": "合作餐饮供应商生态清单",
+        "kind": "table"
+      },
+      {
+        "key": "brands",
+        "title": "旗下品牌与门店分布",
+        "kind": "table"
+      },
+      {
+        "key": "ent_investments",
+        "title": "母体工商分支与对外投资穿透",
+        "kind": "table"
+      }
+    ],
+    "supply_chain_audit": {
+      "subject_name": "四川海底捞餐饮股份有限公司",
+      "main_brand_name": "海底捞火锅",
+      "kpis": {
+        "brand_count": 3,
+        "total_brand_stores": 3040,
+        "total_mall_stores": 2301,
+        "supplier_total": 66,
+        "supplier_cat_count": 31,
+        "peer_brand_count": 564,
+        "ent_branch_total": 57,
+        "branch_active": 1,
+        "branch_closed": 49,
+        "ent_invest_total": 14,
+        "vertical_supply_subs": 8,
+        "screened_entities": 7,
+        "screened_suppliers": 6,
+        "redline_suppliers": 2,
+        "cur_watch_suppliers": 0,
+        "target_penalties": 0,
+        "target_cur_risks": 1,
+        "target_hist_risks": 4
+      },
+      "brands": [
+        {
+          "brand_name": "海底捞火锅",
+          "category": "美食 / 火锅",
+          "origin": "成都市",
+          "stores": 2874,
+          "mall_stores": 2269,
+          "mall_ratio_display": "约 78.9%（推算）"
+        },
+        {
+          "brand_name": "四川火锅",
+          "category": "美食 / 火锅",
+          "origin": "四川",
+          "stores": 115,
+          "mall_stores": 17,
+          "mall_ratio_display": "约 14.8%（推算）"
+        },
+        {
+          "brand_name": "非常靓汤",
+          "category": "- / -",
+          "origin": "成都市",
+          "stores": 51,
+          "mall_stores": 15,
+          "mall_ratio_display": "约 29.4%（推算）"
+        }
+      ],
+      "city_stats": [
+        {
+          "name": "北京市",
+          "value": 116
+        },
+        {
+          "name": "上海市",
+          "value": 99
+        },
+        {
+          "name": "西安市",
+          "value": 81
+        },
+        {
+          "name": "武汉市",
+          "value": 62
+        },
+        {
+          "name": "郑州市",
+          "value": 60
+        },
+        {
+          "name": "深圳市",
+          "value": 59
+        },
+        {
+          "name": "广州市",
+          "value": 59
+        },
+        {
+          "name": "杭州市",
+          "value": 54
+        },
+        {
+          "name": "苏州市",
+          "value": 54
+        },
+        {
+          "name": "成都市",
+          "value": 49
+        }
+      ],
+      "province_stats": [
+        {
+          "name": "广东省",
+          "value": 237
+        },
+        {
+          "name": "江苏省",
+          "value": 215
+        },
+        {
+          "name": "浙江省",
+          "value": 148
+        },
+        {
+          "name": "山东省",
+          "value": 121
+        },
+        {
+          "name": "河南省",
+          "value": 110
+        },
+        {
+          "name": "陕西省",
+          "value": 104
+        },
+        {
+          "name": "北京",
+          "value": 104
+        },
+        {
+          "name": "上海",
+          "value": 96
+        },
+        {
+          "name": "湖北省",
+          "value": 87
+        },
+        {
+          "name": "安徽省",
+          "value": 75
+        }
+      ],
+      "suppliers": [
+        {
+          "rank": 1,
+          "supplier_name": "宋氏伟业北京服装服饰有限公司",
+          "category": "餐饮配套服务",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 71,
+          "peer_brands_preview": "粤饺皇、火刻北京烤鸭、方一坤野山菌胡辣汤、熊大爷、世隆全季火锅、和府捞面 等 71 品牌",
+          "region": "北京市"
+        },
+        {
+          "rank": 2,
+          "supplier_name": "上海全沃环保科技有限公司",
+          "category": "设备设施、茶饮设备",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 43,
+          "peer_brands_preview": "四季民福烤鸭店、蓉李记、刁四麻辣烫、bluefrog蓝蛙、胖哥俩肉蟹煲、和合谷 等 43 品牌",
+          "region": "上海市"
+        },
+        {
+          "rank": 3,
+          "supplier_name": "雀巢（中国）有限公司",
+          "category": "复合调味料、乳制品",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 40,
+          "peer_brands_preview": "肯德基、云海肴、周麻婆、和府捞面、巴比馒头、紫光园 等 40 品牌",
+          "region": "未标注属地"
+        },
+        {
+          "rank": 4,
+          "supplier_name": "上海日远饮品有限公司",
+          "category": "酒水饮料、水果制品",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 39,
+          "peer_brands_preview": "姚稷大铁锅、九鼎轩脆毛肚火锅、阿平牛杂、谷田稻香、喜点王、山石榴·贵州菜 等 39 品牌",
+          "region": "上海市"
+        },
+        {
+          "rank": 5,
+          "supplier_name": "青岛柏兰集团有限公司",
+          "category": "复合调味料、传统调味料",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 38,
+          "peer_brands_preview": "满江秋青花椒烤鱼、秦炉烤肉、汉拿山、土大力、二人烧、韩江道木炭烤肉 等 38 品牌",
+          "region": "山东省"
+        },
+        {
+          "rank": 6,
+          "supplier_name": "南京爱佳密胺制品有限公司",
+          "category": "餐厨用具、包装耗材",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 37,
+          "peer_brands_preview": "如意馄饨、刘一手、和合谷、熊吞大碗丼日式烧肉饭、海底捞火锅、西贝莜面村 等 37 品牌",
+          "region": "江苏省"
+        },
+        {
+          "rank": 7,
+          "supplier_name": "无锡市麦设计建筑设计顾问有限公司",
+          "category": "门店设计装修",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 34,
+          "peer_brands_preview": "蛙小侠、合贵妃、汉拿山、好想你枣、茶丸家、胖哥俩肉蟹煲 等 34 品牌",
+          "region": "江苏省"
+        },
+        {
+          "rank": 8,
+          "supplier_name": "成都康乐汇食品有限公司",
+          "category": "火锅食材、冻品",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 30,
+          "peer_brands_preview": "盒马鲜生、刘一手、红杏酒家、海底捞火锅、贤合庄卤味火锅、西贝莜面村 等 30 品牌",
+          "region": "四川省"
+        },
+        {
+          "rank": 9,
+          "supplier_name": "四川航佳生物科技有限公司",
+          "category": "火锅汤底",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 28,
+          "peer_brands_preview": "醉爱你优火锅、六婆串串香、重庆小天鹅、海底捞火锅、贤合庄卤味火锅、马路边边 等 28 品牌",
+          "region": "四川省"
+        },
+        {
+          "rank": 10,
+          "supplier_name": "湖南新聪厨食品有限公司",
+          "category": "调理品预制菜",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 26,
+          "peer_brands_preview": "九转小磨、周麻婆、厨嫂当家、胖姥姥、华莱士、海底捞火锅 等 26 品牌",
+          "region": "湖南省"
+        },
+        {
+          "rank": 11,
+          "supplier_name": "棒师傅（北京）食品有限公司",
+          "category": "蔬果净菜、酒水饮料",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 25,
+          "peer_brands_preview": "云海肴、熊大爷、汉拿山、味多美、广隆蛋挞王、便利蜂 等 25 品牌",
+          "region": "北京市"
+        },
+        {
+          "rank": 12,
+          "supplier_name": "江苏荷仙食品集团有限公司",
+          "category": "蔬果净菜、调理品预制菜",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 23,
+          "peer_brands_preview": "盒马鲜生、天猫小店、千喜鹤冷鲜肉、外婆家、和合谷、海底捞火锅 等 23 品牌",
+          "region": "江苏省"
+        },
+        {
+          "rank": 13,
+          "supplier_name": "海南循香食品股份有限公司",
+          "category": "酒水饮料、乳制品",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 23,
+          "peer_brands_preview": "陈多多·新式豆腐·鲜泡茶、茶亭序、海底捞火锅、CLOVES COFFEE四叶咖咖啡、柚见鲜茶、遇苋烧仙草 等 23 品牌",
+          "region": "海南省"
+        },
+        {
+          "rank": 14,
+          "supplier_name": "成都圣恩生物科技股份有限公司",
+          "category": "复合调味料、火锅汤底、调理品预制菜",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 23,
+          "peer_brands_preview": "雅莉家烤肉馆、非烤勿扰自助烤肉海鲜火锅、海底捞火锅、探炉烤鱼、马路边边、牛华老阿婆麻辣烫 等 23 品牌",
+          "region": "四川省"
+        },
+        {
+          "rank": 15,
+          "supplier_name": "内蒙古蒙牛乳业（集团）股份有限公司",
+          "category": "酒水饮料、乳制品",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 23,
+          "peer_brands_preview": "肯德基、巴莉甜甜、吉野家、味多美、MAKY米旗、海底捞火锅 等 23 品牌",
+          "region": "内蒙古自治区"
+        },
+        {
+          "rank": 16,
+          "supplier_name": "洽洽食品股份有限公司",
+          "category": "各类小料、烘焙轻食",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 19,
+          "peer_brands_preview": "蜜雪冰城、文和友老长沙臭豆腐大香肠、烤梨先生、鱼酷活鱼烤鱼、迈德思客、泰山原浆啤酒 等 19 品牌",
+          "region": "未标注属地"
+        },
+        {
+          "rank": 17,
+          "supplier_name": "广州诺道夫电器有限公司",
+          "category": "设备设施、茶饮设备",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 19,
+          "peer_brands_preview": "蜜雪冰城、柠季手打柠檬茶、丸摩堂、叶子与茶、新作的茶、悸动烧仙草 等 19 品牌",
+          "region": "广东省"
+        },
+        {
+          "rank": 18,
+          "supplier_name": "北京三元食品股份有限公司",
+          "category": "乳制品",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 19,
+          "peer_brands_preview": "肯德基、汉堡王、太平洋咖啡、COSTA COFFEE、星巴克、牛角村 等 19 品牌",
+          "region": "北京市"
+        },
+        {
+          "rank": 19,
+          "supplier_name": "上海擎朗智能科技有限公司",
+          "category": "设备设施、餐饮数字化",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 19,
+          "peer_brands_preview": "东来顺、云海肴、丰茂烤串、三只耳火锅、巴奴毛肚火锅、渝利重庆火锅 等 19 品牌",
+          "region": "上海市"
+        },
+        {
+          "rank": 20,
+          "supplier_name": "四川川娃子食品有限公司",
+          "category": "复合调味料、火锅汤底",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 19,
+          "peer_brands_preview": "鸡本无敌·中式炒鸡社、周麻婆、巴邑火锅、汤岛涮小火锅、溪雨观酸菜鱼、和府捞面 等 19 品牌",
+          "region": "四川省"
+        },
+        {
+          "rank": 21,
+          "supplier_name": "爱咕噜（上海）智能科技有限公司",
+          "category": "酒水饮料",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 18,
+          "peer_brands_preview": "盒马鲜生、匠二烧烤、天台上见烧烤大排档、木屋烧烤、丰屋烧烤、巴奴毛肚火锅 等 18 品牌",
+          "region": "上海市"
+        },
+        {
+          "rank": 22,
+          "supplier_name": "嘉吉投资（中国）有限公司",
+          "category": "米面粮油、西式快餐",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 17,
+          "peer_brands_preview": "肯德基、bluefrog蓝蛙、塔斯汀、酒吞、湊湊火锅、麦当劳 等 17 品牌",
+          "region": "未标注属地"
+        },
+        {
+          "rank": 23,
+          "supplier_name": "重庆市綦江区壹合食品有限公司",
+          "category": "复合调味料、火锅汤底",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 17,
+          "peer_brands_preview": "云海肴、李子坝梁山鸡、金妈家烤肉、小淮娘鸭血粉丝、刘一手、吴铭火锅 等 17 品牌",
+          "region": "重庆市"
+        },
+        {
+          "rank": 24,
+          "supplier_name": "上海肆望饮料有限公司",
+          "category": "酒水饮料、水果制品",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 17,
+          "peer_brands_preview": "丸龟制面、虾满堂、吼堂老火锅、大龙燚、仟吉、大肆撸串 等 17 品牌",
+          "region": "上海市"
+        },
+        {
+          "rank": 25,
+          "supplier_name": "四川翠宏食品有限公司",
+          "category": "复合调味料、传统调味料",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 16,
+          "peer_brands_preview": "烤匠麻辣烤鱼、木屋烧烤、蜀大侠、巴奴毛肚火锅、小龙坎、很久以前羊肉串 等 16 品牌",
+          "region": "四川省"
+        },
+        {
+          "rank": 26,
+          "supplier_name": "联合利华服务（合肥）有限公司上海分公司",
+          "category": "复合调味料、传统调味料",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 16,
+          "peer_brands_preview": "肯德基、哥老官重庆美蛙鱼头、阿香米线、和府捞面、大米先生、小杨生煎 等 16 品牌",
+          "region": "上海市"
+        },
+        {
+          "rank": 27,
+          "supplier_name": "遵义红满坡农业发展有限公司",
+          "category": "传统调味料、火锅汤底",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 15,
+          "peer_brands_preview": "小猪查理烤肉、德庄火锅、喜姐炸串、木屋烧烤、丰茂烤串、管氏翅吧 等 15 品牌",
+          "region": "未标注属地"
+        },
+        {
+          "rank": 28,
+          "supplier_name": "北京泓睿国际贸易有限公司",
+          "category": "牛肉",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 15,
+          "peer_brands_preview": "牛角日本烧肉、必胜客、和府捞面、吉野家、酒拾烤肉、陈香贵·兰州牛肉面 等 15 品牌",
+          "region": "北京市"
+        },
+        {
+          "rank": 29,
+          "supplier_name": "四川憨憨豆匠食品有限公司",
+          "category": "豆制品",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 15,
+          "peer_brands_preview": "云海肴、盒马鲜生、阿香米线、文和友老长沙臭豆腐大香肠、和府捞面、大蓉和 等 15 品牌",
+          "region": "四川省"
+        },
+        {
+          "rank": 30,
+          "supplier_name": "广东恒兴食品供应链有限公司",
+          "category": "海鲜水产、冻品",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 15,
+          "peer_brands_preview": "云海肴、鱼你在一起、鱼酷活鱼烤鱼、大米先生、广州酒家、外婆家 等 15 品牌",
+          "region": "广东省"
+        },
+        {
+          "rank": 31,
+          "supplier_name": "大连盖世健康食品股份有限公司",
+          "category": "调理品预制菜",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 14,
+          "peer_brands_preview": "N多寿司、和番丼饭、渝是乎、和府捞面、吉野家、小杨阿森酱骨头米饭 等 14 品牌",
+          "region": "辽宁省"
+        },
+        {
+          "rank": 32,
+          "supplier_name": "四川王家渡食品有限公司",
+          "category": "调理品预制菜",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 14,
+          "peer_brands_preview": "金百万、渝是乎、比格比萨、辣尚瘾、老家肉饼、小山城麻辣香锅 等 14 品牌",
+          "region": "四川省"
+        },
+        {
+          "rank": 33,
+          "supplier_name": "河南创新研霖食品科技有限公司",
+          "category": "复合调味料、火锅汤底",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 13,
+          "peer_brands_preview": "古隐里火锅、阿庆嫂重庆小面、炉小哥烤肉、巴比馒头、香禾米线、点兵点将 等 13 品牌",
+          "region": "河南省"
+        },
+        {
+          "rank": 34,
+          "supplier_name": "广州珈兴贸易有限公司",
+          "category": "水果制品、各类小料",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 12,
+          "peer_brands_preview": "超级奶爸、遇见小面、甜啦啦、书亦烧仙草、人在茶在、海底捞火锅 等 12 品牌",
+          "region": "广东省"
+        },
+        {
+          "rank": 35,
+          "supplier_name": "北京德诚达智能科技有限公司",
+          "category": "设备设施、餐饮家具",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 12,
+          "peer_brands_preview": "肯德基、大家乐、汉堡王、新元素餐厅、85度C、必胜客 等 12 品牌",
+          "region": "北京市"
+        },
+        {
+          "rank": 36,
+          "supplier_name": "四川丁点儿食品开发股份有限公司",
+          "category": "复合调味料",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 11,
+          "peer_brands_preview": "味之绝美蛙鱼头、鱼酷活鱼烤鱼、溪雨观酸菜鱼、遇见小面、九锅一堂、和善园 等 11 品牌",
+          "region": "四川省"
+        },
+        {
+          "rank": 37,
+          "supplier_name": "深圳雪王子供应链管理有限公司",
+          "category": "仓储物流",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 10,
+          "peer_brands_preview": "赤坂亭、LuckHaHa好运椰·椰子水、萨莉亚意式餐厅、悠百佳零食茶饮、陈香贵·兰州牛肉面、海底捞火锅 等 10 品牌",
+          "region": "广东省"
+        },
+        {
+          "rank": 38,
+          "supplier_name": "上海敏济商贸有限公司",
+          "category": "牛肉、冻品",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 10,
+          "peer_brands_preview": "祖母魔法厨房、温野菜日本涮涮锅、海底捞火锅、好牛烧肉、九田家黑牛烤肉料理、姜虎东白丁烤肉 等 10 品牌",
+          "region": "上海市"
+        },
+        {
+          "rank": 39,
+          "supplier_name": "厦门鑫顶厨食品有限公司",
+          "category": "调理品预制菜",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 9,
+          "peer_brands_preview": "豪佳香牛排人文咖啡馆、豪享来牛排、迈德思客、子母粉丝、菲滋意式餐厅、元初食品 等 9 品牌",
+          "region": "福建省"
+        },
+        {
+          "rank": 40,
+          "supplier_name": "湛江国联水产开发股份有限公司",
+          "category": "海鲜水产",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 9,
+          "peer_brands_preview": "星巴克、必胜客、旺顺阁鱼头泡饼、金鼎轩·南北点心专门店、赛百味、海底捞火锅 等 9 品牌",
+          "region": "未标注属地"
+        },
+        {
+          "rank": 41,
+          "supplier_name": "沧州市华海顺达粮油调料有限公司",
+          "category": "蔬果净菜、传统调味料",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 9,
+          "peer_brands_preview": "魏家凉皮、85度C、花盐街·民间川菜、李先生牛肉面、海底捞火锅、娜娜大盘鸡 等 9 品牌",
+          "region": "未标注属地"
+        },
+        {
+          "rank": 42,
+          "supplier_name": "上海双盈食品有限公司",
+          "category": "复合调味料、西式快餐",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 9,
+          "peer_brands_preview": "联豪食品、欢乐季、迈德思客、多美奇、澳克士牛排汉堡、华莱士 等 9 品牌",
+          "region": "上海市"
+        },
+        {
+          "rank": 43,
+          "supplier_name": "申唐产业",
+          "category": "复合调味料、火锅汤底",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 9,
+          "peer_brands_preview": "李与白包子铺、杨记隆府、楠火锅、海底捞火锅、夸父炸串、朱光玉火锅馆 等 9 品牌",
+          "region": "未标注属地"
+        },
+        {
+          "rank": 44,
+          "supplier_name": "北京圣伦食品有限公司",
+          "category": "复合调味料、火锅汤底",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 9,
+          "peer_brands_preview": "大家乐、盒马鲜生、7-ELEVEN、真功夫、海底捞火锅、江边城外烤全鱼 等 9 品牌",
+          "region": "北京市"
+        },
+        {
+          "rank": 45,
+          "supplier_name": "北京阳光印易科技有限公司",
+          "category": "包装耗材",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 8,
+          "peer_brands_preview": "绝味鸭脖、煲仔皇、西少爷肉夹馍、海底捞火锅、嘉和一品粥、西贝莜面村 等 8 品牌",
+          "region": "北京市"
+        },
+        {
+          "rank": 46,
+          "supplier_name": "浙江拉斯贝姆餐饮设备有限公司",
+          "category": "设备设施、茶饮设备",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 8,
+          "peer_brands_preview": "CoCo都可、快乐星汉堡、大渝火锅、海底捞火锅、华莱士、7分甜 等 8 品牌",
+          "region": "浙江省"
+        },
+        {
+          "rank": 47,
+          "supplier_name": "森冕新材料科技（成都）有限公司",
+          "category": "低值易耗品、包装耗材",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 8,
+          "peer_brands_preview": "肯德基、如意馄饨、苏阁鲜果茶、茶百道、海底捞火锅、锅圈食汇 等 8 品牌",
+          "region": "四川省"
+        },
+        {
+          "rank": 48,
+          "supplier_name": "山东佳士博食品有限公司",
+          "category": "火锅食材、冻品",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 8,
+          "peer_brands_preview": "鼎汇丰火锅超市、懒熊火锅、锅奢、霸蛮湖南米粉、海底捞火锅、鼎哆味火锅食材超市 等 8 品牌",
+          "region": "山东省"
+        },
+        {
+          "rank": 49,
+          "supplier_name": "圃丰食品（青岛）有限公司",
+          "category": "调理品预制菜、水果制品",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 7,
+          "peer_brands_preview": "丰茂烤串、汤姆家的牛排西餐厅、米村拌饭、书亦烧仙草、花味烤肉、海底捞火锅 等 7 品牌",
+          "region": "山东省"
+        },
+        {
+          "rank": 50,
+          "supplier_name": "福建南王环保科技股份有限公司",
+          "category": "低值易耗品、包装耗材、包装材料",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 7,
+          "peer_brands_preview": "蜜雪冰城、星巴克、麦当劳、西少爷肉夹馍、海底捞火锅、周黑鸭 等 7 品牌",
+          "region": "福建省"
+        },
+        {
+          "rank": 51,
+          "supplier_name": "湖南雪晖网络科技有限公司",
+          "category": "海鲜水产、调理品预制菜",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 7,
+          "peer_brands_preview": "哥老官重庆美蛙鱼头、盒马鲜生、鱼酷活鱼烤鱼、蛙来哒、海底捞火锅、重庆高老九火锅 等 7 品牌",
+          "region": "湖南省"
+        },
+        {
+          "rank": 52,
+          "supplier_name": "阿果安娜水果（大厂）有限公司",
+          "category": "水果制品、各类小料",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 7,
+          "peer_brands_preview": "星巴克、太平洋咖啡、麦当劳、吉野家、好利来、哈根达斯 等 7 品牌",
+          "region": "未标注属地"
+        },
+        {
+          "rank": 53,
+          "supplier_name": "浙江百兴食品有限公司",
+          "category": "火锅汤底、火锅食材",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 6,
+          "peer_brands_preview": "海底捞火锅、味千拉面、来伊份、沃尔玛、老娘舅、沃尔玛山姆会员商店",
+          "region": "浙江省"
+        },
+        {
+          "rank": 54,
+          "supplier_name": "快厨（天津）管理有限公司",
+          "category": "火锅食材、点心面食",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 6,
+          "peer_brands_preview": "肯德基、巴奴毛肚火锅、真功夫、海底捞火锅、老乡鸡、永和大王",
+          "region": "天津市"
+        },
+        {
+          "rank": 55,
+          "supplier_name": "北京瑞翔建筑工程有限公司",
+          "category": "门店设计装修",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 6,
+          "peer_brands_preview": "五芳斋、麦当劳、巴奴毛肚火锅、海底捞火锅、周黑鸭、紫燕百味鸡",
+          "region": "北京市"
+        },
+        {
+          "rank": 56,
+          "supplier_name": "成都海科机械设备制造有限公司",
+          "category": "设备设施",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 6,
+          "peer_brands_preview": "海底捞火锅、久久丫、小龙坎、德庄火锅、杨国福麻辣烫、呷哺呷哺",
+          "region": "四川省"
+        },
+        {
+          "rank": 57,
+          "supplier_name": "吉林省长春皓月清真肉业股份有限公司",
+          "category": "牛肉、火锅食材",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 6,
+          "peer_brands_preview": "木屋烧烤、海底捞火锅、九毛九西北菜、西贝莜面村、呷哺呷哺、季季红火锅",
+          "region": "吉林省"
+        },
+        {
+          "rank": 58,
+          "supplier_name": "四川巴蜀辣韵食品有限公司",
+          "category": "复合调味料、火锅汤底",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 6,
+          "peer_brands_preview": "潮牛道、大味火锅、海底捞火锅、潮辣矿泉水火锅、叶小辣花椒毛肚火锅、周师兄重庆火锅",
+          "region": "四川省"
+        },
+        {
+          "rank": 59,
+          "supplier_name": "贵州牛夫人贸易有限公司",
+          "category": "蔬果净菜",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 5,
+          "peer_brands_preview": "五芳斋、海底捞火锅、全聚德、天天味好美、眉州东坡",
+          "region": "贵州省"
+        },
+        {
+          "rank": 60,
+          "supplier_name": "河南龙大牧原肉食品有限公司",
+          "category": "羊肉、调理品预制菜",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 4,
+          "peer_brands_preview": "汉拿山、海底捞火锅、木屋烧烤、永和大王",
+          "region": "河南省"
+        },
+        {
+          "rank": 61,
+          "supplier_name": "浙江天和食品有限公司",
+          "category": "蔬果净菜",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 4,
+          "peer_brands_preview": "西贝莜面村、海底捞火锅、真功夫、老乡鸡",
+          "region": "浙江省"
+        },
+        {
+          "rank": 62,
+          "supplier_name": "森盛（山东）食品有限公司",
+          "category": "禽蛋、冻品",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 4,
+          "peer_brands_preview": "肯德基、海底捞火锅、绝味鸭脖、周黑鸭",
+          "region": "未标注属地"
+        },
+        {
+          "rank": 63,
+          "supplier_name": "上海雪榕生物科技股份有限公司",
+          "category": "蔬果净菜",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 3,
+          "peer_brands_preview": "盒马鲜生、呷哺呷哺、海底捞火锅",
+          "region": "上海市"
+        },
+        {
+          "rank": 64,
+          "supplier_name": "汇泰渤海水产有限责任公司",
+          "category": "海鲜水产、冻品",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 3,
+          "peer_brands_preview": "俏江南、海底捞火锅、七欣天",
+          "region": "未标注属地"
+        },
+        {
+          "rank": 65,
+          "supplier_name": "北京祥云兴隆农业科技发展有限公司",
+          "category": "蔬果净菜",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 3,
+          "peer_brands_preview": "呷哺呷哺、海底捞火锅、庆丰包子铺",
+          "region": "北京市"
+        },
+        {
+          "rank": 66,
+          "supplier_name": "江苏华绿生物科技股份有限公司",
+          "category": "蔬果净菜",
+          "current_brands": "海底捞火锅",
+          "peer_brand_count": 2,
+          "peer_brands_preview": "呷哺呷哺、海底捞火锅",
+          "region": "江苏省"
+        }
+      ],
+      "top_supplier_categories": [
+        {
+          "name": "复合调味料",
+          "count": 13
+        },
+        {
+          "name": "火锅汤底",
+          "count": 10
+        },
+        {
+          "name": "调理品预制菜",
+          "count": 9
+        },
+        {
+          "name": "蔬果净菜",
+          "count": 8
+        },
+        {
+          "name": "冻品",
+          "count": 6
+        },
+        {
+          "name": "设备设施",
+          "count": 6
+        },
+        {
+          "name": "酒水饮料",
+          "count": 6
+        },
+        {
+          "name": "传统调味料",
+          "count": 5
+        },
+        {
+          "name": "水果制品",
+          "count": 5
+        },
+        {
+          "name": "火锅食材",
+          "count": 5
+        }
+      ],
+      "top_peer_brands": [
+        {
+          "name": "呷哺呷哺",
+          "count": 14
+        },
+        {
+          "name": "西贝莜面村",
+          "count": 14
+        },
+        {
+          "name": "大龙燚",
+          "count": 9
+        },
+        {
+          "name": "德庄火锅",
+          "count": 9
+        },
+        {
+          "name": "老乡鸡",
+          "count": 9
+        },
+        {
+          "name": "肯德基",
+          "count": 9
+        },
+        {
+          "name": "小龙坎",
+          "count": 8
+        },
+        {
+          "name": "锅圈食汇",
+          "count": 8
+        },
+        {
+          "name": "九毛九西北菜",
+          "count": 7
+        },
+        {
+          "name": "华莱士",
+          "count": 7
+        },
+        {
+          "name": "和府捞面",
+          "count": 7
+        },
+        {
+          "name": "喜家德虾仁水饺",
+          "count": 7
+        }
+      ],
+      "top_supplier_provinces": [
+        {
+          "name": "四川省",
+          "count": 11
+        },
+        {
+          "name": "上海市",
+          "count": 9
+        },
+        {
+          "name": "北京市",
+          "count": 9
+        },
+        {
+          "name": "广东省",
+          "count": 4
+        },
+        {
+          "name": "江苏省",
+          "count": 4
+        },
+        {
+          "name": "山东省",
+          "count": 3
+        },
+        {
+          "name": "浙江省",
+          "count": 3
+        },
+        {
+          "name": "河南省",
+          "count": 2
+        },
+        {
+          "name": "湖南省",
+          "count": 2
+        },
+        {
+          "name": "福建省",
+          "count": 2
+        }
+      ],
+      "ent_branches": [
+        {
+          "name": "四川海底捞餐饮股份有限公司成都第二分公司",
+          "status": "注销",
+          "found_time": "2015-01-21",
+          "city": "成都市",
+          "address": "成都市成华区建设北路三段2号三层3F-01号",
+          "authority": "成华市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司郑州陇海路分公司",
+          "status": "注销",
+          "found_time": "2015-01-13",
+          "city": "郑州市",
+          "address": "郑州市中原区陇海路338号四、五层5-401号商铺",
+          "authority": "郑州市中原区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司武汉分公司",
+          "status": "注销",
+          "found_time": "2013-08-12",
+          "city": "武汉市",
+          "address": "武汉市东西湖区107国道南、二十一支沟2栋1层(6)",
+          "authority": "武汉市东西湖区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司东莞分公司",
+          "status": "注销企业",
+          "found_time": "2013-07-31",
+          "city": "东莞市",
+          "address": "东莞市石排镇黄家坣财誉工业园A栋",
+          "authority": "东莞市市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司上海第十分公司",
+          "status": "注销",
+          "found_time": "2011-09-23",
+          "city": "上海市",
+          "address": "上海市闵行区龙茗路1300弄58号301室",
+          "authority": "闵行区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司上海第九分公司",
+          "status": "注销",
+          "found_time": "2011-06-20",
+          "city": "上海市",
+          "address": "上海市杨浦区邯郸路585号第五层",
+          "authority": "杨浦区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司上海第八分公司",
+          "status": "注销",
+          "found_time": "2011-05-27",
+          "city": "上海市",
+          "address": "浦东新区张杨路588号六楼601、603、604、616、619、621、625、628、656A、656B、658、662、666、680、682、683",
+          "authority": "-"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司南京第三分公司",
+          "status": "注销",
+          "found_time": "2010-12-09",
+          "city": "南京市",
+          "address": "南京市鼓楼区龙园西路58号黄河大厦二层C区",
+          "authority": "南京市鼓楼区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司北京第十五分公司",
+          "status": "注销",
+          "found_time": "2010-12-03",
+          "city": "北京市",
+          "address": "北京市东城区王府井大街88号8层",
+          "authority": "北京市东城区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司天津第六分公司",
+          "status": "注销",
+          "found_time": "2010-11-15",
+          "city": "天津市",
+          "address": "河东区津滨大道53号(河东万达广场综合楼四层)",
+          "authority": "天津市河东区市场和质量监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司上海第六分公司",
+          "status": "注销",
+          "found_time": "2010-11-10",
+          "city": "上海市",
+          "address": "上海市静安区北京西路1068号3层",
+          "authority": "静安区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司天津第五分公司",
+          "status": "注销",
+          "found_time": "2010-11-08",
+          "city": "天津市",
+          "address": "河东区华越道1号201",
+          "authority": "天津市河东区市场和质量监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司上海第七分公司",
+          "status": "注销",
+          "found_time": "2010-10-29",
+          "city": "上海市",
+          "address": "上海市卢湾区打浦路11号第四层402单元",
+          "authority": "黄浦区市场监管局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司北京第十四分公司",
+          "status": "注销",
+          "found_time": "2010-08-02",
+          "city": "北京市",
+          "address": "北京市海淀区巴沟路2号万柳购物中心四层L420、五层L507、L508",
+          "authority": "北京市工商行政管理局海淀分局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司北京第十三分公司",
+          "status": "注销",
+          "found_time": "2010-05-12",
+          "city": "北京市",
+          "address": "北京市海淀区翠微路12号四层商业5A07",
+          "authority": "北京市海淀区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司咸阳分公司",
+          "status": "注销",
+          "found_time": "2010-04-13",
+          "city": "咸阳市",
+          "address": "陕西省西咸新区沣西新城世纪大道中段清华科技园",
+          "authority": "咸阳市市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司南京第二分公司",
+          "status": "注销",
+          "found_time": "2010-03-10",
+          "city": "南京市",
+          "address": "南京市白下区太平南路1号新世纪广场四层405、406、407、409号商铺",
+          "authority": "南京市工商行政管理局秦淮分局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司天津第四分公司",
+          "status": "注销",
+          "found_time": "2009-10-30",
+          "city": "天津市",
+          "address": "天津市和平区南京路209号第六层6-01",
+          "authority": "天津市和平区市场和质量监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司北京第十二分公司",
+          "status": "注销",
+          "found_time": "2009-09-24",
+          "city": "北京市",
+          "address": "北京市海淀区北洼路4号1区195号楼地上四层",
+          "authority": "北京市海淀区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司西安雁南路分公司",
+          "status": "注销",
+          "found_time": "2009-06-26",
+          "city": "西安市",
+          "address": "西安市曲江新区雁南路486号N3101、N3201、N3301内",
+          "authority": "西安市市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司南京中山南路分公司",
+          "status": "注销",
+          "found_time": "2009-06-01",
+          "city": "南京市",
+          "address": "南京市秦淮区中山南路通服大厦4楼",
+          "authority": "南京市秦淮区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司天津第三分公司",
+          "status": "注销",
+          "found_time": "2009-04-17",
+          "city": "天津市",
+          "address": "河西区南北大街1号(天津湾04层20-22、42A-45A号)",
+          "authority": "天津市河西区市场和质量监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司天津第二分公司",
+          "status": "吊销,已注销",
+          "found_time": "2009-04-02",
+          "city": "天津市",
+          "address": "天津市和平区华安大街2号天津万达商业广场C座4层B01-37",
+          "authority": "天津市和平区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司北京第十一分公司",
+          "status": "注销",
+          "found_time": "2009-03-09",
+          "city": "北京市",
+          "address": "北京市石景山区石景山路乙18号4层A",
+          "authority": "北京市石景山区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司上海第五分公司",
+          "status": "注销",
+          "found_time": "2008-11-07",
+          "city": "上海市",
+          "address": "上海市普陀区长寿路468号401室",
+          "authority": "-"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司西安市解放路分公司",
+          "status": "注销",
+          "found_time": "2008-10-29",
+          "city": "西安市",
+          "address": "西安市新城区解放路63号民乐新都会商城四层内",
+          "authority": "西安市市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司郑州高新区分公司",
+          "status": "注销",
+          "found_time": "2008-10-23",
+          "city": "郑州市",
+          "address": "郑州高新区合欢街11号",
+          "authority": "郑州市高新技术产业开发区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司上海第四分公司",
+          "status": "注销",
+          "found_time": "2008-10-21",
+          "city": "上海市",
+          "address": "上海市虹口区逸仙路580号4层2号",
+          "authority": "虹口区市场监管局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司郑州第五分公司",
+          "status": "注销",
+          "found_time": "2008-09-26",
+          "city": "郑州市",
+          "address": "郑州市金水区东风路与天明路交叉口、天旺广场4楼",
+          "authority": "郑州市金水区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司上海第三分公司",
+          "status": "注销",
+          "found_time": "2008-08-12",
+          "city": "上海市",
+          "address": "上海市普陀区铜川路1862号",
+          "authority": "-"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司北京食品分公司",
+          "status": "注销",
+          "found_time": "2008-08-06",
+          "city": "北京市",
+          "address": "北京市大兴区黄村镇孙村组团15号地块8号标准厂房一层(海鑫路8号)",
+          "authority": "北京市大兴区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司西安金花路分公司",
+          "status": "注销",
+          "found_time": "2008-07-11",
+          "city": "西安市",
+          "address": "西安市碑林区金花南路59号立丰国际购物广场7楼",
+          "authority": "西安市市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司郑州第六分公司",
+          "status": "注销",
+          "found_time": "2008-07-04",
+          "city": "郑州市",
+          "address": "郑州市金水区经三路15号广汇国贸大厦1-4A区",
+          "authority": "郑州市金水区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司天津第一分公司",
+          "status": "注销",
+          "found_time": "2008-04-30",
+          "city": "天津市",
+          "address": "南开区西湖道78号人人乐西湖道购物广场三层",
+          "authority": "天津市南开区市场和质量监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司北京第八分公司",
+          "status": "注销",
+          "found_time": "2008-04-28",
+          "city": "北京市",
+          "address": "北京市朝阳区白家庄路2号",
+          "authority": "北京市朝阳区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司北京第六分公司",
+          "status": "注销",
+          "found_time": "2008-04-22",
+          "city": "北京市",
+          "address": "北京市西城区西单北大街109号第七层北侧",
+          "authority": "北京市西城区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司北京第十分公司",
+          "status": "注销",
+          "found_time": "2008-04-16",
+          "city": "北京市",
+          "address": "北京市朝阳区延静西里2号1号楼2层",
+          "authority": "北京市朝阳区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司北京第七分公司",
+          "status": "注销",
+          "found_time": "2008-04-16",
+          "city": "北京市",
+          "address": "北京市朝阳区望京新城B区6-10号地B区E座4层",
+          "authority": "北京市朝阳区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司北京第九分公司",
+          "status": "注销",
+          "found_time": "2008-04-11",
+          "city": "北京市",
+          "address": "北京市丰台区马家堡西路11号二层",
+          "authority": "北京市丰台区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司上海第一分公司",
+          "status": "注销",
+          "found_time": "2008-04-01",
+          "city": "上海市",
+          "address": "上海市闵行区吴中路1100号3号楼第一、二层",
+          "authority": "闵行区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司上海嘉定分公司",
+          "status": "注销",
+          "found_time": "2008-03-27",
+          "city": "上海市",
+          "address": "嘉定区安亭镇安晓路228号",
+          "authority": "嘉定区市场监管局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司上海第二分公司",
+          "status": "注销",
+          "found_time": "2008-03-11",
+          "city": "上海市",
+          "address": "上海市海宁路269号201室",
+          "authority": "虹口区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司西安市雁塔路分公司",
+          "status": "注销",
+          "found_time": "2008-01-25",
+          "city": "西安市",
+          "address": "西安市雁塔路南段11号",
+          "authority": "西安市市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司西安西关正街分公司",
+          "status": "吊销,已注销",
+          "found_time": "2008-01-25",
+          "city": "西安市",
+          "address": "西安市莲湖区西关正街30号",
+          "authority": "西安市市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司西安经开分公司",
+          "status": "注销",
+          "found_time": "2008-01-18",
+          "city": "西安市",
+          "address": "西安市未央路130号凯鑫大厦3层",
+          "authority": "西安市市场监督管理局经开区分局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司郑州第四分公司",
+          "status": "注销",
+          "found_time": "2008-01-18",
+          "city": "郑州市",
+          "address": "郑州市管城区西大街南南大街西西大街商务广场1幢1-2层",
+          "authority": "郑州市管城区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司北京第五分公司",
+          "status": "注销",
+          "found_time": "2006-10-24",
+          "city": "北京市",
+          "address": "北京市西城区广安门南街42号一、二层",
+          "authority": "北京市西城区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司北京第四分公司",
+          "status": "注销",
+          "found_time": "2006-09-15",
+          "city": "北京市",
+          "address": "北京市朝阳区惠新东街甲2号(北奥大厦)三层",
+          "authority": "北京市朝阳区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司北京第三分公司",
+          "status": "注销",
+          "found_time": "2006-04-28",
+          "city": "北京市",
+          "address": "北京市朝阳区南磨房路29号二、三层",
+          "authority": "北京市朝阳区市场监督管理局"
+        },
+        {
+          "name": "四川海底捞餐饮股份有限公司成都分公司",
+          "status": "存续(在营、开业、在册)",
+          "found_time": "2005-10-21",
+          "city": "成都市",
+          "address": "四川省成都市龙泉驿区西河镇西河大道239号",
+          "authority": "成都市龙泉驿区市场监督管理局"
+        }
+      ],
+      "ent_investments": [
+        {
+          "name": "扎鲁特旗海底捞食品有限公司",
+          "role_tag": "产业链/食品配套",
+          "ratio": "100%",
+          "status": "营业 > 存续(在营、开业、在册)",
+          "found_time": "2013-01-28",
+          "business": "一般项目食品销售(仅销售预包装食品);货物进出口;食用农产品初加工;初级农产品收购;社会经济咨询服务;非居住房地产租赁;住房租赁;食品互联网销售(仅销售预包装食品);技术服务、技术…"
+        },
+        {
+          "name": "宁波磐曦股权投资中心(有限合伙)",
+          "role_tag": "股权基金/资本参股",
+          "ratio": "6.66666667%",
+          "status": "营业 > 存续",
+          "found_time": "2015-07-06",
+          "business": "股权投资(未经金融等监管部门批准不得从事吸收存款、融资担保、代客理财、向社会公众集(融)资等金融业务)"
+        },
+        {
+          "name": "上海云锋创业投资中心(有限合伙)",
+          "role_tag": "股权基金/资本参股",
+          "ratio": "2.53845763%",
+          "status": "营业 > 存续(在营、开业、在册)",
+          "found_time": "2010-12-23",
+          "business": "一般项目创业投资,股权投资,投资管理与咨询(除依法须经批准的项目外,凭营业执照依法自主开展经营活动)"
+        },
+        {
+          "name": "兴容(上海)信息技术股份有限公司",
+          "role_tag": "其他对外投资",
+          "ratio": "0.53529444%",
+          "status": "营业 > 存续(在营、开业、在册)",
+          "found_time": "2010-06-09",
+          "business": "许可项目基础电信业务;第一类增值电信业务;第二类增值电信业务;货物进出口;技术进出口(依法须经批准的项目,经相关部门批准后方可开展经营活动,具体经营项目以相关部门批准文件或许可证件…"
+        },
+        {
+          "name": "上海云锋新创股权投资中心(有限合伙)",
+          "role_tag": "股权基金/资本参股",
+          "ratio": "0.48844483%",
+          "status": "营业 > 存续(在营、开业、在册)",
+          "found_time": "2014-06-20",
+          "business": "股权投资,股权投资管理,投资管理,投资咨询依法须经批准的项目,经相关部门批准后方可开展经营活动"
+        },
+        {
+          "name": "苏州汇曦股权投资中心(有限合伙)",
+          "role_tag": "股权基金/资本参股",
+          "ratio": "0%",
+          "status": "营业 > 存续(在营、开业、在册)",
+          "found_time": "2017-05-23",
+          "business": "从事对未上市企业的投资,对上市公司非公开发行股票的投资(依法须经批准的项目,经相关部门批准后方可开展经营活动)"
+        },
+        {
+          "name": "北京蜀瀚食品有限责任公司",
+          "role_tag": "产业链/食品配套",
+          "ratio": "100%",
+          "status": "注销 > 注销",
+          "found_time": "2007-03-05",
+          "business": "加工、销售猪蹄、毛肚、黄喉半成品、牛肉片、黄豆、芝麻酱;销售水产品、生鲜肉、蔬菜、水果、粮油、定型包装食品、瓶装酒、饮料。"
+        },
+        {
+          "name": "上海海底捞餐饮有限公司",
+          "role_tag": "产业链/食品配套",
+          "ratio": "100%",
+          "status": "注销 > 注销",
+          "found_time": "2007-01-19",
+          "business": "大型饭店(不含熟食卤味、单纯经营火锅)(涉及行政许可的,凭许可证经营)。"
+        },
+        {
+          "name": "河南省海底捞餐饮有限责任公司",
+          "role_tag": "产业链/食品配套",
+          "ratio": "100%",
+          "status": "注销 > 注销",
+          "found_time": "2007-02-02",
+          "business": "餐饮管理咨询服务;餐饮服务(限分支机构凭有效许可证经营)"
+        },
+        {
+          "name": "沈阳市简阳海底捞餐饮有限责任公司",
+          "role_tag": "产业链/食品配套",
+          "ratio": "100%",
+          "status": "注销 > 注销",
+          "found_time": "2010-03-30",
+          "business": "火锅、酒水、含凉菜、面食、自制饮品、不含生食海产品、裱花蛋糕(餐饮服务许可证有效期限至2013年3月11日)(依法须经批准的项目,经相关部门批准后方可开展经营活动)"
+        },
+        {
+          "name": "锡林郭勒盟海底捞肉业有限公司",
+          "role_tag": "产业链/食品配套",
+          "ratio": "100%",
+          "status": "注销 > 注销",
+          "found_time": "2011-05-20",
+          "business": "许可经营项目牛羊收购、屠宰、加工、销售;速冻食品速冻其他食品(速冻肉制品)一般经营项目绒毛皮张销售;牛羊育肥;饲草饲料储藏;进出口贸易"
+        },
+        {
+          "name": "北京海底捞蔬菜种植基地有限公司",
+          "role_tag": "其他对外投资",
+          "ratio": "100%",
+          "status": "注销 > 注销",
+          "found_time": "2010-12-08",
+          "business": "种植蔬菜;销售新鲜蔬菜()"
+        },
+        {
+          "name": "北京海底捞餐饮管理有限责任公司",
+          "role_tag": "产业链/食品配套",
+          "ratio": "100%",
+          "status": "注销 > 注销",
+          "found_time": "2007-06-29",
+          "business": "接受委托对餐饮企业进行管理;投资咨询;企业管理咨询;本店内零售卷烟、雪茄烟;(制售火锅(含冷荤凉菜);销售酒、饮料;限分支机构经营)"
+        },
+        {
+          "name": "西安市海底捞餐饮管理有限公司",
+          "role_tag": "产业链/食品配套",
+          "ratio": "100%",
+          "status": "注销 > 注销",
+          "found_time": "2007-11-20",
+          "business": "接受委托对餐饮企业进行管理,投资咨询(不含期货、证券咨询),企业管理咨询;(制售火锅含冷荤凉菜,销售酒、饮料仅限分支机构经营)"
+        }
+      ],
+      "compliance_probes": [
+        {
+          "name": "四川海底捞餐饮股份有限公司",
+          "role": "审计目标母体",
+          "ratio": "100%",
+          "dual_verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+          "current_risk_count": 1,
+          "historical_risk_count": 4,
+          "current_high_risk": false,
+          "current_risk_summary": "近期/当年案号开庭公告 1 条（累计总披露 130 条）",
+          "historical_risk_summary": "12个月前历史被执行 3 条（历史最新 2014-02-17）；12个月前历史裁判文书 50 份（历史最新 2025-07-01）；12个月前历史法院公告 2 条",
+          "penalty_count": 0,
+          "penalties_current": 0,
+          "penalties_historical": 0,
+          "food_safety_penalties": 0,
+          "enforcement_total": 3,
+          "dishonest_total": 0,
+          "limited_total": 0,
+          "kaiting_total": 130,
+          "judgment_total": 219,
+          "court_annc_total": 69,
+          "litigation_summary": "被执行 3 / 失信 0 / 限高 0 / 裁判 219 / 开庭 130",
+          "risk_flags": "被执行 3（近12月 0 / 历史 3）；开庭 130（近期 1 / 历史 46）",
+          "has_current_alert": false,
+          "has_alert": true,
+          "risk_dual_track": {
+            "cutoff_date": "2025-12-09",
+            "months": 12,
+            "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+            "current_count": 1,
+            "historical_count": 4,
+            "current_items": [
+              {
+                "category": "开庭公告（当年/近期）",
+                "count": 1,
+                "label": "近期/当年案号开庭公告 1 条（累计总披露 130 条）",
+                "severity": "medium"
+              }
+            ],
+            "historical_items": [
+              {
+                "category": "历史被执行人",
+                "count": 3,
+                "latest_date": "2014-02-17",
+                "label": "12个月前历史被执行 3 条（历史最新 2014-02-17）"
+              },
+              {
+                "category": "历史裁判文书",
+                "count": 50,
+                "latest_date": "2025-07-01",
+                "label": "12个月前历史裁判文书 50 份（历史最新 2025-07-01）"
+              },
+              {
+                "category": "历史法院公告",
+                "count": 2,
+                "latest_date": "2025-11-06",
+                "label": "12个月前历史法院公告 2 条"
+              },
+              {
+                "category": "历史开庭公告",
+                "count": 46,
+                "label": "历史年份开庭公告 46 条（按案号年份归类）"
+              }
+            ],
+            "dimensions": {
+              "enforcement": {
+                "total": 3,
+                "current": 0,
+                "historical": 3,
+                "latest_current": "",
+                "latest_historical": "2014-02-17"
+              },
+              "judgments": {
+                "total": 219,
+                "current": 0,
+                "historical": 50,
+                "latest_current": "",
+                "latest_historical": "2025-07-01"
+              },
+              "court_hearings": {
+                "total": 130,
+                "current": 1,
+                "historical": 46,
+                "by_case_year": true
+              }
+            }
+          },
+          "category": "连锁餐饮主体",
+          "peer_brand_count": 0
+        },
+        {
+          "name": "宋氏伟业北京服装服饰有限公司",
+          "role": "核心合作供应商",
+          "ratio": "-",
+          "dual_verdict": "低风险清洁（当前及历史公开维度均未见异常或涉诉记录）",
+          "current_risk_count": 0,
+          "historical_risk_count": 0,
+          "current_high_risk": false,
+          "current_risk_summary": "当前存续及近12月未见新增实质风险",
+          "historical_risk_summary": "未检出12个月前历史记录",
+          "penalty_count": 0,
+          "penalties_current": 0,
+          "penalties_historical": 0,
+          "food_safety_penalties": 0,
+          "enforcement_total": 0,
+          "dishonest_total": 0,
+          "limited_total": 0,
+          "kaiting_total": 0,
+          "judgment_total": 0,
+          "court_annc_total": 0,
+          "litigation_summary": "被执行 0 / 失信 0 / 限高 0 / 裁判 0 / 开庭 0",
+          "risk_flags": "在已查公开记录中未发现行政处罚或高风险司法事项",
+          "has_current_alert": false,
+          "has_alert": false,
+          "risk_dual_track": {
+            "cutoff_date": "2025-12-09",
+            "months": 12,
+            "verdict": "低风险清洁（当前及历史公开维度均未见异常或涉诉记录）",
+            "current_count": 0,
+            "historical_count": 0,
+            "current_items": [],
+            "historical_items": [],
+            "dimensions": {}
+          },
+          "category": "餐饮配套服务",
+          "peer_brand_count": 71
+        },
+        {
+          "name": "上海全沃环保科技有限公司",
+          "role": "核心合作供应商",
+          "ratio": "-",
+          "dual_verdict": "低风险清洁（当前及历史公开维度均未见异常或涉诉记录）",
+          "current_risk_count": 0,
+          "historical_risk_count": 0,
+          "current_high_risk": false,
+          "current_risk_summary": "当前存续及近12月未见新增实质风险",
+          "historical_risk_summary": "未检出12个月前历史记录",
+          "penalty_count": 0,
+          "penalties_current": 0,
+          "penalties_historical": 0,
+          "food_safety_penalties": 0,
+          "enforcement_total": 0,
+          "dishonest_total": 0,
+          "limited_total": 0,
+          "kaiting_total": 0,
+          "judgment_total": 0,
+          "court_annc_total": 0,
+          "litigation_summary": "被执行 0 / 失信 0 / 限高 0 / 裁判 0 / 开庭 0",
+          "risk_flags": "在已查公开记录中未发现行政处罚或高风险司法事项",
+          "has_current_alert": false,
+          "has_alert": false,
+          "risk_dual_track": {
+            "cutoff_date": "2025-12-09",
+            "months": 12,
+            "verdict": "低风险清洁（当前及历史公开维度均未见异常或涉诉记录）",
+            "current_count": 0,
+            "historical_count": 0,
+            "current_items": [],
+            "historical_items": [],
+            "dimensions": {}
+          },
+          "category": "设备设施、茶饮设备",
+          "peer_brand_count": 43
+        },
+        {
+          "name": "雀巢（中国）有限公司",
+          "role": "核心合作供应商",
+          "ratio": "-",
+          "dual_verdict": "高风险关注（存在当前存续或近12月实质红线风险）",
+          "current_risk_count": 4,
+          "historical_risk_count": 4,
+          "current_high_risk": true,
+          "current_risk_summary": "近12月新增被执行 1 条（最新 2026-06-18；样本总披露 3 条）；近12月新增裁判文书 1 份（最新 2026-04-23）；近12月新增法院公告 5 条（最新 2026-09-24）",
+          "historical_risk_summary": "12个月前历史被执行 2 条（历史最新 2021-04-19）；12个月前历史裁判文书 49 份（历史最新 2025-06-20）；12个月前历史法院公告 2 条",
+          "penalty_count": 0,
+          "penalties_current": 0,
+          "penalties_historical": 0,
+          "food_safety_penalties": 0,
+          "enforcement_total": 3,
+          "dishonest_total": 0,
+          "limited_total": 0,
+          "kaiting_total": 73,
+          "judgment_total": 92,
+          "court_annc_total": 18,
+          "litigation_summary": "被执行 3 / 失信 0 / 限高 0 / 裁判 92 / 开庭 73",
+          "risk_flags": "被执行 3（近12月 1 / 历史 2）；开庭 73（近期 2 / 历史 43）",
+          "has_current_alert": true,
+          "has_alert": true,
+          "risk_dual_track": {
+            "cutoff_date": "2025-12-09",
+            "months": 12,
+            "verdict": "已查得当前或近12个月的高风险记录",
+            "current_count": 4,
+            "historical_count": 4,
+            "current_items": [
+              {
+                "category": "被执行人（近12月）",
+                "count": 1,
+                "latest_date": "2026-06-18",
+                "label": "近12月新增被执行 1 条（最新 2026-06-18；样本总披露 3 条）",
+                "severity": "high"
+              },
+              {
+                "category": "裁判文书（近12月）",
+                "count": 1,
+                "latest_date": "2026-04-23",
+                "label": "近12月新增裁判文书 1 份（最新 2026-04-23）",
+                "severity": "medium"
+              },
+              {
+                "category": "法院公告（近12月）",
+                "count": 5,
+                "latest_date": "2026-09-24",
+                "label": "近12月新增法院公告 5 条（最新 2026-09-24）",
+                "severity": "medium"
+              },
+              {
+                "category": "开庭公告（当年/近期）",
+                "count": 2,
+                "label": "近期/当年案号开庭公告 2 条（累计总披露 73 条）",
+                "severity": "medium"
+              }
+            ],
+            "historical_items": [
+              {
+                "category": "历史被执行人",
+                "count": 2,
+                "latest_date": "2021-04-19",
+                "label": "12个月前历史被执行 2 条（历史最新 2021-04-19）"
+              },
+              {
+                "category": "历史裁判文书",
+                "count": 49,
+                "latest_date": "2025-06-20",
+                "label": "12个月前历史裁判文书 49 份（历史最新 2025-06-20）"
+              },
+              {
+                "category": "历史法院公告",
+                "count": 2,
+                "latest_date": "2018-09-20",
+                "label": "12个月前历史法院公告 2 条"
+              },
+              {
+                "category": "历史开庭公告",
+                "count": 43,
+                "label": "历史年份开庭公告 43 条（按案号年份归类）"
+              }
+            ],
+            "dimensions": {
+              "enforcement": {
+                "total": 3,
+                "current": 1,
+                "historical": 2,
+                "latest_current": "2026-06-18",
+                "latest_historical": "2021-04-19"
+              },
+              "judgments": {
+                "total": 92,
+                "current": 1,
+                "historical": 49,
+                "latest_current": "2026-04-23",
+                "latest_historical": "2025-06-20"
+              },
+              "court_hearings": {
+                "total": 73,
+                "current": 2,
+                "historical": 43,
+                "by_case_year": true
+              }
+            }
+          },
+          "category": "复合调味料、乳制品",
+          "peer_brand_count": 40
+        },
+        {
+          "name": "上海日远饮品有限公司",
+          "role": "核心合作供应商",
+          "ratio": "-",
+          "dual_verdict": "低风险清洁（当前及历史公开维度均未见异常或涉诉记录）",
+          "current_risk_count": 0,
+          "historical_risk_count": 0,
+          "current_high_risk": false,
+          "current_risk_summary": "当前存续及近12月未见新增实质风险",
+          "historical_risk_summary": "未检出12个月前历史记录",
+          "penalty_count": 0,
+          "penalties_current": 0,
+          "penalties_historical": 0,
+          "food_safety_penalties": 0,
+          "enforcement_total": 0,
+          "dishonest_total": 0,
+          "limited_total": 0,
+          "kaiting_total": 0,
+          "judgment_total": 0,
+          "court_annc_total": 0,
+          "litigation_summary": "被执行 0 / 失信 0 / 限高 0 / 裁判 0 / 开庭 0",
+          "risk_flags": "在已查公开记录中未发现行政处罚或高风险司法事项",
+          "has_current_alert": false,
+          "has_alert": false,
+          "risk_dual_track": {
+            "cutoff_date": "2025-12-09",
+            "months": 12,
+            "verdict": "低风险清洁（当前及历史公开维度均未见异常或涉诉记录）",
+            "current_count": 0,
+            "historical_count": 0,
+            "current_items": [],
+            "historical_items": [],
+            "dimensions": {}
+          },
+          "category": "酒水饮料、水果制品",
+          "peer_brand_count": 39
+        },
+        {
+          "name": "青岛柏兰集团有限公司",
+          "role": "核心合作供应商",
+          "ratio": "-",
+          "dual_verdict": "当前清洁 · 仅存历史记录（近12月无新增实质风险，历史风险已过窗口或已移出）",
+          "current_risk_count": 0,
+          "historical_risk_count": 3,
+          "current_high_risk": false,
+          "current_risk_summary": "当前存续及近12月未见新增实质风险",
+          "historical_risk_summary": "12个月前历史裁判文书 17 份（历史最新 2025-05-28）；12个月前历史法院公告 3 条；历史年份开庭公告 10 条（按案号年份归类）",
+          "penalty_count": 0,
+          "penalties_current": 0,
+          "penalties_historical": 0,
+          "food_safety_penalties": 0,
+          "enforcement_total": 0,
+          "dishonest_total": 0,
+          "limited_total": 0,
+          "kaiting_total": 21,
+          "judgment_total": 17,
+          "court_annc_total": 8,
+          "litigation_summary": "被执行 0 / 失信 0 / 限高 0 / 裁判 17 / 开庭 21",
+          "risk_flags": "开庭 21（近期 0 / 历史 10）",
+          "has_current_alert": false,
+          "has_alert": false,
+          "risk_dual_track": {
+            "cutoff_date": "2025-12-09",
+            "months": 12,
+            "verdict": "当前清洁 · 仅存历史记录（近12月无新增实质风险，历史风险已过窗口或已移出）",
+            "current_count": 0,
+            "historical_count": 3,
+            "current_items": [],
+            "historical_items": [
+              {
+                "category": "历史裁判文书",
+                "count": 17,
+                "latest_date": "2025-05-28",
+                "label": "12个月前历史裁判文书 17 份（历史最新 2025-05-28）"
+              },
+              {
+                "category": "历史法院公告",
+                "count": 3,
+                "latest_date": "2019-05-23",
+                "label": "12个月前历史法院公告 3 条"
+              },
+              {
+                "category": "历史开庭公告",
+                "count": 10,
+                "label": "历史年份开庭公告 10 条（按案号年份归类）"
+              }
+            ],
+            "dimensions": {
+              "judgments": {
+                "total": 17,
+                "current": 0,
+                "historical": 17,
+                "latest_current": "",
+                "latest_historical": "2025-05-28"
+              },
+              "court_hearings": {
+                "total": 21,
+                "current": 0,
+                "historical": 10,
+                "by_case_year": true
+              }
+            }
+          },
+          "category": "复合调味料、传统调味料",
+          "peer_brand_count": 38
+        },
+        {
+          "name": "南京爱佳密胺制品有限公司",
+          "role": "核心合作供应商",
+          "ratio": "-",
+          "dual_verdict": "高风险关注（存在当前存续或近12月实质红线风险）",
+          "current_risk_count": 4,
+          "historical_risk_count": 3,
+          "current_high_risk": true,
+          "current_risk_summary": "当前限制高消费 1 条；近12月新增被执行 4 条（最新 2026-09-28；样本总披露 9 条）；近12月新增裁判文书 4 份（最新 2026-04-07）",
+          "historical_risk_summary": "12个月前历史被执行 5 条（历史最新 2025-09-11）；12个月前历史裁判文书 3 份（历史最新 2019-11-28）；历史年份开庭公告 7 条（按案号年份归类）",
+          "penalty_count": 0,
+          "penalties_current": 0,
+          "penalties_historical": 0,
+          "food_safety_penalties": 0,
+          "enforcement_total": 9,
+          "dishonest_total": 0,
+          "limited_total": 1,
+          "kaiting_total": 8,
+          "judgment_total": 7,
+          "court_annc_total": 0,
+          "litigation_summary": "被执行 9 / 失信 0 / 限高 1 / 裁判 7 / 开庭 8",
+          "risk_flags": "当前记录：失信 0 / 限高 1；被执行 9（近12月 4 / 历史 5）；开庭 8（近期 1 / 历史 7）",
+          "has_current_alert": true,
+          "has_alert": true,
+          "risk_dual_track": {
+            "cutoff_date": "2025-12-09",
+            "months": 12,
+            "verdict": "已查得当前或近12个月的高风险记录",
+            "current_count": 4,
+            "historical_count": 3,
+            "current_items": [
+              {
+                "category": "限制高消费",
+                "count": 1,
+                "label": "当前限制高消费 1 条",
+                "severity": "high"
+              },
+              {
+                "category": "被执行人（近12月）",
+                "count": 4,
+                "latest_date": "2026-09-28",
+                "label": "近12月新增被执行 4 条（最新 2026-09-28；样本总披露 9 条）",
+                "severity": "high"
+              },
+              {
+                "category": "裁判文书（近12月）",
+                "count": 4,
+                "latest_date": "2026-04-07",
+                "label": "近12月新增裁判文书 4 份（最新 2026-04-07）",
+                "severity": "medium"
+              },
+              {
+                "category": "开庭公告（当年/近期）",
+                "count": 1,
+                "label": "近期/当年案号开庭公告 1 条（累计总披露 8 条）",
+                "severity": "medium"
+              }
+            ],
+            "historical_items": [
+              {
+                "category": "历史被执行人",
+                "count": 5,
+                "latest_date": "2025-09-11",
+                "label": "12个月前历史被执行 5 条（历史最新 2025-09-11）"
+              },
+              {
+                "category": "历史裁判文书",
+                "count": 3,
+                "latest_date": "2019-11-28",
+                "label": "12个月前历史裁判文书 3 份（历史最新 2019-11-28）"
+              },
+              {
+                "category": "历史开庭公告",
+                "count": 7,
+                "label": "历史年份开庭公告 7 条（按案号年份归类）"
+              }
+            ],
+            "dimensions": {
+              "enforcement": {
+                "total": 9,
+                "current": 4,
+                "historical": 5,
+                "latest_current": "2026-09-28",
+                "latest_historical": "2025-09-11"
+              },
+              "judgments": {
+                "total": 7,
+                "current": 4,
+                "historical": 3,
+                "latest_current": "2026-04-07",
+                "latest_historical": "2019-11-28"
+              },
+              "court_hearings": {
+                "total": 8,
+                "current": 1,
+                "historical": 7,
+                "by_case_year": true
+              }
+            }
+          },
+          "category": "餐厨用具、包装耗材",
+          "peer_brand_count": 37
+        }
+      ],
+      "target_risk_dual": {
+        "cutoff_date": "2025-12-09",
+        "months": 12,
+        "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+        "current_count": 1,
+        "historical_count": 4,
+        "current_items": [
+          {
+            "category": "开庭公告（当年/近期）",
+            "count": 1,
+            "label": "近期/当年案号开庭公告 1 条（累计总披露 130 条）",
+            "severity": "medium"
+          }
+        ],
+        "historical_items": [
+          {
+            "category": "历史被执行人",
+            "count": 3,
+            "latest_date": "2014-02-17",
+            "label": "12个月前历史被执行 3 条（历史最新 2014-02-17）"
+          },
+          {
+            "category": "历史裁判文书",
+            "count": 50,
+            "latest_date": "2025-07-01",
+            "label": "12个月前历史裁判文书 50 份（历史最新 2025-07-01）"
+          },
+          {
+            "category": "历史法院公告",
+            "count": 2,
+            "latest_date": "2025-11-06",
+            "label": "12个月前历史法院公告 2 条"
+          },
+          {
+            "category": "历史开庭公告",
+            "count": 46,
+            "label": "历史年份开庭公告 46 条（按案号年份归类）"
+          }
+        ],
+        "dimensions": {
+          "enforcement": {
+            "total": 3,
+            "current": 0,
+            "historical": 3,
+            "latest_current": "",
+            "latest_historical": "2014-02-17"
+          },
+          "judgments": {
+            "total": 219,
+            "current": 0,
+            "historical": 50,
+            "latest_current": "",
+            "latest_historical": "2025-07-01"
+          },
+          "court_hearings": {
+            "total": 130,
+            "current": 1,
+            "historical": 46,
+            "by_case_year": true
+          }
+        }
+      },
+      "executive_highlights": [
+        {
+          "tone": "risk",
+          "tag": "供应商高风险记录",
+          "title": "抽检 6 家头部供应商检出 2 家有当前或近期高风险记录",
+          "body": "重点预警：「南京爱佳密胺制品有限公司」（餐厨用具、包装耗材）：当前限制高消费 1 条；近12月新增被执行 4 条（最新 2026-09-28；样本总披露 9 条）；近12月新增裁判文书 4 份（最新 2026-04-07）；「雀巢（中国）有限公司」（复合调味料、乳制品）：近12月新增被执行 1 条（最新 2026-06-18；样本总披露 3 条）；近12月新增裁判文书 1 份（最新 2026-04-23）；近12月新增法院公告 5 条（最新 2026-09-24）；其余 4 家当前清洁（含仅存历史记录主体）。建议立即对涉限高/近期被执行供应商开展原件核验与现场验厂，同步评估备选二供切换方案以防断供或食安舆情传导。"
+        },
+        {
+          "tone": "navy",
+          "tag": "餐饮供应链生态规模",
+          "title": "已披露 66 家合作供应商，头部同行高度共享背书",
+          "body": "「四川海底捞餐饮股份有限公司」旗下 3 个餐饮品牌合计 3,040 家门店（主力「海底捞火锅」2,874 家，商场店占比 约 78.9%（推算））；合作供应商覆盖 「复合调味料」(13家)、「火锅汤底」(10家)、「调理品预制菜」(9家)，并与 「呷哺呷哺」(14家共享)、「西贝莜面村」(14家共享)、「大龙燚」(9家共享)、「德庄火锅」(9家共享) 等头部连锁品牌共享供应商池，具备较高品控协同壁垒。"
+        },
+        {
+          "tone": "accent",
+          "tag": "品牌主体近期与历史记录",
+          "title": "母体行政处罚 0 次 · 中度关注",
+          "body": "针对母体「四川海底捞餐饮股份有限公司」执行时效分层切分：当前存续/近12个月风险 1 项（近期/当年案号开庭公告 1 条（累计总披露 130 条）），12个月前历史记录 4 项（12个月前历史被执行 3 条（历史最新 2014-02-17）；12个月前历史裁判文书 50 份（历史最新 2025-07-01）；12个月前历史法院公告 2 条）。陈旧执行或历史结案已隔离至历史轨，避免误判企业当前正常履约能力。"
+        },
+        {
+          "tone": "ok",
+          "tag": "母体分支与纵向布局",
+          "title": "工商分支 57 家 · 对外投资 14 家（产业链配套 8 家）",
+          "body": "母体登记分支机构共 57 家（已返回样本中在营/存续 1 家、注销/关闭 49 家，属工商注册调整口径，不等同于终端门店闭店率）；对外投资 14 家中含 8 家食品加工/供应链相关主体，呈现「自建核心底料食材 + 头部共享外采」混合供应架构。"
+        }
+      ],
+      "charts": {
+        "supplier_category_hbar": {
+          "type": "bar",
+          "orient": "h",
+          "names": [
+            "火锅食材",
+            "水果制品",
+            "传统调味料",
+            "酒水饮料",
+            "设备设施",
+            "冻品",
+            "蔬果净菜",
+            "调理品预制菜",
+            "火锅汤底",
+            "复合调味料"
+          ],
+          "values": [
+            5,
+            5,
+            5,
+            6,
+            6,
+            6,
+            8,
+            9,
+            10,
+            13
+          ]
+        },
+        "peer_brand_hbar": {
+          "type": "bar",
+          "orient": "h",
+          "names": [
+            "喜家德虾仁水饺",
+            "和府捞面",
+            "华莱士",
+            "九毛九西北菜",
+            "锅圈食汇",
+            "小龙坎",
+            "肯德基",
+            "老乡鸡",
+            "德庄火锅",
+            "大龙燚",
+            "西贝莜面村",
+            "呷哺呷哺"
+          ],
+          "values": [
+            7,
+            7,
+            7,
+            7,
+            8,
+            8,
+            9,
+            9,
+            9,
+            9,
+            14,
+            14
+          ]
+        },
+        "province_store_hbar": {
+          "type": "bar",
+          "orient": "h",
+          "names": [
+            "安徽省",
+            "湖北省",
+            "上海",
+            "北京",
+            "陕西省",
+            "河南省",
+            "山东省",
+            "浙江省",
+            "江苏省",
+            "广东省"
+          ],
+          "values": [
+            75,
+            87,
+            96,
+            104,
+            104,
+            110,
+            121,
+            148,
+            215,
+            237
+          ]
+        },
+        "compliance_dual_bar": {
+          "type": "bar",
+          "orient": "v",
+          "names": [
+            "四川海底捞",
+            "宋氏伟业北京",
+            "上海全沃",
+            "雀巢（中国）",
+            "上海日远",
+            "青岛柏兰",
+            "南京爱佳"
+          ],
+          "series": [
+            {
+              "name": "当前存续/近12月风险项",
+              "data": [
+                1,
+                0,
+                0,
+                4,
+                0,
+                0,
+                4
+              ],
+              "color": "#dc2626"
+            },
+            {
+              "name": "历史(12月前)风险项",
+              "data": [
+                4,
+                0,
+                0,
+                4,
+                0,
+                3,
+                3
+              ],
+              "color": "#64748b"
+            }
+          ]
+        }
+      },
+      "data_hygiene": {
+        "raw_records": 130,
+        "clean_records": 130,
+        "dedup_removed": 0,
+        "anomaly_count": 0,
+        "findings_and_actions": [
+          {
+            "问题类型": "近期及历史风险记录归类",
+            "发现情况": "对母体及前 6 家头部供应商的行政处罚与司法涉诉记录逐条按立案/决定/发布日期与案号年份切分。",
+            "处理方式": "明确区分当前失信/限高与近12月新增风险及12个月前历史已结案件（背景参考），防止历史旧案失真放大当前风险。"
+          },
+          {
+            "问题类型": "供应链品类拆分与股权比例原精度保留",
+            "发现情况": "核查合作供应商 66 家、工商分支 50 条及对外投资 14 条（原始 130 条，去重 0 条）。",
+            "处理方式": "多品类供应商标签按规范分隔符拆分统计；对外投资持股比例严格保留接口原始有效精度，0% 真实零值与缺失「-」严格区分。"
+          },
+          {
+            "问题类型": "工商分支注销与终端门店状态区分",
+            "发现情况": "母体登记分支样本含注销/关闭 49 家，系历史架构整合或区域公司调整。",
+            "处理方式": "注意区分，不宜直接将工商分支注销比例解读为终端门店闭店率，门店分布独立采信品牌连锁统计口径且城市与省份分布互不混算。"
+          }
+        ],
+        "summary_text": "共核查供应链、品牌与工商原始记录 130 条（清洗有效 130 条，去重 0 条），并完成 7 家核心主体处罚及司法记录归类。"
+      },
+      "caliber_formal": {
+        "data_scope": "审计对象为「四川海底捞餐饮股份有限公司」；覆盖旗下 3 个餐饮品牌（汇总 3,040 店）、全部 66 家合作餐饮供应商、工商分支机构（登记 57 家）与对外投资（14 家），并对目标母体及前 6 家头部供应商完成行政处罚与司法涉诉按时间核查。",
+        "reference_basis": "公开餐饮连锁品牌门店统计、餐饮合作供应商关联图谱、工商分支与对外投资登记及行政处罚/司法诉讼公开档案。",
+        "attention_points": [
+          "处罚和司法记录的时间范围：当前仍在列失信/限高及近12个月新增行政处罚、涉诉动态纳入「当前风险」优先核验；12个月前历史执行与结案文书归入「历史风险」作背景参考。",
+          "供应商抽检范围：供应链生态统计覆盖全部已披露合作供应商（66 家）；司法与行政处罚合规核查覆盖目标母体及前 6 家代表供应商，如需扩大核查范围可分批追加。",
+          "独立口径边界：城市门店分布与省份门店分布为品牌级 Top 样本独立口径，互不混合计算集中度；工商分支机构注销属于法人组织调整，不代表终端门店闭店率。",
+          "数值与合作核验：对外投资持股比例严格保留原始披露精度；公开供应链名单反映合作关系线索，不披露单家采购金额，商务准入前建议开展现场验厂与资质原件核验。"
+        ],
+        "attention_text": "1. 处罚和司法记录的时间范围：当前仍在列失信/限高及近12个月新增行政处罚、涉诉动态纳入「当前风险」优先核验；12个月前历史执行与结案文书归入「历史风险」作背景参考。 2. 供应商抽检范围：供应链生态统计覆盖全部已披露合作供应商（66 家）；司法与行政处罚合规核查覆盖目标母体及前 6 家代表供应商，如需扩大核查范围可分批追加。 3. 独立口径边界：城市门店分布与省份门店分布为品牌级 Top 样本独立口径，互不混合计算集中度；工商分支机构注销属于法人组织调整，不代表终端门店闭店率。 4. 数值与合作核验：对外投资持股比例严格保留原始披露精度；公开供应链名单反映合作关系线索，不披露单家采购金额，商务准入前建议开展现场验厂与资质原件核验。"
+      },
+      "dry_run": false
+    },
+    "compliance_probes": [
+      {
+        "name": "四川海底捞餐饮股份有限公司",
+        "role": "审计目标母体",
+        "ratio": "100%",
+        "dual_verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+        "current_risk_count": 1,
+        "historical_risk_count": 4,
+        "current_high_risk": false,
+        "current_risk_summary": "近期/当年案号开庭公告 1 条（累计总披露 130 条）",
+        "historical_risk_summary": "12个月前历史被执行 3 条（历史最新 2014-02-17）；12个月前历史裁判文书 50 份（历史最新 2025-07-01）；12个月前历史法院公告 2 条",
+        "penalty_count": 0,
+        "penalties_current": 0,
+        "penalties_historical": 0,
+        "food_safety_penalties": 0,
+        "enforcement_total": 3,
+        "dishonest_total": 0,
+        "limited_total": 0,
+        "kaiting_total": 130,
+        "judgment_total": 219,
+        "court_annc_total": 69,
+        "litigation_summary": "被执行 3 / 失信 0 / 限高 0 / 裁判 219 / 开庭 130",
+        "risk_flags": "被执行 3（近12月 0 / 历史 3）；开庭 130（近期 1 / 历史 46）",
+        "has_current_alert": false,
+        "has_alert": true,
+        "risk_dual_track": {
+          "cutoff_date": "2025-12-09",
+          "months": 12,
+          "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+          "current_count": 1,
+          "historical_count": 4,
+          "current_items": [
+            {
+              "category": "开庭公告（当年/近期）",
+              "count": 1,
+              "label": "近期/当年案号开庭公告 1 条（累计总披露 130 条）",
+              "severity": "medium"
+            }
+          ],
+          "historical_items": [
+            {
+              "category": "历史被执行人",
+              "count": 3,
+              "latest_date": "2014-02-17",
+              "label": "12个月前历史被执行 3 条（历史最新 2014-02-17）"
+            },
+            {
+              "category": "历史裁判文书",
+              "count": 50,
+              "latest_date": "2025-07-01",
+              "label": "12个月前历史裁判文书 50 份（历史最新 2025-07-01）"
+            },
+            {
+              "category": "历史法院公告",
+              "count": 2,
+              "latest_date": "2025-11-06",
+              "label": "12个月前历史法院公告 2 条"
+            },
+            {
+              "category": "历史开庭公告",
+              "count": 46,
+              "label": "历史年份开庭公告 46 条（按案号年份归类）"
+            }
+          ],
+          "dimensions": {
+            "enforcement": {
+              "total": 3,
+              "current": 0,
+              "historical": 3,
+              "latest_current": "",
+              "latest_historical": "2014-02-17"
+            },
+            "judgments": {
+              "total": 219,
+              "current": 0,
+              "historical": 50,
+              "latest_current": "",
+              "latest_historical": "2025-07-01"
+            },
+            "court_hearings": {
+              "total": 130,
+              "current": 1,
+              "historical": 46,
+              "by_case_year": true
+            }
+          }
+        },
+        "category": "连锁餐饮主体",
+        "peer_brand_count": 0
+      },
+      {
+        "name": "宋氏伟业北京服装服饰有限公司",
+        "role": "核心合作供应商",
+        "ratio": "-",
+        "dual_verdict": "低风险清洁（当前及历史公开维度均未见异常或涉诉记录）",
+        "current_risk_count": 0,
+        "historical_risk_count": 0,
+        "current_high_risk": false,
+        "current_risk_summary": "当前存续及近12月未见新增实质风险",
+        "historical_risk_summary": "未检出12个月前历史记录",
+        "penalty_count": 0,
+        "penalties_current": 0,
+        "penalties_historical": 0,
+        "food_safety_penalties": 0,
+        "enforcement_total": 0,
+        "dishonest_total": 0,
+        "limited_total": 0,
+        "kaiting_total": 0,
+        "judgment_total": 0,
+        "court_annc_total": 0,
+        "litigation_summary": "被执行 0 / 失信 0 / 限高 0 / 裁判 0 / 开庭 0",
+        "risk_flags": "在已查公开记录中未发现行政处罚或高风险司法事项",
+        "has_current_alert": false,
+        "has_alert": false,
+        "risk_dual_track": {
+          "cutoff_date": "2025-12-09",
+          "months": 12,
+          "verdict": "低风险清洁（当前及历史公开维度均未见异常或涉诉记录）",
+          "current_count": 0,
+          "historical_count": 0,
+          "current_items": [],
+          "historical_items": [],
+          "dimensions": {}
+        },
+        "category": "餐饮配套服务",
+        "peer_brand_count": 71
+      },
+      {
+        "name": "上海全沃环保科技有限公司",
+        "role": "核心合作供应商",
+        "ratio": "-",
+        "dual_verdict": "低风险清洁（当前及历史公开维度均未见异常或涉诉记录）",
+        "current_risk_count": 0,
+        "historical_risk_count": 0,
+        "current_high_risk": false,
+        "current_risk_summary": "当前存续及近12月未见新增实质风险",
+        "historical_risk_summary": "未检出12个月前历史记录",
+        "penalty_count": 0,
+        "penalties_current": 0,
+        "penalties_historical": 0,
+        "food_safety_penalties": 0,
+        "enforcement_total": 0,
+        "dishonest_total": 0,
+        "limited_total": 0,
+        "kaiting_total": 0,
+        "judgment_total": 0,
+        "court_annc_total": 0,
+        "litigation_summary": "被执行 0 / 失信 0 / 限高 0 / 裁判 0 / 开庭 0",
+        "risk_flags": "在已查公开记录中未发现行政处罚或高风险司法事项",
+        "has_current_alert": false,
+        "has_alert": false,
+        "risk_dual_track": {
+          "cutoff_date": "2025-12-09",
+          "months": 12,
+          "verdict": "低风险清洁（当前及历史公开维度均未见异常或涉诉记录）",
+          "current_count": 0,
+          "historical_count": 0,
+          "current_items": [],
+          "historical_items": [],
+          "dimensions": {}
+        },
+        "category": "设备设施、茶饮设备",
+        "peer_brand_count": 43
+      },
+      {
+        "name": "雀巢（中国）有限公司",
+        "role": "核心合作供应商",
+        "ratio": "-",
+        "dual_verdict": "高风险关注（存在当前存续或近12月实质红线风险）",
+        "current_risk_count": 4,
+        "historical_risk_count": 4,
+        "current_high_risk": true,
+        "current_risk_summary": "近12月新增被执行 1 条（最新 2026-06-18；样本总披露 3 条）；近12月新增裁判文书 1 份（最新 2026-04-23）；近12月新增法院公告 5 条（最新 2026-09-24）",
+        "historical_risk_summary": "12个月前历史被执行 2 条（历史最新 2021-04-19）；12个月前历史裁判文书 49 份（历史最新 2025-06-20）；12个月前历史法院公告 2 条",
+        "penalty_count": 0,
+        "penalties_current": 0,
+        "penalties_historical": 0,
+        "food_safety_penalties": 0,
+        "enforcement_total": 3,
+        "dishonest_total": 0,
+        "limited_total": 0,
+        "kaiting_total": 73,
+        "judgment_total": 92,
+        "court_annc_total": 18,
+        "litigation_summary": "被执行 3 / 失信 0 / 限高 0 / 裁判 92 / 开庭 73",
+        "risk_flags": "被执行 3（近12月 1 / 历史 2）；开庭 73（近期 2 / 历史 43）",
+        "has_current_alert": true,
+        "has_alert": true,
+        "risk_dual_track": {
+          "cutoff_date": "2025-12-09",
+          "months": 12,
+          "verdict": "已查得当前或近12个月的高风险记录",
+          "current_count": 4,
+          "historical_count": 4,
+          "current_items": [
+            {
+              "category": "被执行人（近12月）",
+              "count": 1,
+              "latest_date": "2026-06-18",
+              "label": "近12月新增被执行 1 条（最新 2026-06-18；样本总披露 3 条）",
+              "severity": "high"
+            },
+            {
+              "category": "裁判文书（近12月）",
+              "count": 1,
+              "latest_date": "2026-04-23",
+              "label": "近12月新增裁判文书 1 份（最新 2026-04-23）",
+              "severity": "medium"
+            },
+            {
+              "category": "法院公告（近12月）",
+              "count": 5,
+              "latest_date": "2026-09-24",
+              "label": "近12月新增法院公告 5 条（最新 2026-09-24）",
+              "severity": "medium"
+            },
+            {
+              "category": "开庭公告（当年/近期）",
+              "count": 2,
+              "label": "近期/当年案号开庭公告 2 条（累计总披露 73 条）",
+              "severity": "medium"
+            }
+          ],
+          "historical_items": [
+            {
+              "category": "历史被执行人",
+              "count": 2,
+              "latest_date": "2021-04-19",
+              "label": "12个月前历史被执行 2 条（历史最新 2021-04-19）"
+            },
+            {
+              "category": "历史裁判文书",
+              "count": 49,
+              "latest_date": "2025-06-20",
+              "label": "12个月前历史裁判文书 49 份（历史最新 2025-06-20）"
+            },
+            {
+              "category": "历史法院公告",
+              "count": 2,
+              "latest_date": "2018-09-20",
+              "label": "12个月前历史法院公告 2 条"
+            },
+            {
+              "category": "历史开庭公告",
+              "count": 43,
+              "label": "历史年份开庭公告 43 条（按案号年份归类）"
+            }
+          ],
+          "dimensions": {
+            "enforcement": {
+              "total": 3,
+              "current": 1,
+              "historical": 2,
+              "latest_current": "2026-06-18",
+              "latest_historical": "2021-04-19"
+            },
+            "judgments": {
+              "total": 92,
+              "current": 1,
+              "historical": 49,
+              "latest_current": "2026-04-23",
+              "latest_historical": "2025-06-20"
+            },
+            "court_hearings": {
+              "total": 73,
+              "current": 2,
+              "historical": 43,
+              "by_case_year": true
+            }
+          }
+        },
+        "category": "复合调味料、乳制品",
+        "peer_brand_count": 40
+      },
+      {
+        "name": "上海日远饮品有限公司",
+        "role": "核心合作供应商",
+        "ratio": "-",
+        "dual_verdict": "低风险清洁（当前及历史公开维度均未见异常或涉诉记录）",
+        "current_risk_count": 0,
+        "historical_risk_count": 0,
+        "current_high_risk": false,
+        "current_risk_summary": "当前存续及近12月未见新增实质风险",
+        "historical_risk_summary": "未检出12个月前历史记录",
+        "penalty_count": 0,
+        "penalties_current": 0,
+        "penalties_historical": 0,
+        "food_safety_penalties": 0,
+        "enforcement_total": 0,
+        "dishonest_total": 0,
+        "limited_total": 0,
+        "kaiting_total": 0,
+        "judgment_total": 0,
+        "court_annc_total": 0,
+        "litigation_summary": "被执行 0 / 失信 0 / 限高 0 / 裁判 0 / 开庭 0",
+        "risk_flags": "在已查公开记录中未发现行政处罚或高风险司法事项",
+        "has_current_alert": false,
+        "has_alert": false,
+        "risk_dual_track": {
+          "cutoff_date": "2025-12-09",
+          "months": 12,
+          "verdict": "低风险清洁（当前及历史公开维度均未见异常或涉诉记录）",
+          "current_count": 0,
+          "historical_count": 0,
+          "current_items": [],
+          "historical_items": [],
+          "dimensions": {}
+        },
+        "category": "酒水饮料、水果制品",
+        "peer_brand_count": 39
+      },
+      {
+        "name": "青岛柏兰集团有限公司",
+        "role": "核心合作供应商",
+        "ratio": "-",
+        "dual_verdict": "当前清洁 · 仅存历史记录（近12月无新增实质风险，历史风险已过窗口或已移出）",
+        "current_risk_count": 0,
+        "historical_risk_count": 3,
+        "current_high_risk": false,
+        "current_risk_summary": "当前存续及近12月未见新增实质风险",
+        "historical_risk_summary": "12个月前历史裁判文书 17 份（历史最新 2025-05-28）；12个月前历史法院公告 3 条；历史年份开庭公告 10 条（按案号年份归类）",
+        "penalty_count": 0,
+        "penalties_current": 0,
+        "penalties_historical": 0,
+        "food_safety_penalties": 0,
+        "enforcement_total": 0,
+        "dishonest_total": 0,
+        "limited_total": 0,
+        "kaiting_total": 21,
+        "judgment_total": 17,
+        "court_annc_total": 8,
+        "litigation_summary": "被执行 0 / 失信 0 / 限高 0 / 裁判 17 / 开庭 21",
+        "risk_flags": "开庭 21（近期 0 / 历史 10）",
+        "has_current_alert": false,
+        "has_alert": false,
+        "risk_dual_track": {
+          "cutoff_date": "2025-12-09",
+          "months": 12,
+          "verdict": "当前清洁 · 仅存历史记录（近12月无新增实质风险，历史风险已过窗口或已移出）",
+          "current_count": 0,
+          "historical_count": 3,
+          "current_items": [],
+          "historical_items": [
+            {
+              "category": "历史裁判文书",
+              "count": 17,
+              "latest_date": "2025-05-28",
+              "label": "12个月前历史裁判文书 17 份（历史最新 2025-05-28）"
+            },
+            {
+              "category": "历史法院公告",
+              "count": 3,
+              "latest_date": "2019-05-23",
+              "label": "12个月前历史法院公告 3 条"
+            },
+            {
+              "category": "历史开庭公告",
+              "count": 10,
+              "label": "历史年份开庭公告 10 条（按案号年份归类）"
+            }
+          ],
+          "dimensions": {
+            "judgments": {
+              "total": 17,
+              "current": 0,
+              "historical": 17,
+              "latest_current": "",
+              "latest_historical": "2025-05-28"
+            },
+            "court_hearings": {
+              "total": 21,
+              "current": 0,
+              "historical": 10,
+              "by_case_year": true
+            }
+          }
+        },
+        "category": "复合调味料、传统调味料",
+        "peer_brand_count": 38
+      },
+      {
+        "name": "南京爱佳密胺制品有限公司",
+        "role": "核心合作供应商",
+        "ratio": "-",
+        "dual_verdict": "高风险关注（存在当前存续或近12月实质红线风险）",
+        "current_risk_count": 4,
+        "historical_risk_count": 3,
+        "current_high_risk": true,
+        "current_risk_summary": "当前限制高消费 1 条；近12月新增被执行 4 条（最新 2026-09-28；样本总披露 9 条）；近12月新增裁判文书 4 份（最新 2026-04-07）",
+        "historical_risk_summary": "12个月前历史被执行 5 条（历史最新 2025-09-11）；12个月前历史裁判文书 3 份（历史最新 2019-11-28）；历史年份开庭公告 7 条（按案号年份归类）",
+        "penalty_count": 0,
+        "penalties_current": 0,
+        "penalties_historical": 0,
+        "food_safety_penalties": 0,
+        "enforcement_total": 9,
+        "dishonest_total": 0,
+        "limited_total": 1,
+        "kaiting_total": 8,
+        "judgment_total": 7,
+        "court_annc_total": 0,
+        "litigation_summary": "被执行 9 / 失信 0 / 限高 1 / 裁判 7 / 开庭 8",
+        "risk_flags": "当前记录：失信 0 / 限高 1；被执行 9（近12月 4 / 历史 5）；开庭 8（近期 1 / 历史 7）",
+        "has_current_alert": true,
+        "has_alert": true,
+        "risk_dual_track": {
+          "cutoff_date": "2025-12-09",
+          "months": 12,
+          "verdict": "已查得当前或近12个月的高风险记录",
+          "current_count": 4,
+          "historical_count": 3,
+          "current_items": [
+            {
+              "category": "限制高消费",
+              "count": 1,
+              "label": "当前限制高消费 1 条",
+              "severity": "high"
+            },
+            {
+              "category": "被执行人（近12月）",
+              "count": 4,
+              "latest_date": "2026-09-28",
+              "label": "近12月新增被执行 4 条（最新 2026-09-28；样本总披露 9 条）",
+              "severity": "high"
+            },
+            {
+              "category": "裁判文书（近12月）",
+              "count": 4,
+              "latest_date": "2026-04-07",
+              "label": "近12月新增裁判文书 4 份（最新 2026-04-07）",
+              "severity": "medium"
+            },
+            {
+              "category": "开庭公告（当年/近期）",
+              "count": 1,
+              "label": "近期/当年案号开庭公告 1 条（累计总披露 8 条）",
+              "severity": "medium"
+            }
+          ],
+          "historical_items": [
+            {
+              "category": "历史被执行人",
+              "count": 5,
+              "latest_date": "2025-09-11",
+              "label": "12个月前历史被执行 5 条（历史最新 2025-09-11）"
+            },
+            {
+              "category": "历史裁判文书",
+              "count": 3,
+              "latest_date": "2019-11-28",
+              "label": "12个月前历史裁判文书 3 份（历史最新 2019-11-28）"
+            },
+            {
+              "category": "历史开庭公告",
+              "count": 7,
+              "label": "历史年份开庭公告 7 条（按案号年份归类）"
+            }
+          ],
+          "dimensions": {
+            "enforcement": {
+              "total": 9,
+              "current": 4,
+              "historical": 5,
+              "latest_current": "2026-09-28",
+              "latest_historical": "2025-09-11"
+            },
+            "judgments": {
+              "total": 7,
+              "current": 4,
+              "historical": 3,
+              "latest_current": "2026-04-07",
+              "latest_historical": "2019-11-28"
+            },
+            "court_hearings": {
+              "total": 8,
+              "current": 1,
+              "historical": 7,
+              "by_case_year": true
+            }
+          }
+        },
+        "category": "餐厨用具、包装耗材",
+        "peer_brand_count": 37
+      }
+    ],
+    "suppliers": [
+      {
+        "rank": 1,
+        "supplier_name": "宋氏伟业北京服装服饰有限公司",
+        "category": "餐饮配套服务",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 71,
+        "peer_brands_preview": "粤饺皇、火刻北京烤鸭、方一坤野山菌胡辣汤、熊大爷、世隆全季火锅、和府捞面 等 71 品牌",
+        "region": "北京市"
+      },
+      {
+        "rank": 2,
+        "supplier_name": "上海全沃环保科技有限公司",
+        "category": "设备设施、茶饮设备",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 43,
+        "peer_brands_preview": "四季民福烤鸭店、蓉李记、刁四麻辣烫、bluefrog蓝蛙、胖哥俩肉蟹煲、和合谷 等 43 品牌",
+        "region": "上海市"
+      },
+      {
+        "rank": 3,
+        "supplier_name": "雀巢（中国）有限公司",
+        "category": "复合调味料、乳制品",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 40,
+        "peer_brands_preview": "肯德基、云海肴、周麻婆、和府捞面、巴比馒头、紫光园 等 40 品牌",
+        "region": "未标注属地"
+      },
+      {
+        "rank": 4,
+        "supplier_name": "上海日远饮品有限公司",
+        "category": "酒水饮料、水果制品",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 39,
+        "peer_brands_preview": "姚稷大铁锅、九鼎轩脆毛肚火锅、阿平牛杂、谷田稻香、喜点王、山石榴·贵州菜 等 39 品牌",
+        "region": "上海市"
+      },
+      {
+        "rank": 5,
+        "supplier_name": "青岛柏兰集团有限公司",
+        "category": "复合调味料、传统调味料",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 38,
+        "peer_brands_preview": "满江秋青花椒烤鱼、秦炉烤肉、汉拿山、土大力、二人烧、韩江道木炭烤肉 等 38 品牌",
+        "region": "山东省"
+      },
+      {
+        "rank": 6,
+        "supplier_name": "南京爱佳密胺制品有限公司",
+        "category": "餐厨用具、包装耗材",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 37,
+        "peer_brands_preview": "如意馄饨、刘一手、和合谷、熊吞大碗丼日式烧肉饭、海底捞火锅、西贝莜面村 等 37 品牌",
+        "region": "江苏省"
+      },
+      {
+        "rank": 7,
+        "supplier_name": "无锡市麦设计建筑设计顾问有限公司",
+        "category": "门店设计装修",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 34,
+        "peer_brands_preview": "蛙小侠、合贵妃、汉拿山、好想你枣、茶丸家、胖哥俩肉蟹煲 等 34 品牌",
+        "region": "江苏省"
+      },
+      {
+        "rank": 8,
+        "supplier_name": "成都康乐汇食品有限公司",
+        "category": "火锅食材、冻品",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 30,
+        "peer_brands_preview": "盒马鲜生、刘一手、红杏酒家、海底捞火锅、贤合庄卤味火锅、西贝莜面村 等 30 品牌",
+        "region": "四川省"
+      },
+      {
+        "rank": 9,
+        "supplier_name": "四川航佳生物科技有限公司",
+        "category": "火锅汤底",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 28,
+        "peer_brands_preview": "醉爱你优火锅、六婆串串香、重庆小天鹅、海底捞火锅、贤合庄卤味火锅、马路边边 等 28 品牌",
+        "region": "四川省"
+      },
+      {
+        "rank": 10,
+        "supplier_name": "湖南新聪厨食品有限公司",
+        "category": "调理品预制菜",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 26,
+        "peer_brands_preview": "九转小磨、周麻婆、厨嫂当家、胖姥姥、华莱士、海底捞火锅 等 26 品牌",
+        "region": "湖南省"
+      },
+      {
+        "rank": 11,
+        "supplier_name": "棒师傅（北京）食品有限公司",
+        "category": "蔬果净菜、酒水饮料",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 25,
+        "peer_brands_preview": "云海肴、熊大爷、汉拿山、味多美、广隆蛋挞王、便利蜂 等 25 品牌",
+        "region": "北京市"
+      },
+      {
+        "rank": 12,
+        "supplier_name": "江苏荷仙食品集团有限公司",
+        "category": "蔬果净菜、调理品预制菜",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 23,
+        "peer_brands_preview": "盒马鲜生、天猫小店、千喜鹤冷鲜肉、外婆家、和合谷、海底捞火锅 等 23 品牌",
+        "region": "江苏省"
+      },
+      {
+        "rank": 13,
+        "supplier_name": "海南循香食品股份有限公司",
+        "category": "酒水饮料、乳制品",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 23,
+        "peer_brands_preview": "陈多多·新式豆腐·鲜泡茶、茶亭序、海底捞火锅、CLOVES COFFEE四叶咖咖啡、柚见鲜茶、遇苋烧仙草 等 23 品牌",
+        "region": "海南省"
+      },
+      {
+        "rank": 14,
+        "supplier_name": "成都圣恩生物科技股份有限公司",
+        "category": "复合调味料、火锅汤底、调理品预制菜",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 23,
+        "peer_brands_preview": "雅莉家烤肉馆、非烤勿扰自助烤肉海鲜火锅、海底捞火锅、探炉烤鱼、马路边边、牛华老阿婆麻辣烫 等 23 品牌",
+        "region": "四川省"
+      },
+      {
+        "rank": 15,
+        "supplier_name": "内蒙古蒙牛乳业（集团）股份有限公司",
+        "category": "酒水饮料、乳制品",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 23,
+        "peer_brands_preview": "肯德基、巴莉甜甜、吉野家、味多美、MAKY米旗、海底捞火锅 等 23 品牌",
+        "region": "内蒙古自治区"
+      },
+      {
+        "rank": 16,
+        "supplier_name": "洽洽食品股份有限公司",
+        "category": "各类小料、烘焙轻食",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 19,
+        "peer_brands_preview": "蜜雪冰城、文和友老长沙臭豆腐大香肠、烤梨先生、鱼酷活鱼烤鱼、迈德思客、泰山原浆啤酒 等 19 品牌",
+        "region": "未标注属地"
+      },
+      {
+        "rank": 17,
+        "supplier_name": "广州诺道夫电器有限公司",
+        "category": "设备设施、茶饮设备",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 19,
+        "peer_brands_preview": "蜜雪冰城、柠季手打柠檬茶、丸摩堂、叶子与茶、新作的茶、悸动烧仙草 等 19 品牌",
+        "region": "广东省"
+      },
+      {
+        "rank": 18,
+        "supplier_name": "北京三元食品股份有限公司",
+        "category": "乳制品",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 19,
+        "peer_brands_preview": "肯德基、汉堡王、太平洋咖啡、COSTA COFFEE、星巴克、牛角村 等 19 品牌",
+        "region": "北京市"
+      },
+      {
+        "rank": 19,
+        "supplier_name": "上海擎朗智能科技有限公司",
+        "category": "设备设施、餐饮数字化",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 19,
+        "peer_brands_preview": "东来顺、云海肴、丰茂烤串、三只耳火锅、巴奴毛肚火锅、渝利重庆火锅 等 19 品牌",
+        "region": "上海市"
+      },
+      {
+        "rank": 20,
+        "supplier_name": "四川川娃子食品有限公司",
+        "category": "复合调味料、火锅汤底",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 19,
+        "peer_brands_preview": "鸡本无敌·中式炒鸡社、周麻婆、巴邑火锅、汤岛涮小火锅、溪雨观酸菜鱼、和府捞面 等 19 品牌",
+        "region": "四川省"
+      },
+      {
+        "rank": 21,
+        "supplier_name": "爱咕噜（上海）智能科技有限公司",
+        "category": "酒水饮料",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 18,
+        "peer_brands_preview": "盒马鲜生、匠二烧烤、天台上见烧烤大排档、木屋烧烤、丰屋烧烤、巴奴毛肚火锅 等 18 品牌",
+        "region": "上海市"
+      },
+      {
+        "rank": 22,
+        "supplier_name": "嘉吉投资（中国）有限公司",
+        "category": "米面粮油、西式快餐",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 17,
+        "peer_brands_preview": "肯德基、bluefrog蓝蛙、塔斯汀、酒吞、湊湊火锅、麦当劳 等 17 品牌",
+        "region": "未标注属地"
+      },
+      {
+        "rank": 23,
+        "supplier_name": "重庆市綦江区壹合食品有限公司",
+        "category": "复合调味料、火锅汤底",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 17,
+        "peer_brands_preview": "云海肴、李子坝梁山鸡、金妈家烤肉、小淮娘鸭血粉丝、刘一手、吴铭火锅 等 17 品牌",
+        "region": "重庆市"
+      },
+      {
+        "rank": 24,
+        "supplier_name": "上海肆望饮料有限公司",
+        "category": "酒水饮料、水果制品",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 17,
+        "peer_brands_preview": "丸龟制面、虾满堂、吼堂老火锅、大龙燚、仟吉、大肆撸串 等 17 品牌",
+        "region": "上海市"
+      },
+      {
+        "rank": 25,
+        "supplier_name": "四川翠宏食品有限公司",
+        "category": "复合调味料、传统调味料",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 16,
+        "peer_brands_preview": "烤匠麻辣烤鱼、木屋烧烤、蜀大侠、巴奴毛肚火锅、小龙坎、很久以前羊肉串 等 16 品牌",
+        "region": "四川省"
+      },
+      {
+        "rank": 26,
+        "supplier_name": "联合利华服务（合肥）有限公司上海分公司",
+        "category": "复合调味料、传统调味料",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 16,
+        "peer_brands_preview": "肯德基、哥老官重庆美蛙鱼头、阿香米线、和府捞面、大米先生、小杨生煎 等 16 品牌",
+        "region": "上海市"
+      },
+      {
+        "rank": 27,
+        "supplier_name": "遵义红满坡农业发展有限公司",
+        "category": "传统调味料、火锅汤底",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 15,
+        "peer_brands_preview": "小猪查理烤肉、德庄火锅、喜姐炸串、木屋烧烤、丰茂烤串、管氏翅吧 等 15 品牌",
+        "region": "未标注属地"
+      },
+      {
+        "rank": 28,
+        "supplier_name": "北京泓睿国际贸易有限公司",
+        "category": "牛肉",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 15,
+        "peer_brands_preview": "牛角日本烧肉、必胜客、和府捞面、吉野家、酒拾烤肉、陈香贵·兰州牛肉面 等 15 品牌",
+        "region": "北京市"
+      },
+      {
+        "rank": 29,
+        "supplier_name": "四川憨憨豆匠食品有限公司",
+        "category": "豆制品",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 15,
+        "peer_brands_preview": "云海肴、盒马鲜生、阿香米线、文和友老长沙臭豆腐大香肠、和府捞面、大蓉和 等 15 品牌",
+        "region": "四川省"
+      },
+      {
+        "rank": 30,
+        "supplier_name": "广东恒兴食品供应链有限公司",
+        "category": "海鲜水产、冻品",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 15,
+        "peer_brands_preview": "云海肴、鱼你在一起、鱼酷活鱼烤鱼、大米先生、广州酒家、外婆家 等 15 品牌",
+        "region": "广东省"
+      },
+      {
+        "rank": 31,
+        "supplier_name": "大连盖世健康食品股份有限公司",
+        "category": "调理品预制菜",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 14,
+        "peer_brands_preview": "N多寿司、和番丼饭、渝是乎、和府捞面、吉野家、小杨阿森酱骨头米饭 等 14 品牌",
+        "region": "辽宁省"
+      },
+      {
+        "rank": 32,
+        "supplier_name": "四川王家渡食品有限公司",
+        "category": "调理品预制菜",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 14,
+        "peer_brands_preview": "金百万、渝是乎、比格比萨、辣尚瘾、老家肉饼、小山城麻辣香锅 等 14 品牌",
+        "region": "四川省"
+      },
+      {
+        "rank": 33,
+        "supplier_name": "河南创新研霖食品科技有限公司",
+        "category": "复合调味料、火锅汤底",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 13,
+        "peer_brands_preview": "古隐里火锅、阿庆嫂重庆小面、炉小哥烤肉、巴比馒头、香禾米线、点兵点将 等 13 品牌",
+        "region": "河南省"
+      },
+      {
+        "rank": 34,
+        "supplier_name": "广州珈兴贸易有限公司",
+        "category": "水果制品、各类小料",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 12,
+        "peer_brands_preview": "超级奶爸、遇见小面、甜啦啦、书亦烧仙草、人在茶在、海底捞火锅 等 12 品牌",
+        "region": "广东省"
+      },
+      {
+        "rank": 35,
+        "supplier_name": "北京德诚达智能科技有限公司",
+        "category": "设备设施、餐饮家具",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 12,
+        "peer_brands_preview": "肯德基、大家乐、汉堡王、新元素餐厅、85度C、必胜客 等 12 品牌",
+        "region": "北京市"
+      },
+      {
+        "rank": 36,
+        "supplier_name": "四川丁点儿食品开发股份有限公司",
+        "category": "复合调味料",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 11,
+        "peer_brands_preview": "味之绝美蛙鱼头、鱼酷活鱼烤鱼、溪雨观酸菜鱼、遇见小面、九锅一堂、和善园 等 11 品牌",
+        "region": "四川省"
+      },
+      {
+        "rank": 37,
+        "supplier_name": "深圳雪王子供应链管理有限公司",
+        "category": "仓储物流",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 10,
+        "peer_brands_preview": "赤坂亭、LuckHaHa好运椰·椰子水、萨莉亚意式餐厅、悠百佳零食茶饮、陈香贵·兰州牛肉面、海底捞火锅 等 10 品牌",
+        "region": "广东省"
+      },
+      {
+        "rank": 38,
+        "supplier_name": "上海敏济商贸有限公司",
+        "category": "牛肉、冻品",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 10,
+        "peer_brands_preview": "祖母魔法厨房、温野菜日本涮涮锅、海底捞火锅、好牛烧肉、九田家黑牛烤肉料理、姜虎东白丁烤肉 等 10 品牌",
+        "region": "上海市"
+      },
+      {
+        "rank": 39,
+        "supplier_name": "厦门鑫顶厨食品有限公司",
+        "category": "调理品预制菜",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 9,
+        "peer_brands_preview": "豪佳香牛排人文咖啡馆、豪享来牛排、迈德思客、子母粉丝、菲滋意式餐厅、元初食品 等 9 品牌",
+        "region": "福建省"
+      },
+      {
+        "rank": 40,
+        "supplier_name": "湛江国联水产开发股份有限公司",
+        "category": "海鲜水产",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 9,
+        "peer_brands_preview": "星巴克、必胜客、旺顺阁鱼头泡饼、金鼎轩·南北点心专门店、赛百味、海底捞火锅 等 9 品牌",
+        "region": "未标注属地"
+      },
+      {
+        "rank": 41,
+        "supplier_name": "沧州市华海顺达粮油调料有限公司",
+        "category": "蔬果净菜、传统调味料",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 9,
+        "peer_brands_preview": "魏家凉皮、85度C、花盐街·民间川菜、李先生牛肉面、海底捞火锅、娜娜大盘鸡 等 9 品牌",
+        "region": "未标注属地"
+      },
+      {
+        "rank": 42,
+        "supplier_name": "上海双盈食品有限公司",
+        "category": "复合调味料、西式快餐",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 9,
+        "peer_brands_preview": "联豪食品、欢乐季、迈德思客、多美奇、澳克士牛排汉堡、华莱士 等 9 品牌",
+        "region": "上海市"
+      },
+      {
+        "rank": 43,
+        "supplier_name": "申唐产业",
+        "category": "复合调味料、火锅汤底",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 9,
+        "peer_brands_preview": "李与白包子铺、杨记隆府、楠火锅、海底捞火锅、夸父炸串、朱光玉火锅馆 等 9 品牌",
+        "region": "未标注属地"
+      },
+      {
+        "rank": 44,
+        "supplier_name": "北京圣伦食品有限公司",
+        "category": "复合调味料、火锅汤底",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 9,
+        "peer_brands_preview": "大家乐、盒马鲜生、7-ELEVEN、真功夫、海底捞火锅、江边城外烤全鱼 等 9 品牌",
+        "region": "北京市"
+      },
+      {
+        "rank": 45,
+        "supplier_name": "北京阳光印易科技有限公司",
+        "category": "包装耗材",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 8,
+        "peer_brands_preview": "绝味鸭脖、煲仔皇、西少爷肉夹馍、海底捞火锅、嘉和一品粥、西贝莜面村 等 8 品牌",
+        "region": "北京市"
+      },
+      {
+        "rank": 46,
+        "supplier_name": "浙江拉斯贝姆餐饮设备有限公司",
+        "category": "设备设施、茶饮设备",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 8,
+        "peer_brands_preview": "CoCo都可、快乐星汉堡、大渝火锅、海底捞火锅、华莱士、7分甜 等 8 品牌",
+        "region": "浙江省"
+      },
+      {
+        "rank": 47,
+        "supplier_name": "森冕新材料科技（成都）有限公司",
+        "category": "低值易耗品、包装耗材",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 8,
+        "peer_brands_preview": "肯德基、如意馄饨、苏阁鲜果茶、茶百道、海底捞火锅、锅圈食汇 等 8 品牌",
+        "region": "四川省"
+      },
+      {
+        "rank": 48,
+        "supplier_name": "山东佳士博食品有限公司",
+        "category": "火锅食材、冻品",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 8,
+        "peer_brands_preview": "鼎汇丰火锅超市、懒熊火锅、锅奢、霸蛮湖南米粉、海底捞火锅、鼎哆味火锅食材超市 等 8 品牌",
+        "region": "山东省"
+      },
+      {
+        "rank": 49,
+        "supplier_name": "圃丰食品（青岛）有限公司",
+        "category": "调理品预制菜、水果制品",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 7,
+        "peer_brands_preview": "丰茂烤串、汤姆家的牛排西餐厅、米村拌饭、书亦烧仙草、花味烤肉、海底捞火锅 等 7 品牌",
+        "region": "山东省"
+      },
+      {
+        "rank": 50,
+        "supplier_name": "福建南王环保科技股份有限公司",
+        "category": "低值易耗品、包装耗材、包装材料",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 7,
+        "peer_brands_preview": "蜜雪冰城、星巴克、麦当劳、西少爷肉夹馍、海底捞火锅、周黑鸭 等 7 品牌",
+        "region": "福建省"
+      },
+      {
+        "rank": 51,
+        "supplier_name": "湖南雪晖网络科技有限公司",
+        "category": "海鲜水产、调理品预制菜",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 7,
+        "peer_brands_preview": "哥老官重庆美蛙鱼头、盒马鲜生、鱼酷活鱼烤鱼、蛙来哒、海底捞火锅、重庆高老九火锅 等 7 品牌",
+        "region": "湖南省"
+      },
+      {
+        "rank": 52,
+        "supplier_name": "阿果安娜水果（大厂）有限公司",
+        "category": "水果制品、各类小料",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 7,
+        "peer_brands_preview": "星巴克、太平洋咖啡、麦当劳、吉野家、好利来、哈根达斯 等 7 品牌",
+        "region": "未标注属地"
+      },
+      {
+        "rank": 53,
+        "supplier_name": "浙江百兴食品有限公司",
+        "category": "火锅汤底、火锅食材",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 6,
+        "peer_brands_preview": "海底捞火锅、味千拉面、来伊份、沃尔玛、老娘舅、沃尔玛山姆会员商店",
+        "region": "浙江省"
+      },
+      {
+        "rank": 54,
+        "supplier_name": "快厨（天津）管理有限公司",
+        "category": "火锅食材、点心面食",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 6,
+        "peer_brands_preview": "肯德基、巴奴毛肚火锅、真功夫、海底捞火锅、老乡鸡、永和大王",
+        "region": "天津市"
+      },
+      {
+        "rank": 55,
+        "supplier_name": "北京瑞翔建筑工程有限公司",
+        "category": "门店设计装修",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 6,
+        "peer_brands_preview": "五芳斋、麦当劳、巴奴毛肚火锅、海底捞火锅、周黑鸭、紫燕百味鸡",
+        "region": "北京市"
+      },
+      {
+        "rank": 56,
+        "supplier_name": "成都海科机械设备制造有限公司",
+        "category": "设备设施",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 6,
+        "peer_brands_preview": "海底捞火锅、久久丫、小龙坎、德庄火锅、杨国福麻辣烫、呷哺呷哺",
+        "region": "四川省"
+      },
+      {
+        "rank": 57,
+        "supplier_name": "吉林省长春皓月清真肉业股份有限公司",
+        "category": "牛肉、火锅食材",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 6,
+        "peer_brands_preview": "木屋烧烤、海底捞火锅、九毛九西北菜、西贝莜面村、呷哺呷哺、季季红火锅",
+        "region": "吉林省"
+      },
+      {
+        "rank": 58,
+        "supplier_name": "四川巴蜀辣韵食品有限公司",
+        "category": "复合调味料、火锅汤底",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 6,
+        "peer_brands_preview": "潮牛道、大味火锅、海底捞火锅、潮辣矿泉水火锅、叶小辣花椒毛肚火锅、周师兄重庆火锅",
+        "region": "四川省"
+      },
+      {
+        "rank": 59,
+        "supplier_name": "贵州牛夫人贸易有限公司",
+        "category": "蔬果净菜",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 5,
+        "peer_brands_preview": "五芳斋、海底捞火锅、全聚德、天天味好美、眉州东坡",
+        "region": "贵州省"
+      },
+      {
+        "rank": 60,
+        "supplier_name": "河南龙大牧原肉食品有限公司",
+        "category": "羊肉、调理品预制菜",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 4,
+        "peer_brands_preview": "汉拿山、海底捞火锅、木屋烧烤、永和大王",
+        "region": "河南省"
+      },
+      {
+        "rank": 61,
+        "supplier_name": "浙江天和食品有限公司",
+        "category": "蔬果净菜",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 4,
+        "peer_brands_preview": "西贝莜面村、海底捞火锅、真功夫、老乡鸡",
+        "region": "浙江省"
+      },
+      {
+        "rank": 62,
+        "supplier_name": "森盛（山东）食品有限公司",
+        "category": "禽蛋、冻品",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 4,
+        "peer_brands_preview": "肯德基、海底捞火锅、绝味鸭脖、周黑鸭",
+        "region": "未标注属地"
+      },
+      {
+        "rank": 63,
+        "supplier_name": "上海雪榕生物科技股份有限公司",
+        "category": "蔬果净菜",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 3,
+        "peer_brands_preview": "盒马鲜生、呷哺呷哺、海底捞火锅",
+        "region": "上海市"
+      },
+      {
+        "rank": 64,
+        "supplier_name": "汇泰渤海水产有限责任公司",
+        "category": "海鲜水产、冻品",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 3,
+        "peer_brands_preview": "俏江南、海底捞火锅、七欣天",
+        "region": "未标注属地"
+      },
+      {
+        "rank": 65,
+        "supplier_name": "北京祥云兴隆农业科技发展有限公司",
+        "category": "蔬果净菜",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 3,
+        "peer_brands_preview": "呷哺呷哺、海底捞火锅、庆丰包子铺",
+        "region": "北京市"
+      },
+      {
+        "rank": 66,
+        "supplier_name": "江苏华绿生物科技股份有限公司",
+        "category": "蔬果净菜",
+        "current_brands": "海底捞火锅",
+        "peer_brand_count": 2,
+        "peer_brands_preview": "呷哺呷哺、海底捞火锅",
+        "region": "江苏省"
+      }
+    ],
+    "brands": [
+      {
+        "brand_name": "海底捞火锅",
+        "category": "美食 / 火锅",
+        "origin": "成都市",
+        "stores": 2874,
+        "mall_stores": 2269,
+        "mall_ratio_display": "约 78.9%（推算）"
+      },
+      {
+        "brand_name": "四川火锅",
+        "category": "美食 / 火锅",
+        "origin": "四川",
+        "stores": 115,
+        "mall_stores": 17,
+        "mall_ratio_display": "约 14.8%（推算）"
+      },
+      {
+        "brand_name": "非常靓汤",
+        "category": "- / -",
+        "origin": "成都市",
+        "stores": 51,
+        "mall_stores": 15,
+        "mall_ratio_display": "约 29.4%（推算）"
+      }
+    ],
+    "ent_investments": [
+      {
+        "name": "扎鲁特旗海底捞食品有限公司",
+        "role_tag": "产业链/食品配套",
+        "ratio": "100%",
+        "status": "营业 > 存续(在营、开业、在册)",
+        "found_time": "2013-01-28",
+        "business": "一般项目食品销售(仅销售预包装食品);货物进出口;食用农产品初加工;初级农产品收购;社会经济咨询服务;非居住房地产租赁;住房租赁;食品互联网销售(仅销售预包装食品);技术服务、技术…"
+      },
+      {
+        "name": "宁波磐曦股权投资中心(有限合伙)",
+        "role_tag": "股权基金/资本参股",
+        "ratio": "6.66666667%",
+        "status": "营业 > 存续",
+        "found_time": "2015-07-06",
+        "business": "股权投资(未经金融等监管部门批准不得从事吸收存款、融资担保、代客理财、向社会公众集(融)资等金融业务)"
+      },
+      {
+        "name": "上海云锋创业投资中心(有限合伙)",
+        "role_tag": "股权基金/资本参股",
+        "ratio": "2.53845763%",
+        "status": "营业 > 存续(在营、开业、在册)",
+        "found_time": "2010-12-23",
+        "business": "一般项目创业投资,股权投资,投资管理与咨询(除依法须经批准的项目外,凭营业执照依法自主开展经营活动)"
+      },
+      {
+        "name": "兴容(上海)信息技术股份有限公司",
+        "role_tag": "其他对外投资",
+        "ratio": "0.53529444%",
+        "status": "营业 > 存续(在营、开业、在册)",
+        "found_time": "2010-06-09",
+        "business": "许可项目基础电信业务;第一类增值电信业务;第二类增值电信业务;货物进出口;技术进出口(依法须经批准的项目,经相关部门批准后方可开展经营活动,具体经营项目以相关部门批准文件或许可证件…"
+      },
+      {
+        "name": "上海云锋新创股权投资中心(有限合伙)",
+        "role_tag": "股权基金/资本参股",
+        "ratio": "0.48844483%",
+        "status": "营业 > 存续(在营、开业、在册)",
+        "found_time": "2014-06-20",
+        "business": "股权投资,股权投资管理,投资管理,投资咨询依法须经批准的项目,经相关部门批准后方可开展经营活动"
+      },
+      {
+        "name": "苏州汇曦股权投资中心(有限合伙)",
+        "role_tag": "股权基金/资本参股",
+        "ratio": "0%",
+        "status": "营业 > 存续(在营、开业、在册)",
+        "found_time": "2017-05-23",
+        "business": "从事对未上市企业的投资,对上市公司非公开发行股票的投资(依法须经批准的项目,经相关部门批准后方可开展经营活动)"
+      },
+      {
+        "name": "北京蜀瀚食品有限责任公司",
+        "role_tag": "产业链/食品配套",
+        "ratio": "100%",
+        "status": "注销 > 注销",
+        "found_time": "2007-03-05",
+        "business": "加工、销售猪蹄、毛肚、黄喉半成品、牛肉片、黄豆、芝麻酱;销售水产品、生鲜肉、蔬菜、水果、粮油、定型包装食品、瓶装酒、饮料。"
+      },
+      {
+        "name": "上海海底捞餐饮有限公司",
+        "role_tag": "产业链/食品配套",
+        "ratio": "100%",
+        "status": "注销 > 注销",
+        "found_time": "2007-01-19",
+        "business": "大型饭店(不含熟食卤味、单纯经营火锅)(涉及行政许可的,凭许可证经营)。"
+      },
+      {
+        "name": "河南省海底捞餐饮有限责任公司",
+        "role_tag": "产业链/食品配套",
+        "ratio": "100%",
+        "status": "注销 > 注销",
+        "found_time": "2007-02-02",
+        "business": "餐饮管理咨询服务;餐饮服务(限分支机构凭有效许可证经营)"
+      },
+      {
+        "name": "沈阳市简阳海底捞餐饮有限责任公司",
+        "role_tag": "产业链/食品配套",
+        "ratio": "100%",
+        "status": "注销 > 注销",
+        "found_time": "2010-03-30",
+        "business": "火锅、酒水、含凉菜、面食、自制饮品、不含生食海产品、裱花蛋糕(餐饮服务许可证有效期限至2013年3月11日)(依法须经批准的项目,经相关部门批准后方可开展经营活动)"
+      },
+      {
+        "name": "锡林郭勒盟海底捞肉业有限公司",
+        "role_tag": "产业链/食品配套",
+        "ratio": "100%",
+        "status": "注销 > 注销",
+        "found_time": "2011-05-20",
+        "business": "许可经营项目牛羊收购、屠宰、加工、销售;速冻食品速冻其他食品(速冻肉制品)一般经营项目绒毛皮张销售;牛羊育肥;饲草饲料储藏;进出口贸易"
+      },
+      {
+        "name": "北京海底捞蔬菜种植基地有限公司",
+        "role_tag": "其他对外投资",
+        "ratio": "100%",
+        "status": "注销 > 注销",
+        "found_time": "2010-12-08",
+        "business": "种植蔬菜;销售新鲜蔬菜()"
+      },
+      {
+        "name": "北京海底捞餐饮管理有限责任公司",
+        "role_tag": "产业链/食品配套",
+        "ratio": "100%",
+        "status": "注销 > 注销",
+        "found_time": "2007-06-29",
+        "business": "接受委托对餐饮企业进行管理;投资咨询;企业管理咨询;本店内零售卷烟、雪茄烟;(制售火锅(含冷荤凉菜);销售酒、饮料;限分支机构经营)"
+      },
+      {
+        "name": "西安市海底捞餐饮管理有限公司",
+        "role_tag": "产业链/食品配套",
+        "ratio": "100%",
+        "status": "注销 > 注销",
+        "found_time": "2007-11-20",
+        "business": "接受委托对餐饮企业进行管理,投资咨询(不含期货、证券咨询),企业管理咨询;(制售火锅含冷荤凉菜,销售酒、饮料仅限分支机构经营)"
+      }
+    ]
+  },
+  "representative_records": [
+    {
+      "rank": 1,
+      "supplier_name": "宋氏伟业北京服装服饰有限公司",
+      "category": "餐饮配套服务",
+      "current_brands": "海底捞火锅",
+      "peer_brand_count": 71,
+      "peer_brands_preview": "粤饺皇、火刻北京烤鸭、方一坤野山菌胡辣汤、熊大爷、世隆全季火锅、和府捞面 等 71 品牌",
+      "region": "北京市"
+    },
+    {
+      "rank": 2,
+      "supplier_name": "上海全沃环保科技有限公司",
+      "category": "设备设施、茶饮设备",
+      "current_brands": "海底捞火锅",
+      "peer_brand_count": 43,
+      "peer_brands_preview": "四季民福烤鸭店、蓉李记、刁四麻辣烫、bluefrog蓝蛙、胖哥俩肉蟹煲、和合谷 等 43 品牌",
+      "region": "上海市"
+    },
+    {
+      "rank": 3,
+      "supplier_name": "雀巢（中国）有限公司",
+      "category": "复合调味料、乳制品",
+      "current_brands": "海底捞火锅",
+      "peer_brand_count": 40,
+      "peer_brands_preview": "肯德基、云海肴、周麻婆、和府捞面、巴比馒头、紫光园 等 40 品牌",
+      "region": "未标注属地"
+    },
+    {
+      "rank": 4,
+      "supplier_name": "上海日远饮品有限公司",
+      "category": "酒水饮料、水果制品",
+      "current_brands": "海底捞火锅",
+      "peer_brand_count": 39,
+      "peer_brands_preview": "姚稷大铁锅、九鼎轩脆毛肚火锅、阿平牛杂、谷田稻香、喜点王、山石榴·贵州菜 等 39 品牌",
+      "region": "上海市"
+    },
+    {
+      "rank": 5,
+      "supplier_name": "青岛柏兰集团有限公司",
+      "category": "复合调味料、传统调味料",
+      "current_brands": "海底捞火锅",
+      "peer_brand_count": 38,
+      "peer_brands_preview": "满江秋青花椒烤鱼、秦炉烤肉、汉拿山、土大力、二人烧、韩江道木炭烤肉 等 38 品牌",
+      "region": "山东省"
+    },
+    {
+      "rank": 6,
+      "supplier_name": "南京爱佳密胺制品有限公司",
+      "category": "餐厨用具、包装耗材",
+      "current_brands": "海底捞火锅",
+      "peer_brand_count": 37,
+      "peer_brands_preview": "如意馄饨、刘一手、和合谷、熊吞大碗丼日式烧肉饭、海底捞火锅、西贝莜面村 等 37 品牌",
+      "region": "江苏省"
+    },
+    {
+      "rank": 7,
+      "supplier_name": "无锡市麦设计建筑设计顾问有限公司",
+      "category": "门店设计装修",
+      "current_brands": "海底捞火锅",
+      "peer_brand_count": 34,
+      "peer_brands_preview": "蛙小侠、合贵妃、汉拿山、好想你枣、茶丸家、胖哥俩肉蟹煲 等 34 品牌",
+      "region": "江苏省"
+    },
+    {
+      "rank": 8,
+      "supplier_name": "成都康乐汇食品有限公司",
+      "category": "火锅食材、冻品",
+      "current_brands": "海底捞火锅",
+      "peer_brand_count": 30,
+      "peer_brands_preview": "盒马鲜生、刘一手、红杏酒家、海底捞火锅、贤合庄卤味火锅、西贝莜面村 等 30 品牌",
+      "region": "四川省"
+    },
+    {
+      "rank": 9,
+      "supplier_name": "四川航佳生物科技有限公司",
+      "category": "火锅汤底",
+      "current_brands": "海底捞火锅",
+      "peer_brand_count": 28,
+      "peer_brands_preview": "醉爱你优火锅、六婆串串香、重庆小天鹅、海底捞火锅、贤合庄卤味火锅、马路边边 等 28 品牌",
+      "region": "四川省"
+    },
+    {
+      "rank": 10,
+      "supplier_name": "湖南新聪厨食品有限公司",
+      "category": "调理品预制菜",
+      "current_brands": "海底捞火锅",
+      "peer_brand_count": 26,
+      "peer_brands_preview": "九转小磨、周麻婆、厨嫂当家、胖姥姥、华莱士、海底捞火锅 等 26 品牌",
+      "region": "湖南省"
+    },
+    {
+      "rank": 11,
+      "supplier_name": "棒师傅（北京）食品有限公司",
+      "category": "蔬果净菜、酒水饮料",
+      "current_brands": "海底捞火锅",
+      "peer_brand_count": 25,
+      "peer_brands_preview": "云海肴、熊大爷、汉拿山、味多美、广隆蛋挞王、便利蜂 等 25 品牌",
+      "region": "北京市"
+    },
+    {
+      "rank": 12,
+      "supplier_name": "江苏荷仙食品集团有限公司",
+      "category": "蔬果净菜、调理品预制菜",
+      "current_brands": "海底捞火锅",
+      "peer_brand_count": 23,
+      "peer_brands_preview": "盒马鲜生、天猫小店、千喜鹤冷鲜肉、外婆家、和合谷、海底捞火锅 等 23 品牌",
+      "region": "江苏省"
+    },
+    {
+      "rank": 13,
+      "supplier_name": "海南循香食品股份有限公司",
+      "category": "酒水饮料、乳制品",
+      "current_brands": "海底捞火锅",
+      "peer_brand_count": 23,
+      "peer_brands_preview": "陈多多·新式豆腐·鲜泡茶、茶亭序、海底捞火锅、CLOVES COFFEE四叶咖咖啡、柚见鲜茶、遇苋烧仙草 等 23 品牌",
+      "region": "海南省"
+    },
+    {
+      "rank": 14,
+      "supplier_name": "成都圣恩生物科技股份有限公司",
+      "category": "复合调味料、火锅汤底、调理品预制菜",
+      "current_brands": "海底捞火锅",
+      "peer_brand_count": 23,
+      "peer_brands_preview": "雅莉家烤肉馆、非烤勿扰自助烤肉海鲜火锅、海底捞火锅、探炉烤鱼、马路边边、牛华老阿婆麻辣烫 等 23 品牌",
+      "region": "四川省"
+    },
+    {
+      "rank": 15,
+      "supplier_name": "内蒙古蒙牛乳业（集团）股份有限公司",
+      "category": "酒水饮料、乳制品",
+      "current_brands": "海底捞火锅",
+      "peer_brand_count": 23,
+      "peer_brands_preview": "肯德基、巴莉甜甜、吉野家、味多美、MAKY米旗、海底捞火锅 等 23 品牌",
+      "region": "内蒙古自治区"
+    },
+    {
+      "rank": 16,
+      "supplier_name": "洽洽食品股份有限公司",
+      "category": "各类小料、烘焙轻食",
+      "current_brands": "海底捞火锅",
+      "peer_brand_count": 19,
+      "peer_brands_preview": "蜜雪冰城、文和友老长沙臭豆腐大香肠、烤梨先生、鱼酷活鱼烤鱼、迈德思客、泰山原浆啤酒 等 19 品牌",
+      "region": "未标注属地"
+    },
+    {
+      "rank": 17,
+      "supplier_name": "广州诺道夫电器有限公司",
+      "category": "设备设施、茶饮设备",
+      "current_brands": "海底捞火锅",
+      "peer_brand_count": 19,
+      "peer_brands_preview": "蜜雪冰城、柠季手打柠檬茶、丸摩堂、叶子与茶、新作的茶、悸动烧仙草 等 19 品牌",
+      "region": "广东省"
+    },
+    {
+      "rank": 18,
+      "supplier_name": "北京三元食品股份有限公司",
+      "category": "乳制品",
+      "current_brands": "海底捞火锅",
+      "peer_brand_count": 19,
+      "peer_brands_preview": "肯德基、汉堡王、太平洋咖啡、COSTA COFFEE、星巴克、牛角村 等 19 品牌",
+      "region": "北京市"
+    },
+    {
+      "rank": 19,
+      "supplier_name": "上海擎朗智能科技有限公司",
+      "category": "设备设施、餐饮数字化",
+      "current_brands": "海底捞火锅",
+      "peer_brand_count": 19,
+      "peer_brands_preview": "东来顺、云海肴、丰茂烤串、三只耳火锅、巴奴毛肚火锅、渝利重庆火锅 等 19 品牌",
+      "region": "上海市"
+    },
+    {
+      "rank": 20,
+      "supplier_name": "四川川娃子食品有限公司",
+      "category": "复合调味料、火锅汤底",
+      "current_brands": "海底捞火锅",
+      "peer_brand_count": 19,
+      "peer_brands_preview": "鸡本无敌·中式炒鸡社、周麻婆、巴邑火锅、汤岛涮小火锅、溪雨观酸菜鱼、和府捞面 等 19 品牌",
+      "region": "四川省"
+    }
+  ],
+  "insights": [
+    {
+      "feature": "[供应商高风险记录] 抽检 6 家头部供应商检出 2 家有当前或近期高风险记录",
+      "evidence": "抽检 6 家头部供应商检出 2 家有当前或近期高风险记录",
+      "interpretation": "重点预警：「南京爱佳密胺制品有限公司」（餐厨用具、包装耗材）：当前限制高消费 1 条；近12月新增被执行 4 条（最新 2026-09-28；样本总披露 9 条）；近12月新增裁判文书 4 份（最新 2026-04-07）；「雀巢（中国）有限公司」（复合调味料、乳制品）：近12月新增被执行 1 条（最新 2026-06-18；样本总披露 3 条）；近12月新增裁判文书 1 份（最新 2026-04-23）；近12月新增法院公告 5 条（最新 2026-09-24）；其余 4 家当前清洁（含仅存历史记录主体）。建议立即对涉限高/近期被执行供应商开展原件核验与现场验厂，同步评估备选二供切换方案以防断供或食安舆情传导。"
+    },
+    {
+      "feature": "[餐饮供应链生态规模] 已披露 66 家合作供应商，头部同行高度共享背书",
+      "evidence": "已披露 66 家合作供应商，头部同行高度共享背书",
+      "interpretation": "「四川海底捞餐饮股份有限公司」旗下 3 个餐饮品牌合计 3,040 家门店（主力「海底捞火锅」2,874 家，商场店占比 约 78.9%（推算））；合作供应商覆盖 「复合调味料」(13家)、「火锅汤底」(10家)、「调理品预制菜」(9家)，并与 「呷哺呷哺」(14家共享)、「西贝莜面村」(14家共享)、「大龙燚」(9家共享)、「德庄火锅」(9家共享) 等头部连锁品牌共享供应商池，具备较高品控协同壁垒。"
+    },
+    {
+      "feature": "[品牌主体近期与历史记录] 母体行政处罚 0 次 · 中度关注",
+      "evidence": "母体行政处罚 0 次 · 中度关注",
+      "interpretation": "针对母体「四川海底捞餐饮股份有限公司」执行时效分层切分：当前存续/近12个月风险 1 项（近期/当年案号开庭公告 1 条（累计总披露 130 条）），12个月前历史记录 4 项（12个月前历史被执行 3 条（历史最新 2014-02-17）；12个月前历史裁判文书 50 份（历史最新 2025-07-01）；12个月前历史法院公告 2 条）。陈旧执行或历史结案已隔离至历史轨，避免误判企业当前正常履约能力。"
+    },
+    {
+      "feature": "[母体分支与纵向布局] 工商分支 57 家 · 对外投资 14 家（产业链配套 8 家）",
+      "evidence": "工商分支 57 家 · 对外投资 14 家（产业链配套 8 家）",
+      "interpretation": "母体登记分支机构共 57 家（已返回样本中在营/存续 1 家、注销/关闭 49 家，属工商注册调整口径，不等同于终端门店闭店率）；对外投资 14 家中含 8 家食品加工/供应链相关主体，呈现「自建核心底料食材 + 头部共享外采」混合供应架构。"
+    }
+  ],
+  "data_source": {
+    "mcp_server": "store-mcp-server",
+    "scenario_mode": "supply_chain",
+    "products": [
+      {
+        "name": "餐饮品牌门店",
+        "product_id": "66f3d8bf64bd2be52d68a0e9"
+      },
+      {
+        "name": "餐饮合作供应商",
+        "product_id": "66f3d8bf64bd2be52d68a11a"
+      },
+      {
+        "name": "企业分支机构",
+        "product_id": "669fa757c629692bdb8d80b7"
+      },
+      {
+        "name": "企业对外投资",
+        "product_id": "669e5ee54efb02e6f96c7c9c"
+      },
+      {
+        "name": "行政处罚",
+        "product_id": "66a24a59515324c521d6610d"
+      },
+      {
+        "name": "司法诉讼风险画像",
+        "product_id": "66bb1aa834d3cd3e43928163"
+      }
+    ],
+    "generated_at": "2026-12-09T00:43:11+08:00",
+    "dry_run": false,
+    "data_hygiene": {
+      "raw_records": 130,
+      "clean_records": 130,
+      "dedup_removed": 0,
+      "anomaly_count": 0,
+      "findings_and_actions": [
+        {
+          "问题类型": "近期及历史风险记录归类",
+          "发现情况": "对母体及前 6 家头部供应商的行政处罚与司法涉诉记录逐条按立案/决定/发布日期与案号年份切分。",
+          "处理方式": "明确区分当前失信/限高与近12月新增风险及12个月前历史已结案件（背景参考），防止历史旧案失真放大当前风险。"
+        },
+        {
+          "问题类型": "供应链品类拆分与股权比例原精度保留",
+          "发现情况": "核查合作供应商 66 家、工商分支 50 条及对外投资 14 条（原始 130 条，去重 0 条）。",
+          "处理方式": "多品类供应商标签按规范分隔符拆分统计；对外投资持股比例严格保留接口原始有效精度，0% 真实零值与缺失「-」严格区分。"
+        },
+        {
+          "问题类型": "工商分支注销与终端门店状态区分",
+          "发现情况": "母体登记分支样本含注销/关闭 49 家，系历史架构整合或区域公司调整。",
+          "处理方式": "注意区分，不宜直接将工商分支注销比例解读为终端门店闭店率，门店分布独立采信品牌连锁统计口径且城市与省份分布互不混算。"
+        }
+      ],
+      "summary_text": "共核查供应链、品牌与工商原始记录 130 条（清洗有效 130 条，去重 0 条），并完成 7 家核心主体处罚及司法记录归类。"
+    },
+    "enabled_modules": {
+      "supply_chain_audit": true,
+      "deep_probe_enabled": true,
+      "extended_enabled": true
+    },
+    "quality_report": {
+      "total_sections": 4,
+      "populated_sections": 4,
+      "empty_sections": 0,
+      "coverage_pct": 100,
+      "section_coverage_pct": 100,
+      "detail_coverage": [],
+      "field_completeness": {
+        "basis": "代表记录",
+        "filled": 140,
+        "slots": 140,
+        "pct": 100.0
+      },
+      "scope_note": "章节覆盖 4/4 · 未记录可比的明细采集量 · 代表记录字段完整率约 100%（140/140）"
+    },
+    "call_usage": {
+      "executed_requests": 4,
+      "reused_requests": 0,
+      "scope": "current_report_only"
+    }
+  },
+  "deliverables": [
+    {
+      "kind": "flagship_html",
+      "title": "连锁餐饮供应链与合规审计看板（双态交互与打印 HTML）",
+      "path": "连锁餐饮供应链与合规审计看板_四川海底捞餐饮股份有限公司.html"
+    },
+    {
+      "kind": "docx",
+      "title": "连锁餐饮供应链与合规审计专报（可编辑 Word 专报）",
+      "path": "连锁餐饮供应链与合规审计专报_四川海底捞餐饮股份有限公司.docx"
+    },
+    {
+      "kind": "data_json",
+      "title": "结构化分析数据包",
+      "path": "data.json"
+    }
+  ],
+  "data_insights": [
+    {
+      "topic": "供应替代核查",
+      "evidence": "公开记录列出 66 家餐饮供应商，与该企业共用供应商的同行品牌有 564 个",
+      "conclusion": "品牌间共用供应商只提供备选线索，应按食材品类核对供货区域、资质和冷链配送能力",
+      "tag": "核查重点",
+      "tone": "info",
+      "sentence": "公开记录列出 66 家餐饮供应商，与该企业共用供应商的同行品牌有 564 个。品牌间共用供应商只提供备选线索，应按食材品类核对供货区域、资质和冷链配送能力。",
+      "index": "01",
+      "scope_note": "章节覆盖 4/4 · 未记录可比的明细采集量 · 代表记录字段完整率约 100%（140/140）"
+    },
+    {
+      "topic": "抽检 6 家头部供应商检出 2 家有当前或近期高风险记录",
+      "tag": "供应商高风险记录",
+      "tone": "risk",
+      "evidence": "重点预警：「南京爱佳密胺制品有限公司」（餐厨用具、包装耗材）：当前限制高消费 1 条；近12月新增被执行 4 条（最新 2026-09-28；样本总披露 9 条）；近12月新增裁判文书 4 份（最新 2026-04-07）。",
+      "conclusion": "建议立即对涉限高/近期被执行供应商开展原件核验与现场验厂，同步评估备选二供切换方案以防断供或食安舆情传导。",
+      "index": "02",
+      "sentence": "重点预警：「南京爱佳密胺制品有限公司」（餐厨用具、包装耗材）：当前限制高消费 1 条；近12月新增被执行 4 条（最新 2026-09-28；样本总披露 9 条）；近12月新增裁判文书 4 份（最新 2026-04-07）。建议立即对涉限高/近期被执行供应商开展原件核验与现场验厂，同步评估备选二供切换方案以防断供或食安舆情传导。"
+    },
+    {
+      "topic": "母体行政处罚 0 次 · 中度关注",
+      "tag": "样本观察",
+      "tone": "info",
+      "evidence": "针对母体「四川海底捞餐饮股份有限公司」执行时效分层切分：当前存续/近12个月风险 1 项（近期/当年案号开庭公告 1 条（累计总披露 130 条）），12个月前历史记录 4 项（12个月前历史被执行 3 条（历史最新 2014-02-17）；12个月前历史裁判文书 50 份（历史最新 2025-07-01）；12个月前历史法院公告 2 条）。",
+      "conclusion": "陈旧执行或历史结案已隔离至历史轨，避免误判企业当前正常履约能力。",
+      "index": "03",
+      "sentence": "针对母体「四川海底捞餐饮股份有限公司」执行时效分层切分：当前存续/近12个月风险 1 项（近期/当年案号开庭公告 1 条（累计总披露 130 条）），12个月前历史记录 4 项（12个月前历史被执行 3 条（历史最新 2014-02-17）；12个月前历史裁判文书 50 份（历史最新 2025-07-01）；12个月前历史法院公告 2 条）。陈旧执行或历史结案已隔离至历史轨，避免误判企业当前正常履约能力。"
+    },
+    {
+      "topic": "工商分支 57 家 · 对外投资 14 家（产业链配套 8 家）",
+      "tag": "样本观察",
+      "tone": "info",
+      "evidence": "母体登记分支机构共 57 家（已返回样本中在营/存续 1 家、注销/关闭 49 家，属工商注册调整口径，不等同于终端门店闭店率）；对外投资 14 家中含 8 家食品加工/供应链相关主体。",
+      "conclusion": "呈现「自建核心底料食材 + 头部共享外采」混合供应架构。",
+      "index": "04",
+      "sentence": "母体登记分支机构共 57 家（已返回样本中在营/存续 1 家、注销/关闭 49 家，属工商注册调整口径，不等同于终端门店闭店率）；对外投资 14 家中含 8 家食品加工/供应链相关主体，呈现「自建核心底料食材 + 头部共享外采」混合供应架构。"
+    }
+  ],
+  "decision_evidence": [
+    {
+      "topic": "供应替代核查",
+      "evidence": "公开记录列出 66 家餐饮供应商，与该企业共用供应商的同行品牌有 564 个",
+      "conclusion": "品牌间共用供应商只提供备选线索，应按食材品类核对供货区域、资质和冷链配送能力",
+      "tag": "核查重点",
+      "tone": "info",
+      "sentence": "公开记录列出 66 家餐饮供应商，与该企业共用供应商的同行品牌有 564 个。品牌间共用供应商只提供备选线索，应按食材品类核对供货区域、资质和冷链配送能力。"
+    }
+  ]
+}

@@ -115,15 +115,28 @@ python3 store-skill/scripts/verify_gate.py store-skill/output/store_brands_lucki
 
 企业与多品牌场景支持分省、市及区县采样，例如 `--store-regions '广东省,广州市,天河区;上海市,徐汇区;江苏省,苏州市'`。各地区共享每品牌的 `--max-pages` 配额，每组至少预留一页。默认用门店名称关键词查询，也可用 `--store-region-match brand` 按品牌字段查询。报告分别列出按品牌字段核对的门店与名称匹配候选，并标出按实际地址核对的数量。同一门店出现在多组时保留查询条件，优先采用有实际地址的记录，地址冲突单列。某组匹配总量缺失时标明未知，其余独立地区仍按预算取样。`--store-regions off` 恢复默认采集。该入口与单一地区筛选互斥。
 
+### 快速查看示例交付物
+
+全部业务场景示例成品已整理在 [examples/README.md](examples/README.md)，点击下方链接可直接快速查看：
+
+| 示例场景 | 模式 | 快速查看 |
+| --- | --- | --- |
+| “瑞幸咖啡 vs 库迪咖啡” 多品牌线下门店对比报告 | `brand_compare` | [HTML](examples/store_brands_luckin_cotti/门店全国布局地图与看板_瑞幸咖啡_vs_库迪咖啡.html) · [Word](examples/store_brands_luckin_cotti/多品牌线下门店对比专报_瑞幸咖啡_vs_库迪咖啡.docx) · [JSON](examples/store_brands_luckin_cotti/data.json) · [说明](examples/store_brands_luckin_cotti/README.md) |
+| 瑞幸咖啡（中国）有限公司 店铺大数据报告 | `enterprise` | [HTML](examples/store_luckin_ent/门店全国布局地图与看板_瑞幸咖啡（中国）有限公司.html) · [Word](examples/store_luckin_ent/企业线下门店布局与合规专报_瑞幸咖啡（中国）有限公司.docx) · [JSON](examples/store_luckin_ent/data.json) · [说明](examples/store_luckin_ent/README.md) |
+| 上海市 咖啡 城市业态价格带与商圈格局分析 | `market` | [HTML](examples/store_market_sh_coffee/城市业态市场格局看板_上海市_咖啡.html) · [Word](examples/store_market_sh_coffee/城市业态市场格局专报_上海市_咖啡.docx) · [Excel](examples/store_market_sh_coffee/城市业态价格带与拓客台账_上海市_咖啡.xlsx) · [JSON](examples/store_market_sh_coffee/data.json) · [说明](examples/store_market_sh_coffee/README.md) |
+| 四川海底捞餐饮股份有限公司 连锁餐饮供应链与食安合规审计报告 | `supply_chain` | [HTML](examples/store_supply_haidilao/连锁餐饮供应链与合规审计看板_四川海底捞餐饮股份有限公司.html) · [Word](examples/store_supply_haidilao/连锁餐饮供应链与合规审计专报_四川海底捞餐饮股份有限公司.docx) · [JSON](examples/store_supply_haidilao/data.json) · [说明](examples/store_supply_haidilao/README.md) |
+
 ## 目录结构与延伸阅读
 
 ```text
 store-skill/
 ├── README.md                      # 安装、配置与使用指南
+├── PRODUCT_README.md              # 面向业务用户的产品介绍与场景说明
 ├── SKILL.md                       # 智能体使用契约、场景路由与写作规范
 ├── requirements.txt               # 本 Skill 独立运行依赖
 ├── agents/openai.yaml             # 智能体元数据定义
 ├── assets/config.example.json     # 脱敏示例配置
+├── examples/                      # 业务场景示例交付物与说明（见 examples/README.md）
 ├── references/
 │   ├── deliverable-spec.md        # 交付物规格说明
 │   └── mcp-tools-reference.md     # MCP 工具参考 — store-mcp-server
@@ -138,5 +151,7 @@ store-skill/
 ```
 
 - [使用流程、意图路由与执行契约（SKILL.md）](SKILL.md)
+- [产品介绍与业务场景说明（PRODUCT_README.md）](PRODUCT_README.md)
+- [业务场景示例交付物总览（examples/README.md）](examples/README.md)
 - [交付物规格说明（`store-skill`）](references/deliverable-spec.md)
 - [MCP 工具参考 — store-mcp-server](references/mcp-tools-reference.md)
