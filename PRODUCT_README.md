@@ -28,28 +28,28 @@
 
 复制最接近的问法，换成您的信息即可。点击文件名查看成品，或浏览[全部示例](examples/README.md)。
 
-### 规划区域合作，这个品牌的门店主要开在哪里？
+### 场景一：规划区域合作，这个品牌的门店主要开在哪里？
 
 > 请查瑞幸咖啡（中国）有限公司的全国门店布局，列出门店集中的省市、商场店占比和常见商圈，并核查经营主体近期的合规记录。
 
 **您会得到**：全国门店分布图、重点区域和门店类型，以及企业近期风险提示，可据此选定首批拜访城市。  
 **交付文件**：[HTML 交互看板](examples/store_luckin_ent/门店全国布局地图与看板_瑞幸咖啡（中国）有限公司.html) · [Word 专报](examples/store_luckin_ent/企业线下门店布局与合规专报_瑞幸咖啡（中国）有限公司.docx) · [JSON 数据](examples/store_luckin_ent/data.json) ｜ [单企业/单品牌全国门店布局与合规核查 · 示例说明](examples/store_luckin_ent/README.md)
 
-### 争取连锁品牌合作，谁在目标城市布点更密？
+### 场景二：争取连锁品牌合作，谁在目标城市布点更密？
 
 > 请比较瑞幸咖啡和库迪咖啡的全国布局。我更想看两家都进入的核心城市里，各自的门店密度和人均消费差多少。
 
 **您会得到**：品牌门店分布图和各城市的门店数、样本人均消费对照，方便区分全国规模优势与本地布点优势。  
 **交付文件**：[HTML 交互看板](examples/store_brands_luckin_cotti/门店全国布局地图与看板_瑞幸咖啡_vs_库迪咖啡.html) · [Word 专报](examples/store_brands_luckin_cotti/多品牌线下门店对比专报_瑞幸咖啡_vs_库迪咖啡.docx) · [JSON 数据](examples/store_brands_luckin_cotti/data.json) ｜ [多品牌门店规模与客单价横向对比 · 示例说明](examples/store_brands_luckin_cotti/README.md)
 
-### 筹备开店，哪些商圈同价位门店最集中？
+### 场景三：筹备开店，哪些商圈同价位门店最集中？
 
 > 想在上海开一家人均 20–40 元的咖啡店。请比较主要商圈的在营门店、连锁和独立店分布，单列未公开人均消费的门店，并标出能查到公开电话的店。
 
 **您会得到**：商圈、价格带与品牌分布，以及可按公开电话标记筛选的在营门店台账。标记表示有电话记录，走访前仍需核实。  
 **交付文件**：[HTML 交互看板](examples/store_market_sh_coffee/城市业态市场格局看板_上海市_咖啡.html) · [Word 专报](examples/store_market_sh_coffee/城市业态市场格局专报_上海市_咖啡.docx) · [Excel 台账](examples/store_market_sh_coffee/城市业态价格带与拓客台账_上海市_咖啡.xlsx) · [JSON 数据](examples/store_market_sh_coffee/data.json) ｜ [城市细分业态价格带分层与商圈格局 · 示例说明](examples/store_market_sh_coffee/README.md)
 
-### 准备引入餐饮供应商，有哪些合作记录和合规事项要核实？
+### 场景四：准备引入餐饮供应商，有哪些合作记录和合规事项要核实？
 
 > 请查四川海底捞餐饮股份有限公司的公开供应商和供货品类。哪些供应商也服务其他连锁品牌？重点核查对象近期有没有处罚或履约风险？
 
